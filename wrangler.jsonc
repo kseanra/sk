@@ -1,0 +1,10 @@
+{
+  // Cloudflare settings. The site is plain files, so the whole repository
+  // folder is uploaded. "previews" is needed to build a preview of a branch.
+  "name": "tech-doc-sk",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
