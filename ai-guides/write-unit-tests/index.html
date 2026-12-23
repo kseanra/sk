@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write unit tests that catch real bugs | Aisk</title>
+<meta name="description" content="AI tests often pass on broken code. Ask for edge cases first, then prove that the tests can fail.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/write-unit-tests/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Write unit tests that catch real bugs.</h1>
+    <p>AI can write tests that all pass and prove very little. Ask for the awkward cases before you ask for code.</p>
+    <p class="small">3 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Write unit tests for splitBill.</div>
+      <div class="reply mono wrap">test('splits evenly', () =&gt; assert.equal(splitBill(100, 4), 25));
+test('splits between two', () =&gt; assert.equal(splitBill(50, 2), 25));
+test('one person pays it all', () =&gt; assert.equal(splitBill(80, 1), 80));</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">All green.<br>Still broken.</h2>
+      <div>
+        <p>All three tests pass. But split $100 between three people and each pays $33.33, so one cent goes missing. Split it between nobody and the answer is Infinity.</p>
+        <p>Each test uses numbers that divide neatly. They show that the code does what it already does.</p>
+      </div>
+    </div>
+    <div class="inner" style="margin-top:34px;"><pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">export function splitBill(total, people) {
+  return Math.round((total / people) * 100) / 100;
+}</pre></div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Cases first. Code second.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">Before you write any tests, list the edge cases for this function and what should happen in each one. Include zero, rounding, very large values and wrong types. Wait for my reply. Then write one short test for each case, using [framework]. If the code fails a test, tell me. Do not change the test to make it pass.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Wait for my reply.</strong> You know the rules of your business. AI does not.</li>
+      <li><strong>One test for each case.</strong> A failure then points to one problem.</li>
+      <li><strong>Do not change the test.</strong> A test that is bent to fit the code hides the bug.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Make a test fail.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Test a rule, not one answer</h3>
+          <p>The rule here is that the shares must add up to the bill.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">test('the shares add up to the total', () =&gt; {
+  const cents = Math.round(splitBill(100, 3) * 100) * 3;
+  assert.equal(cents, 10000);
+});
+
+test('nobody to split between is an error', () =&gt; {
+  assert.throws(() =&gt; splitBill(100, 0));
+});</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">✖ the shares add up to the total
+  9999 !== 10000
+✖ nobody to split between is an error
+  Missing expected exception.</pre>
+        </li>
+        <li>
+          <h3>Fix the code</h3>
+          <p>The function has to return one share for each person, because the shares are not all equal. Update the first test to add up that list.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">export function splitBill(total, people) {
+  if (!Number.isInteger(people) || people &lt; 1) {
+    throw new RangeError('people must be 1 or more');
+  }
+  const cents = Math.round(total * 100);
+  const share = Math.floor(cents / people);
+  const extra = cents % people;
+  return Array.from({ length: people }, (_, i) =&gt;
+    (share + (i &lt; extra ? 1 : 0)) / 100);
+}
+
+splitBill(100, 3);</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">[ 33.34, 33.33, 33.33 ]</pre>
+        </li>
+        <li>
+          <h3>Break it on purpose</h3>
+          <p>Change a plus to a minus in the code and run the tests again. If they still pass, they are not checking much.</p>
+        </li>
+      </ol>
+      <p class="small-print">The AI answer is an example. We ran the tests and code with Node.js 22 and the results are real, shortened to fit.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/api-response-to-types/"><span class="name">Turn an API response into typed code</span><span>AI guide</span></a>
+        <a class="tile pale" href="/guides/javascript/"><span class="name">JavaScript patterns to copy</span><span>Cheat sheet</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

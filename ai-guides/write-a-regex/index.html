@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write a Regex with AI, Then Test It | Aisk</title>
+<meta name="description" content="How to ask AI for a regex that works: a prompt that fails, why it fails, the prompt that fixes it, and a live checker to test both patterns.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/write-a-regex/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Write a regex with AI, then test it.</h1>
+    <p>AI is good at regex and bad at knowing what you left out. See a prompt that fails, why, and the one that works.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Write a regex for dates like 2026-12-23.</div>
+      <div class="reply mono">^\d{4}-\d{2}-\d{2}$</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">Looks right.<br>It isn’t.</h2>
+      <div>
+        <p>The pattern checks the shape of a date and nothing else. <span class="mono" style="font-size:0.88em;">\d{2}</span> means any two digits, so 19 passes as a month and 45 passes as a day.</p>
+        <p>The answer does what the prompt asked. The prompt never mentioned limits. When you leave out a rule, AI rarely stops to ask about it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Say what must fail.</h2>
+    <div class="prompt-box">
+      <p id="regexPrompt">Write a JavaScript regex for dates like 2026-12-23. Limit months to 01 to 12 and days to 01 to 31. Explain each part in one line. Then list 5 strings that must match and 5 that must fail.</p>
+      <button type="button" class="pill" data-copy="regexPrompt">Copy prompt</button>
+    </div>
+    <p style="margin:40px 0 12px; font-size:19px; color:#a1a1a6;">The better answer</p>
+    <div class="mono" style="font-size:clamp(17px, 2.5vw, 32px); line-height:1.5;">^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$</div>
+    <p style="margin-top:20px; color:#a1a1a6;">The AI answers here are examples. Yours may look different, so test it.</p>
+  </section>
+
+  <section class="band grey">
+    <div class="inner center">
+      <h2 class="h-mid">Try to break it.</h2>
+      <label class="sub" for="tryDate" style="display:block; margin-bottom:28px;">Type a date, or pick one below.</label>
+      <input class="try-input mono" id="tryDate" type="text" value="2026-19-45" autocomplete="off" spellcheck="false">
+      <div class="chips">
+        <button type="button" class="chip mono" data-date="2026-12-23">2026-12-23</button>
+        <button type="button" class="chip mono" data-date="2026-19-45">2026-19-45</button>
+        <button type="button" class="chip mono" data-date="2026-02-31">2026-02-31</button>
+        <button type="button" class="chip mono" data-date="23/12/2026">23/12/2026</button>
+      </div>
+      <div class="results" aria-live="polite" style="text-align:left;">
+        <div><span>First answer</span><strong id="resFirst"></strong></div>
+        <div><span>Better answer</span><strong id="resFixed"></strong></div>
+        <div><span>Regex plus the calendar check</span><strong id="resReal"></strong></div>
+      </div>
+      <p style="margin-top:28px;"><a href="/tools/regex-tester/">Test your own pattern in the Regex Tester</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split middle">
+      <div>
+        <h2 class="h-mid">Regex can’t read a calendar.</h2>
+        <p>Even the better pattern accepts 31 February. Use regex to check the shape, then let your code check that the date is real.</p>
+      </div>
+      <pre class="dark mono" style="overflow-wrap:normal;">function isRealDate(text) {
+  const date = new Date(text + 'T00:00:00Z');
+  return !isNaN(date) &amp;&amp;
+    date.toISOString().slice(0, 10) === text;
+}
+
+isRealDate('2026-12-23'); // true
+isRealDate('2026-02-31'); // false</pre>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/fix-a-docker-error/"><span class="name">Fix a Docker error with AI</span><span>AI guide</span></a>
+        <a class="tile pale" href="/tools/regex-escape/"><span class="name">Match text that has dots and brackets in it</span><span>Regex Escape</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+<script src="/assets/js/date-check.js"></script>
+</body>
+</html>

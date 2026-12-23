@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summarise a long PDF without losing details | Aisk</title>
+<meta name="description" content="Get a PDF summary you can trust: ask for page numbers and exact quotes, then check the figures.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/summarise-a-pdf/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Summarise a long PDF without losing details.</h1>
+    <p>A short summary has to leave things out. Make sure it isn’t the part that matters.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Summarise this report.</div>
+      <div class="reply words">A strong year for Harbour Cafe. Sales grew 12% to $480,000.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">Right number.<br>Wrong story.</h2>
+      <div>
+        <p>Page 2 says that without a one-off festival contract, sales fell 3%. Someone deciding on a lease renewal needs that sentence more than any other.</p>
+        <p>The figure is correct. The condition attached to it is gone, and nothing in the summary tells you so.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Ask for the page.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">Summarise this PDF in 5 points for someone who must decide [decision]. For every figure, give the page number and quote the sentence it came from. Then list anything that limits or contradicts those figures, such as one-off events, footnotes and changed definitions. If you could not read a page, tell me which one.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Name the decision.</strong> It tells AI which details matter.</li>
+      <li><strong>Quote the sentence.</strong> A quote is easy to search for.</li>
+      <li><strong>Ask for the limits.</strong> Footnotes are where the story changes.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Check the numbers.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Search for each quote</h3>
+          <p>Open the PDF and press Ctrl+F, or Command+F on a Mac. If the quote is not there word for word, do not use that point.</p>
+        </li>
+        <li>
+          <h3>List every figure at once</h3>
+          <p>If you use a command line, this finds every percentage in the file. It needs the free Poppler tools.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">pdftotext -layout report.pdf - | grep -n '%'</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">2:Sales grew 12% to $480,000.
+3:Without the one-off festival contract, sales fell 3%.</pre>
+        </li>
+        <li>
+          <h3>Check that it can be read</h3>
+          <p>If that command prints nothing, or you cannot select the text, the PDF may be a scan. AI then has to read pictures of pages, so check its numbers with extra care.</p>
+        </li>
+        <li>
+          <h3>Ask before you upload</h3>
+          <p>Contracts, health records and staff files may not be yours to share. Check the rules where you work.</p>
+        </li>
+      </ol>
+      <p class="small-print">The AI answer and the report are examples. We made a two-page PDF with those sentences and ran the search on it.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/notes-to-a-spreadsheet/"><span class="name">Turn messy notes into a spreadsheet</span><span>AI guide</span></a>
+        <a class="tile pale" href="/ai-guides/keep-secrets-out-of-ai/"><span class="name">Use AI without leaking passwords or keys</span><span>AI guide</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

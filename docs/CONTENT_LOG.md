@@ -5,6 +5,22 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-23 — New light design, AI guides section and prompts page
+**Status:** SHIPPED
+
+- `/` rebuilt around AI how-tos. Tools, error fixes and cheat sheets are all
+  still linked from it.
+- `/ai-guides/` has ten guides for developers. The AI answers in them are
+  written as examples and labelled that way. The code and command results were
+  run for real, except where a guide says otherwise.
+- `/prompts/` has a prompt builder and 30 prompts to copy.
+- The whole site moved from the dark terminal look to the light design. The
+  shared look is in `assets/css/main.css`; the full-width pages also load
+  `assets/css/ai.css`.
+- The menu is now AI Guides, Prompts, Tools, Fix an Error. Cheat sheets
+  (`/guides/`), Blog and About moved to the footer.
+- Fixed: typing "/" in a tool jumped to the search box and lost the character.
+
 ## 2026-09-12 — Deepened all remaining thin tool pages; 6 more error categories (24 total in /errors/)
 **Status:** SHIPPED
 

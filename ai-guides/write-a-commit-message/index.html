@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a clear commit message from a diff | Aisk</title>
+<meta name="description" content="A diff shows what changed, not why. Get a useful commit message from AI by giving it the reason.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/write-a-commit-message/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Get a clear commit message from a diff.</h1>
+    <p>A diff shows what changed. Only you know why.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Write a commit message for this diff.</div>
+      <div class="reply mono">Update timeout value to improve performance</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">Sounds good.<br>Made up.</h2>
+      <div>
+        <p>The change lets uploads run for 30 seconds instead of 5, because large photos were failing on slow connections. It does not make anything faster.</p>
+        <p>The reason was not in the diff, so AI filled the gap. In a year, someone will read that message and believe it.</p>
+      </div>
+    </div>
+    <div class="inner" style="margin-top:34px;"><pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">-const TIMEOUT_MS = 5000;
++const TIMEOUT_MS = 30000;</pre></div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Give it the reason.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">Write a commit message for this diff. The reason for the change is: [reason]. First line: under 50 characters, starting with a verb, saying what is different for the user. Then a blank line and one or two sentences on why. Do not add a reason that I did not give you. If the diff does two unrelated things, tell me to split it.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Write one honest line.</strong> “Big photos failed on slow wifi” is enough.</li>
+      <li><strong>Ban invented reasons.</strong> Say it in the prompt, every time.</li>
+      <li><strong>Ask about splitting.</strong> Two changes in one commit are hard to undo.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Read it like a stranger.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Send only what you are committing</h3>
+          <p>Look through it for passwords and keys before you paste it anywhere.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">git diff --staged</pre>
+        </li>
+        <li>
+          <h3>Compare each claim with the diff</h3>
+          <p>A better message for this change could be:</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">Allow 30 seconds for uploads
+
+Large photos failed on slow connections because the
+upload stopped after 5 seconds.</pre>
+        </li>
+        <li>
+          <h3>Check the length</h3>
+          <p>Many tools cut off a long first line. After you commit, count it.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">git log -1 --format=%s | tr -d '\n' | wc -c</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">28</pre>
+        </li>
+        <li>
+          <h3>Fix it before you push</h3>
+          <p>This lets you edit the last message. If you have already pushed it, leave it alone.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">git commit --amend</pre>
+        </li>
+      </ol>
+      <p class="small-print">The AI answers are examples. We made this commit and the length is real.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/summarise-a-pdf/"><span class="name">Summarise a long PDF without losing details</span><span>AI guide</span></a>
+        <a class="tile pale" href="/guides/cli/"><span class="name">Git commands to copy</span><span>Cheat sheet</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

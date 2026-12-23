@@ -5,155 +5,198 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevFixTools — Free Developer Tools, Error Solutions &amp; Guides</title>
-<meta name="description" content="Free, client-side developer tools (JSON formatter, Base64, JWT decoder, UUID generator...), error troubleshooting guides, and practical programming references. No login, no tracking.">
+<title>Aisk: Practical AI Guides, Prompts &amp; Free Developer Tools</title>
+<meta name="description" content="Practical AI how-to guides, 30 prompts to copy, and free developer tools that run in your browser: JSON formatter, regex tester, JWT decoder and more. No login.">
 <link rel="canonical" href="https://www.skservices.co.nz/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
 </head>
 <body>
 
 <div id="site-header"></div>
 
-<div class="shell no-sidebar">
-  <main class="wide">
-    <div class="hero">
-      <h1>Developer tools, error <span>solutions</span>, and practical guides.</h1>
-      <p>DevFixTools is a free collection of client-side utilities, copy-pasteable fixes for common error messages, and no-nonsense reference guides. Every tool runs entirely in your browser — there's no login, no server round-trip, and nothing you paste in is ever tracked or stored.</p>
+<main class="full">
+<section class="lead">
+    <h1>AI that does the job.</h1>
+    <p>Practical guides, ready prompts and free tools to check every answer.</p>
+    <div class="pill-row" style="margin-top:28px;">
+      <a class="pill" href="/ai-guides/">Start with a guide</a>
+      <a class="pill line" href="/prompts/">Browse prompts</a>
     </div>
-
-    <div class="section-block">
-      <div class="section-block-head">
-        <h2>Popular tools</h2>
-        <a href="/tools/">see all →</a>
+    <div class="laptop">
+      <div class="lid">
+        <div class="chat">
+          <div class="ask">Write a regex for dates. Months stop at 12, days stop at 31.</div>
+          <div class="reply mono">^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$</div>
+          <div class="checks"><span>2026-12-23 passes</span><span>2026-19-45 fails</span></div>
+        </div>
       </div>
-      <div class="grid">
-        <a class="grid-card" href="/tools/json-formatter/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">JSON Formatter</div>
-          <div class="g-desc">Format, minify and validate JSON with precise error locations.</div>
-        </a>
-        <a class="grid-card" href="/tools/base64-encoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Base64 Encoder</div>
-          <div class="g-desc">UTF-8 safe text to Base64, and back again.</div>
-        </a>
-        <a class="grid-card" href="/tools/base64-decoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Base64 Decoder</div>
-          <div class="g-desc">Decode Base64 strings back to readable text.</div>
-        </a>
-        <a class="grid-card" href="/tools/url-encoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">URL Encoder</div>
-          <div class="g-desc">Percent-encode strings and query parameters.</div>
-        </a>
-        <a class="grid-card" href="/tools/url-decoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">URL Decoder</div>
-          <div class="g-desc">Decode percent-encoded URLs and query strings.</div>
-        </a>
-        <a class="grid-card" href="/tools/jwt-decoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">JWT Decoder</div>
-          <div class="g-desc">Inspect a JWT's header and payload claims. No signature check, no network call.</div>
-        </a>
-        <a class="grid-card" href="/tools/uuid-generator/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">UUID Generator</div>
-          <div class="g-desc">Generate v4 UUIDs in bulk, with or without hyphens.</div>
-        </a>
-        <a class="grid-card" href="/tools/timestamp-converter/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Timestamp Converter</div>
-          <div class="g-desc">Unix timestamp ⇄ human-readable date, both directions.</div>
-        </a>
-        <a class="grid-card" href="/tools/regex-tester/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Regex Tester</div>
-          <div class="g-desc">Test a regex against sample text with live match highlighting and capture groups.</div>
-        </a>
+      <div class="base"></div>
+    </div>
+  </section>
+
+  <section class="band grey" style="padding-left:0; padding-right:0;">
+    <div class="shelf-head">
+      <h2 class="h-mid">Ten guides. Real tasks.</h2>
+      <div class="arrows">
+        <button type="button" data-shelf="-1" aria-label="Previous guides"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M11.5 3l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button type="button" data-shelf="1" aria-label="More guides"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M6.5 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
       </div>
     </div>
+    <div class="shelf" id="guideShelf" tabindex="0" role="region" aria-label="AI guides">
+      <a class="tile navy" href="/ai-guides/write-a-regex/">
+        <span><span class="kind">Code</span><span class="name">Write a regex with AI, then test it</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">.*</span></span>
+      </a>
+      <a class="tile" href="/ai-guides/fix-a-docker-error/">
+        <span><span class="kind">Errors</span><span class="name">Fix a Docker error with AI</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">&gt;_</span></span>
+      </a>
+      <a class="tile pale" href="/ai-guides/understand-unfamiliar-code/">
+        <span><span class="kind">Code</span><span class="name">Understand unfamiliar code before you change it</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">?</span></span>
+      </a>
+      <a class="tile blue" href="/ai-guides/write-unit-tests/">
+        <span><span class="kind">Code</span><span class="name">Write unit tests that catch real bugs</span></span>
+        <span class="foot"><span>3 min read</span><span class="art" aria-hidden="true">ok</span></span>
+      </a>
+      <a class="tile" href="/ai-guides/api-response-to-types/">
+        <span><span class="kind">Code</span><span class="name">Turn an API response into typed code</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">{}</span></span>
+      </a>
+      <a class="tile navy" href="/ai-guides/read-an-error-log/">
+        <span><span class="kind">Errors</span><span class="name">Find the real cause in a long error log</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">!</span></span>
+      </a>
+      <a class="tile" href="/ai-guides/write-a-commit-message/">
+        <span><span class="kind">Code</span><span class="name">Get a clear commit message from a diff</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">+-</span></span>
+      </a>
+      <a class="tile pale" href="/ai-guides/summarise-a-pdf/">
+        <span><span class="kind">Writing</span><span class="name">Summarise a long PDF without losing details</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">¶</span></span>
+      </a>
+      <a class="tile blue" href="/ai-guides/notes-to-a-spreadsheet/">
+        <span><span class="kind">Writing</span><span class="name">Turn messy notes into a spreadsheet</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">#</span></span>
+      </a>
+      <a class="tile" href="/ai-guides/keep-secrets-out-of-ai/">
+        <span><span class="kind">Safety</span><span class="name">Use AI without leaking passwords or keys</span></span>
+        <span class="foot"><span>2 min read</span><span class="art" aria-hidden="true">***</span></span>
+      </a>
+    </div>
+  </section>
 
-    <div class="section-block">
-      <div class="section-block-head">
-        <h2>Guides</h2>
-        <a href="/guides/">see all →</a>
+  <section class="band black">
+    <h2 class="h-big">30 prompts. One tap.</h2>
+    <p class="sub">Pick a task, copy the prompt and fill in the blanks.</p>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="true" data-prompt="I ran [command] and got the error below. Give me the likely cause, one command to confirm it, then the smallest safe fix.">Fix an error</button>
+      <button type="button" class="chip" aria-pressed="false" data-prompt="List only problems that could cause a bug. For each one, show the line, why it fails and the smallest fix.">Review my code</button>
+      <button type="button" class="chip" aria-pressed="false" data-prompt="Summarise this in 5 points for someone who must decide today. Quote the page number for every figure.">Summarise a PDF</button>
+      <button type="button" class="chip" aria-pressed="false" data-prompt="Turn these notes into a table with [columns]. If something is missing, leave it blank. Do not guess.">Tidy my notes</button>
+    </div>
+    <div class="prompt-box">
+      <p id="homePrompt" aria-live="polite">I ran [command] and got the error below. Give me the likely cause, one command to confirm it, then the smallest safe fix.</p>
+      <button type="button" class="pill" data-copy="homePrompt">Copy prompt</button>
+    </div>
+    <div class="links">
+      <a href="/prompts/#all">See all 30 prompts</a>
+      <a href="/prompts/">Open the prompt builder</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner center">
+      <h2 class="h-mid">Trust it. After you check it.</h2>
+      <p class="sub">Free tools that run in your browser. What you paste stays with you.</p>
+      <div class="tool-tiles" style="text-align:left;">
+        <a class="tool-tile" href="/tools/json-formatter/">
+          <span class="art" aria-hidden="true">{ }</span>
+          <span><strong>JSON Formatter</strong><span class="what">Format, minify and check JSON</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/regex-tester/">
+          <span class="art" aria-hidden="true">.*</span>
+          <span><strong>Regex Tester</strong><span class="what">Match and highlight as you type</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/jwt-decoder/">
+          <span class="art" aria-hidden="true">a.b.c</span>
+          <span><strong>JWT Decoder</strong><span class="what">Read a token in your browser</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/base64-encoder/">
+          <span class="art" aria-hidden="true">A&gt;64</span>
+          <span><strong>Base64 Encoder</strong><span class="what">Text to Base64</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/base64-decoder/">
+          <span class="art" aria-hidden="true">64&gt;A</span>
+          <span><strong>Base64 Decoder</strong><span class="what">Base64 back to text</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/url-encoder/">
+          <span class="art" aria-hidden="true">%20</span>
+          <span><strong>URL Encoder</strong><span class="what">Make text safe for a link</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/url-decoder/">
+          <span class="art" aria-hidden="true">a b</span>
+          <span><strong>URL Decoder</strong><span class="what">Make a link readable</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/uuid-generator/">
+          <span class="art" aria-hidden="true">v4</span>
+          <span><strong>UUID Generator</strong><span class="what">Create v4 IDs in bulk</span></span>
+        </a>
+        <a class="tool-tile" href="/tools/timestamp-converter/">
+          <span class="art" aria-hidden="true">12:00</span>
+          <span><strong>Timestamp Converter</strong><span class="what">Unix time to dates and back</span></span>
+        </a>
       </div>
-      <div class="grid">
-        <a class="grid-card" href="/guides/css/">
-          <div class="g-title">CSS</div>
-          <div class="g-desc">Flexbox, grid, custom properties and other everyday CSS patterns. 5 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/javascript/">
-          <div class="g-title">JavaScript</div>
-          <div class="g-desc">Array methods, optional chaining, async/await and fetch. 3 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/python/">
-          <div class="g-title">Python</div>
-          <div class="g-desc">Comprehensions, f-strings, and context managers. 3 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/cli/">
-          <div class="g-title">CLI &amp; Git</div>
-          <div class="g-desc">Git, bash, SSH and GPG commands you keep forgetting. 4 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/api/">
-          <div class="g-title">API Reference</div>
-          <div class="g-desc">HTTP status codes and REST verbs at a glance. 2 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/markdown/">
-          <div class="g-title">Markdown</div>
-          <div class="g-desc">Headers, links, tables and syntax reference. 4 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/docker/">
-          <div class="g-title">Docker</div>
-          <div class="g-desc">Core Docker CLI commands for images and containers. 4 cards</div>
-        </a>
+      <p style="margin-top:28px;"><a href="/tools/">See all 14 tools</a></p>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="error-box">
+      <h2 class="h-mid">Stuck on an error? Start here.</h2>
+      <div class="rows">
+        <a href="/errors/docker/container-name-in-use/"><strong>Docker</strong>Container name already in use</a>
+        <a href="/errors/git/fatal-not-a-git-repository/"><strong>Git</strong>fatal: not a git repository</a>
+        <a href="/errors/mysql/access-denied-for-user/"><strong>MySQL</strong>Access denied for user</a>
+        <a href="/errors/"><strong>See all error fixes</strong></a>
       </div>
     </div>
+  </section>
 
-    <div class="section-block">
-      <div class="section-block-head">
-        <h2>Fix an error</h2>
-        <a href="/errors/">see all →</a>
-      </div>
-      <div class="grid">
-        <a class="grid-card" href="/errors/docker/container-name-in-use/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Docker: container name already in use</div>
-          <div class="g-desc">The container name "/x" is already in use — how to remove, rename, or reuse it.</div>
-        </a>
-        <a class="grid-card" href="/errors/git/fatal-not-a-git-repository/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Git: fatal: not a git repository</div>
-          <div class="g-desc">Why git can't find a repo here, and how to fix or recover it.</div>
-        </a>
-        <a class="grid-card" href="/errors/mysql/access-denied-for-user/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">MySQL: Access denied for user</div>
-          <div class="g-desc">Why the same password can work and fail depending on host — and how to fix it.</div>
-        </a>
+  <section class="band tight">
+    <div class="inner center">
+      <h2 class="h-small" style="margin-bottom:22px;">Quick cheat sheets</h2>
+      <div class="chips">
+        <a class="chip" href="/guides/css/">CSS</a>
+        <a class="chip" href="/guides/javascript/">JavaScript</a>
+        <a class="chip" href="/guides/python/">Python</a>
+        <a class="chip" href="/guides/cli/">CLI &amp; Git</a>
+        <a class="chip" href="/guides/api/">API reference</a>
+        <a class="chip" href="/guides/markdown/">Markdown</a>
+        <a class="chip" href="/guides/docker/">Docker</a>
       </div>
     </div>
-  </main>
+  </section>
 
-  <aside class="ad-rail">
-    <span class="ad-label">Advertisement</span>
+  <section class="ad-band">
+    <span>Advertisement</span>
     <ins class="adsbygoogle"
          style="display:block"
          data-ad-client="ca-pub-3830116872007511"
          data-ad-slot="1171484549"
          data-ad-format="auto"
          data-full-width-responsive="true"></ins>
-  </aside>
-</div>
+  </section>
+</main>
 
 <div id="site-footer"></div>
 
 <script src="/assets/js/site-search.js"></script>
 <script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
 </body>
 </html>

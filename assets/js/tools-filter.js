@@ -64,7 +64,7 @@
 
   // keyboard shortcut: "/" focuses this filter, like the per-guide search does
   document.addEventListener('keydown', function(e){
-    if (e.key === '/' && document.activeElement !== input){
+    if (e.key === '/' && !e.target.closest('input, textarea, select')){
       e.preventDefault();
       input.focus();
     }

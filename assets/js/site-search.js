@@ -1,4 +1,17 @@
 window.SITE_INDEX = [
+  {title:'AI Guides',             url:'/ai-guides/',                category:'ai', popular:true, keywords:'ai how to guides chatgpt claude gemini copilot'},
+  {title:'Write a regex with AI', url:'/ai-guides/write-a-regex/',  category:'ai', keywords:'ai guide regex date pattern prompt test'},
+  {title:'Fix a Docker error with AI', url:'/ai-guides/fix-a-docker-error/', category:'ai', keywords:'ai guide docker port is already allocated container'},
+  {title:'Understand unfamiliar code before you change it', url:'/ai-guides/understand-unfamiliar-code/', category:'ai', keywords:'ai guide explain code side effects legacy'},
+  {title:'Write unit tests that catch real bugs', url:'/ai-guides/write-unit-tests/', category:'ai', keywords:'ai guide unit tests edge cases testing node'},
+  {title:'Turn an API response into typed code', url:'/ai-guides/api-response-to-types/', category:'ai', keywords:'ai guide json typescript types api optional null'},
+  {title:'Find the real cause in a long error log', url:'/ai-guides/read-an-error-log/', category:'ai', keywords:'ai guide log error crash root cause grep'},
+  {title:'Get a clear commit message from a diff', url:'/ai-guides/write-a-commit-message/', category:'ai', keywords:'ai guide git commit message diff'},
+  {title:'Summarise a long PDF without losing details', url:'/ai-guides/summarise-a-pdf/', category:'ai', keywords:'ai guide summarise summarize pdf report'},
+  {title:'Turn messy notes into a spreadsheet', url:'/ai-guides/notes-to-a-spreadsheet/', category:'ai', keywords:'ai guide notes csv table excel spreadsheet'},
+  {title:'Use AI without leaking passwords or keys', url:'/ai-guides/keep-secrets-out-of-ai/', category:'ai', keywords:'ai guide password secret api key token privacy safety'},
+  {title:'30 Prompts and Prompt Builder', url:'/prompts/',          category:'ai', popular:true, keywords:'ai prompts copy builder chatgpt claude gemini write review code summarise'},
+
   {title:'JSON Formatter',        url:'/tools/json-formatter/',     category:'tool', popular:true, keywords:'json format validate pretty print minify'},
   {title:'Base64 Encoder',        url:'/tools/base64-encoder/',     category:'tool', popular:true, keywords:'base64 encode string to base64'},
   {title:'Base64 Decoder',        url:'/tools/base64-decoder/',     category:'tool', keywords:'base64 decode string from base64'},

@@ -65,7 +65,7 @@
 
   // keyboard shortcut: "/" focuses the search bar, like GitHub
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== search){
+    if (e.key === '/' && !e.target.closest('input, textarea, select')){
       e.preventDefault();
       search.focus();
     }
