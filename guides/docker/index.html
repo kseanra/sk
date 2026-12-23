@@ -160,9 +160,9 @@ docker system df
 <span class="cm"># remove stopped containers, unused networks, dangling images, build cache</span>
 docker system prune
 
-<span class="cm"># also remove ALL unused images (not just dangling ones) and unused volumes</span>
+<span class="cm"># also remove ALL unused images (not just dangling ones) and unused anonymous volumes</span>
 docker system prune -a --volumes</pre>
-        <p class="desc">"Dangling" means an image layer with no tag at all, usually left behind by a rebuild — plain <code>prune</code> only touches those, so it's safe to run often. <code>-a</code> removes every image not used by a running container, tagged or not, and <code>--volumes</code> also deletes unused named volumes — run that combination deliberately, since it's the one that can actually delete data you meant to keep.</p>
+        <p class="desc">"Dangling" means an image layer with no tag at all, usually left behind by a rebuild — plain <code>prune</code> only touches those, so it's safe to run often. <code>-a</code> removes every image not used by a running container, tagged or not, and <code>--volumes</code> also deletes unused anonymous volumes. Named volumes are kept in current Docker versions, but older ones deleted them too, so check <code>docker volume ls</code> before you run that combination.</p>
       </article>
 
     </div>

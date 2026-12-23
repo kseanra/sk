@@ -47,7 +47,7 @@ dotnet restore
 dotnet build</pre>
       <p>Confirm the assembly actually exists next to your executable after building, and check its file version:</p>
       <pre>ls bin/Debug/net8.0/*.dll   # or the equivalent output folder for your TFM</pre>
-      <p>On a deployment target, check which runtimes are actually installed — an app targeting <code>net8.0</code> will fail to load its dependencies if only the .NET 6 runtime is present:</p>
+      <p>On a deployment target, check which runtimes are actually installed — an app targeting <code>net8.0</code> needs a .NET 8 runtime, and by default will not run on a machine that only has .NET 6:</p>
       <pre>dotnet --list-runtimes</pre>
       <p>For classic .NET Framework projects hitting a version conflict between two references, add an explicit binding redirect to <code>app.config</code> / <code>web.config</code> so the runtime knows which version to prefer:</p>
       <pre>&lt;dependentAssembly&gt;
@@ -56,7 +56,9 @@ dotnet build</pre>
 &lt;/dependentAssembly&gt;</pre>
 
       <h2>Stop guessing: read the actual bind log</h2>
-      <p>If the cause still isn't obvious, stop guessing and turn on assembly binding logging with the Fusion Log Viewer (<code>fuslogvw.exe</code>, ships with Visual Studio / the Windows SDK) or the <code>COMPLUS_ETWEnabled</code>/<code>MDA</code> equivalents on newer runtimes. It logs exactly which paths the loader probed for the failing assembly and why each one was rejected — which turns "could not load file or assembly" from a guessing game into a five-second read.</p>
+      <p>If the cause still isn't obvious, record what the loader is doing. On classic .NET Framework, use the Fusion Log Viewer (<code>fuslogvw.exe</code>, included with Visual Studio). On .NET 5 or later that tool doesn't apply, so use <a href="https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/collect-details" target="_blank" rel="noopener"><code>dotnet-trace</code></a> instead:</p>
+      <pre>dotnet-trace collect --providers Microsoft-Windows-DotNETRuntime:4 -- dotnet MyApp.dll</pre>
+      <p>Both show where the loader looked for the assembly and why it was not accepted. The trace file opens in PerfView on Windows.</p>
     </div>
   </main>
 

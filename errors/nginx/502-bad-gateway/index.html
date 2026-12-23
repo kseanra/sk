@@ -35,7 +35,7 @@ nginx</pre>
         <li>The upstream app isn't running, crashed, or is mid-restart (very common right after a deploy).</li>
         <li>Nginx's <code>proxy_pass</code> points at the wrong port or the wrong Unix socket path for what's actually running.</li>
         <li>A Unix socket file exists, but its permissions don't allow nginx's worker process (often running as <code>www-data</code> or <code>nginx</code>) to connect to it.</li>
-        <li>The upstream took too long to respond and the connection was closed, or it closed the connection itself mid-response.</li>
+        <li>The upstream accepted the connection, then closed it before sending a complete response, for example because the app crashed or hit its own time limit.</li>
       </ul>
 
       <h2>Fix it</h2>
@@ -44,13 +44,13 @@ nginx</pre>
       <p>Typical lines look like <code>connect() failed (111: Connection refused)</code> (nothing listening where nginx expected) or <code>connect() to unix:/run/app.sock failed (13: Permission denied)</code> (a socket permissions problem specifically).</p>
       <p>Confirm the app itself is actually up:</p>
       <pre>systemctl status myapp</pre>
-      <p>If it's a socket permissions issue, check the socket file's owner and mode, and that nginx's user is in the right group to reach it. If it's a timeout under load rather than a hard failure, you can raise the ceiling in the relevant <code>server</code> or <code>location</code> block:</p>
+      <p>If it's a socket permissions issue, check the socket file's owner and mode, and that nginx's user is in the right group to reach it. If the log says <code>upstream timed out</code>, visitors normally see a 504 instead, and you can raise the limit in the relevant <code>server</code> or <code>location</code> block:</p>
       <pre>proxy_connect_timeout 10s;
 proxy_read_timeout    30s;</pre>
       <p>Treat a timeout increase as a stopgap, not a fix — if the upstream is genuinely too slow under normal load, the real problem is on the app side.</p>
 
       <h2>502 vs 504 — they're not the same problem</h2>
-      <p>504 Gateway Timeout means nginx never got a response from the upstream at all within the allowed time — the connection was made, but nothing came back in time. 502 means either the connection itself failed (refused, reset) or the upstream sent back something nginx couldn't parse as a valid HTTP response. Raising <code>proxy_read_timeout</code> can fix a 504; it does nothing for a 502 caused by the upstream being down or misconfigured, so check the error log first rather than assuming it's a timing issue.</p>
+      <p>504 Gateway Timeout means nginx gave up waiting: the upstream took too long to accept the connection or to send a response. 502 means either the connection itself failed (refused, reset) or the upstream sent back something nginx couldn't parse as a valid HTTP response. Raising <code>proxy_read_timeout</code> can fix a 504; it does nothing for a 502 caused by the upstream being down or misconfigured, so check the error log first rather than assuming it's a timing issue.</p>
     </div>
   </main>
 

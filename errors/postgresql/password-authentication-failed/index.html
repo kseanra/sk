@@ -46,7 +46,7 @@ FATAL:  password authentication failed for user "postgres"</pre>
       <pre>sudo systemctl reload postgresql</pre>
 
       <h2>The Docker version of this error</h2>
-      <p>Running Postgres in a container, the equivalent trap is starting the container once without <code>POSTGRES_PASSWORD</code> set — the password is only initialized on the <i>first</i> startup with an empty data directory, so setting the environment variable on a container whose volume already has data does nothing. If you set the password after the fact, either connect and run <code>ALTER USER</code> as above, or wipe the data volume and let it reinitialize with the variable set correctly.</p>
+      <p>Running Postgres in a container, the equivalent trap is changing <code>POSTGRES_PASSWORD</code> after the first start — the password is only initialized on the <i>first</i> startup with an empty data directory, so changing the variable on a container whose volume already has data does nothing. To change it later, either connect and run <code>ALTER USER</code> as above, or, only if you can lose everything in the database, delete the data volume and let it start again.</p>
     </div>
   </main>
 

@@ -30,7 +30,7 @@
 my-app-7d8f9c6b4-x2kqz   0/1     CrashLoopBackOff   7          6m</pre>
 
       <h2>Why it happens</h2>
-      <p><code>CrashLoopBackOff</code> just means Kubernetes tried to start the container, the container process exited (crashed, or exited cleanly with a non-zero code), and Kubernetes is now waiting progressively longer between restart attempts (the "backoff") to avoid hammering a container that's never going to succeed. It's a symptom, not a diagnosis — the actual cause is almost always in the application's own logs from the crashed attempt, not in anything Kubernetes itself reports directly.</p>
+      <p><code>CrashLoopBackOff</code> just means Kubernetes tried to start the container, the container process exited (it crashed, or it simply finished when Kubernetes expected it to keep running), and Kubernetes is now waiting progressively longer between restart attempts (the "backoff") to avoid hammering a container that's never going to succeed. It's a symptom, not a diagnosis — the actual cause is almost always in the application's own logs from the crashed attempt, not in anything Kubernetes itself reports directly.</p>
 
       <h2>Fix it — find the real error first</h2>
       <p>The single most useful command here is checking the logs from the <i>previous</i> (crashed) attempt, not the current one, since a fast-crashing container may not have current logs yet:</p>
@@ -43,7 +43,7 @@ my-app-7d8f9c6b4-x2kqz   0/1     CrashLoopBackOff   7          6m</pre>
       <h2>Common root causes once you can see the real error</h2>
       <ul>
         <li><b>Missing configuration</b> — a required environment variable, ConfigMap, or Secret the container expects isn't mounted or set.</li>
-        <li><b>Failing readiness/liveness probe</b> combined with a startup that's simply slower than the probe's initial delay — the app is fine, but Kubernetes keeps killing it before it finishes booting.</li>
+        <li><b>Failing liveness or startup probe</b> because the app starts more slowly than the probe allows — the app is fine, but Kubernetes keeps restarting it before it finishes booting. A failing <i>readiness</i> probe does not restart the container; it only stops traffic being sent to it.</li>
         <li><b>OOMKilled</b> — the container's memory limit is set lower than what it actually needs; check <code>resources.limits.memory</code> in the pod spec.</li>
         <li><b>Wrong command or entrypoint</b> — the image's <code>CMD</code>/<code>ENTRYPOINT</code> exits immediately because it was built for a different invocation than the one the pod spec provides.</li>
       </ul>

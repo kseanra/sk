@@ -45,8 +45,8 @@ ls -la</pre>
 git status</pre>
       <p>If this is genuinely a new project and you meant to start tracking it with Git for the first time, initialize a repository here:</p>
       <pre>git init</pre>
-      <p>If <code>.git</code> used to exist in this exact folder and is now gone, a bare <code>git init</code> only creates an <i>empty</i> repository — it does not recover your previous commit history, branches, or remotes. In that case your best option is usually to re-clone from the remote (GitHub, GitLab, etc.) if one exists:</p>
-      <pre>git clone &lt;remote-url&gt; .</pre>
+      <p>If <code>.git</code> used to exist in this exact folder and is now gone, a bare <code>git init</code> only creates an <i>empty</i> repository — it does not recover your previous commit history, branches, or remotes. In that case your best option is usually to re-clone from the remote (GitHub, GitLab, etc.) if one exists. Clone into a new folder, because Git will not clone into one that already has files, then copy across any work you had not pushed:</p>
+      <pre>git clone &lt;remote-url&gt; recovered-project</pre>
       <p>If there's no remote and no backup, the history is likely unrecoverable — check any local backups, IDE local history, or CI artifacts that might still hold a copy.</p>
 
       <h2>Related: checking where you are</h2>

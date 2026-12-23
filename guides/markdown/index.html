@@ -82,7 +82,7 @@ Auto-linked: https://example.com becomes clickable on its own
 Footnote reference[^1]
 
 [^1]: The footnote text, rendered at the bottom of the document.</pre>
-        <p class="desc">Task lists, strikethrough, autolinks and footnotes are GitHub Flavored Markdown (GFM) extensions, not part of the original CommonMark spec. They render correctly on GitHub, GitLab, and most modern renderers, but can show up as literal text — <code>- [ ]</code>, <code>~~text~~</code> — on a stricter parser, like some static site generators or npm's registry README renderer. Check the target before relying on them.</p>
+        <p class="desc">Task lists, strikethrough, bare-link autolinks and footnotes are GitHub additions, not part of the CommonMark spec. They render correctly on GitHub, GitLab, and most modern renderers, but can show up as literal text — <code>- [ ]</code>, <code>~~text~~</code> — on a stricter parser, like some static site generators. Check the target before relying on them.</p>
       </article>
 
       <article class="card" data-cat="markdown" data-search="markdown common mistakes not rendering list blank line indent nested code block line break">
@@ -92,17 +92,17 @@ Footnote reference[^1]
           <span class="tag">md</span>
           <button class="copy-btn">copy</button>
         </div>
-        <pre><span class="cm"># no blank line before a list → merges into the paragraph</span>
+        <pre><span class="cm"># no blank line before a list → some renderers merge it into the paragraph</span>
 This is a paragraph
-- item one          <span class="cm">← renders as plain text, not a list</span>
+- item one          <span class="cm">← a list on GitHub, plain text in stricter renderers</span>
 
 This is a paragraph
 
-- item one           <span class="cm">← blank line above → renders as a real list</span>
+- item one           <span class="cm">← blank line above → a list everywhere</span>
 
-<span class="cm"># nesting needs 4-space indent, not 2</span>
+<span class="cm"># 4-space indent nests everywhere; 2 is enough on GitHub</span>
 - parent item
-    - nested item     <span class="cm">← 4 spaces (or a tab) — 2 often fails to nest</span>
+    - nested item     <span class="cm">← 4 spaces also works in older renderers</span>
 
 <span class="cm"># hard line break needs two trailing spaces (invisible!)</span>
 Line one
