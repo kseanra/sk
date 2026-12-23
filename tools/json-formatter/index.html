@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JSON Formatter &amp; Validator (Free, Online) | Aisk</title>
-<meta name="description" content="Format, minify and validate JSON online. Get the exact line and column of syntax errors. Runs entirely in your browser — nothing is uploaded.">
+<meta name="description" content="Format, minify and validate JSON online. See where a syntax error is. Runs entirely in your browser — nothing is uploaded.">
 <link rel="canonical" href="https://www.skservices.co.nz/tools/json-formatter/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/tools/">tools</a> / json formatter</div>
     <div class="tool-head">
       <h1 class="section-head">JSON Formatter &amp; Validator</h1>
-      <p class="section-sub">Paste JSON, format or minify it, and get the exact line/column of any syntax error. Everything happens locally in your browser.</p>
+      <p class="section-sub">Paste JSON, format or minify it, and see where a syntax error is. Everything happens locally in your browser.</p>
     </div>
 
     <div class="tool-panel">
@@ -67,7 +67,7 @@
         <li><code>undefined</code>, comments, or a bare function used as a value — none of these exist in the JSON spec, even though they're legal JavaScript</li>
       </ul>
       <h3>Reading the error message</h3>
-      <p>When parsing fails, the banner reports the exact line and column where the browser's parser gave up — for example, a trailing comma before a closing <code>]</code> is reported at the position of the <code>]</code> itself, since that's where the parser expected another value and found the end of the array instead. It won't tell you "line 12 has a trailing comma" directly, but knowing the exact position turns a search through a large payload into a single jump to the right spot.</p>
+      <p>When parsing fails, the banner shows the browser's own error message. When the browser gives a position, you also get the line and column. When it doesn't, the message quotes the unexpected character and the text around it instead. For a trailing comma, that character is the closing <code>]</code> or <code>}</code>, so look just before it.</p>
       <h3>Worked example</h3>
       <p>Paste <code>{name:'Ada', tags:['x','y',],}</code> and Format will report a parse error, because none of unquoted keys, single quotes, or trailing commas are valid JSON — even though every one of those is perfectly legal in a JavaScript object literal, which is where this input most often comes from (copying an object straight out of source code instead of a real JSON payload). The valid form is <code>{"name": "Ada", "tags": ["x", "y"]}</code>.</p>
       <p>Nothing you paste here is sent anywhere — parsing and formatting both run locally, using the browser's built-in <code>JSON.parse</code>/<code>JSON.stringify</code>, the same functions any JavaScript runtime uses under the hood.</p>

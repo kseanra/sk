@@ -29,14 +29,14 @@
       <pre>Error: connect ECONNREFUSED 127.0.0.1:6379</pre>
       <p>Or from the CLI directly:</p>
       <pre>Could not connect to Redis at 127.0.0.1:6379: Connection refused</pre>
-      <p>A "refused" connection means something answered at that address and actively said no — which is a different, more specific situation than a hang, and it usually points at one of a handful of causes.</p>
+      <p>A "refused" connection means the machine at that address was reached, but nothing was accepting connections on that port — which is a different, more specific situation than a hang, and it usually points at one of a handful of causes.</p>
 
       <h2>Why it happens</h2>
       <ul>
         <li>Redis isn't running at all — the most common cause, and the first thing to rule out.</li>
         <li>Redis is running, but listening on a different port or a different bind address than your app is configured to use.</li>
         <li><code>redis.conf</code> has <code>bind 127.0.0.1</code> (the default), so nothing outside the same machine can reach it — fine for a local dev box, a frequent surprise on a server or VM.</li>
-        <li>You're running Redis inside Docker and your app <i>isn't</i> — <code>127.0.0.1</code> inside a container refers to the container itself, not your host machine, so an app on the host trying to reach a containerized Redis via <code>127.0.0.1</code> will always be refused regardless of port-mapping mistakes.</li>
+        <li>You're running Redis inside Docker and your app <i>isn't</i>, but the container's port was never published. <code>127.0.0.1:6379</code> on the host reaches the container only if you started it with <code>-p 6379:6379</code> or an equivalent <code>ports:</code> entry.</li>
         <li>The reverse: your app is also in Docker, in a different container or network, and is trying <code>127.0.0.1</code> instead of the Redis container's service name.</li>
       </ul>
 
@@ -52,7 +52,7 @@ systemctl start redis
 # plain background process
 redis-server --daemonize yes</pre>
       <p>If Redis responds to <code>redis-cli ping</code> locally but your app still can't connect, the two aren't talking to the same host/port — double-check your app's actual connection string or environment variable, not just what you assume it is.</p>
-      <p>If Redis runs in Docker and your app runs on the host (or in a different container), <code>127.0.0.1</code> is very likely the whole problem. On the same Docker Compose network, use the service name instead of an IP:</p>
+      <p>If your app also runs in Docker, <code>127.0.0.1</code> is very likely the whole problem: inside a container it means that container, not the Redis one. On the same Docker Compose network, use the service name instead. The <code>ports</code> entry below is what lets an app on the host connect to <code>127.0.0.1:6379</code>:</p>
       <pre>redis:
   image: redis:7
   ports:
@@ -61,7 +61,7 @@ redis-server --daemonize yes</pre>
 app:
   environment:
     - REDIS_HOST=redis   # not 127.0.0.1 or localhost</pre>
-      <p>From a non-Docker host process reaching into Docker Desktop on macOS/Windows, use <code>host.docker.internal</code> the other direction if your app is the one in the container and Redis is on the host.</p>
+      <p>The other way round, if your app is in a container and Redis runs directly on your computer, Docker Desktop on macOS and Windows lets the container reach it at <code>host.docker.internal</code>.</p>
       <p>If you need to allow connections from another real machine (not just container-to-container), edit <code>redis.conf</code>:</p>
       <pre>bind 0.0.0.0
 protected-mode no   # only if you also set a requirepass — never expose Redis with neither</pre>

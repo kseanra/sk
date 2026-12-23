@@ -30,11 +30,10 @@
       <p>Sometimes it's <code>(using password: NO)</code> instead — that variant means MySQL never even received a password, which is a different problem than a wrong one.</p>
 
       <h2>Why it happens</h2>
-      <p>This error almost never means "you have a typo in your password" as often as people assume. MySQL user accounts are actually identified by a <b><code>user</code>@<code>host</code></b> pair, not just a username — <code>'app'@'localhost'</code> and <code>'app'@'%'</code> are two completely separate accounts as far as MySQL is concerned, and can have different passwords or not exist at all. Common causes, roughly in order of likelihood:</p>
+      <p>A mistyped password is only one possible cause. MySQL user accounts are actually identified by a <b><code>user</code>@<code>host</code></b> pair, not just a username — <code>'app'@'localhost'</code> and <code>'app'@'%'</code> are two completely separate accounts as far as MySQL is concerned, and can have different passwords or not exist at all. Common causes, roughly in order of likelihood:</p>
       <ul>
         <li>The account exists for a different host pattern than the one you're connecting from (e.g. it was created as <code>'app'@'%'</code> but you're connecting from <code>localhost</code>, or vice versa).</li>
         <li>The password really is wrong, or was reset and the app's config wasn't updated.</li>
-        <li>An authentication plugin mismatch — MySQL 8 defaults new users to <code>caching_sha2_password</code>, which many older client libraries (older PHP, some Node/Python drivers) can't speak.</li>
         <li><code>(using password: NO)</code> specifically: your client or connection string isn't sending a password at all, even though one is required.</li>
       </ul>
 
@@ -47,8 +46,7 @@ GRANT ALL PRIVILEGES ON mydb.* TO 'app'@'%';
 FLUSH PRIVILEGES;</pre>
       <p>If the account exists but you just need to reset the password:</p>
       <pre>ALTER USER 'app'@'localhost' IDENTIFIED BY 'a-new-password';</pre>
-      <p>If the error only happens from certain client libraries and you suspect an auth plugin mismatch, switch that user back to the older, more broadly compatible plugin:</p>
-      <pre>ALTER USER 'app'@'localhost' IDENTIFIED WITH mysql_native_password BY 'the-password';</pre>
+      <p>If only an older client library fails, look at the exact message. A client that can't use MySQL 8's default <code>caching_sha2_password</code> method usually reports an authentication plugin or protocol problem, not error 1045. Update the client library. Switching the account back to <code>mysql_native_password</code> is no longer a lasting fix: that plugin is off by default in MySQL 8.4 and <a href="https://dev.mysql.com/doc/refman/9.7/en/native-pluggable-authentication.html" target="_blank" rel="noopener">was removed in MySQL 9.0</a>.</p>
 
       <h2>The localhost vs 127.0.0.1 trap</h2>
       <p>On most installs, connecting to <code>localhost</code> makes the MySQL client use a local Unix socket file, not TCP — and that socket connection is authenticated against the <code>'user'@'localhost'</code> row specifically. Connecting to <code>127.0.0.1</code> instead forces a real TCP connection, which is checked against <code>'user'@'127.0.0.1'</code> or <code>'user'@'%'</code>. If you've only ever granted one of the two, switching between <code>localhost</code> and <code>127.0.0.1</code> in your connection string can turn a working login into "access denied" with the exact same password — worth trying before you touch any permissions.</p>

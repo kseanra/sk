@@ -52,7 +52,6 @@
         '<span>Aisk: practical AI guides, with free tools to get the job done.</span>' +
         '<span class="foot-links">' +
           '<a href="/guides/">Cheat sheets</a>' +
-          '<a href="/blog/">Blog</a>' +
           '<a href="/about/">About</a>' +
           '<a href="/contact/">Contact</a>' +
           '<a href="/privacy/">Privacy</a>' +

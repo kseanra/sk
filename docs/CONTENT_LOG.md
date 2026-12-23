@@ -5,6 +5,16 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-24 — Content review fixes before asking AdSense for a new review
+**Status:** SHIPPED
+
+- Removed the empty `/blog/` page, and the ads on contact, about, legal and
+  menu-style pages. Do not put ads on pages like these again.
+- Privacy and cookie policies now cover Google Analytics.
+- Corrected factual errors on 9 error pages, 8 tool pages and 2 cheat sheets.
+- `.assetsignore` keeps this log and other private files off the live site.
+- Do not add more pages until AdSense has reviewed the site.
+
 ## 2026-12-23 — New light design, AI guides section and prompts page
 **Status:** SHIPPED
 
