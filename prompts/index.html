@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 AI Prompts to Copy, and a Prompt Builder | DevFixTools</title>
+<meta name="description" content="30 prompts to copy for code, errors, writing, data and safety, plus a free builder that turns three answers into a clear AI prompt.">
+<link rel="canonical" href="https://www.skservices.co.nz/prompts/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Ask better. Get better.</h1>
+    <p>Answer three questions to build a prompt, or copy one of 30 and fill in the [blanks].</p>
+  </section>
+
+  <section class="band tight">
+    <div class="inner builder">
+      <form>
+        <h2 class="h-small">Prompt builder</h2>
+        <div>
+          <label for="job">What do you want?</label>
+          <input class="box" id="job" type="text" value="Write a script that renames my photos by date">
+        </div>
+        <div>
+          <label for="must">What must be true?</label>
+          <textarea class="box" id="must" rows="3">It must run on Windows. It must never overwrite a file.</textarea>
+        </div>
+        <div>
+          <label for="shape">How should the answer look?</label>
+          <select class="box" id="shape">
+            <option value="code">Code with a short explanation</option>
+            <option value="steps">Numbered steps</option>
+            <option value="table">A table</option>
+            <option value="short">Five short points</option>
+          </select>
+        </div>
+      </form>
+      <div class="out">
+        <p id="built" aria-live="polite"></p>
+        <div>
+          <button type="button" class="pill white" data-copy="built">Copy prompt</button>
+          <span id="builtTip"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band grey" id="all">
+    <div class="inner">
+      <h2 class="h-mid center">30 prompts to copy.</h2>
+      <div class="find">
+        <label for="findPrompt">Search prompts</label>
+        <input class="box round" id="findPrompt" type="search">
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="Code" aria-pressed="false">Code</button>
+        <button type="button" class="chip" data-filter="Errors" aria-pressed="false">Errors</button>
+        <button type="button" class="chip" data-filter="Writing" aria-pressed="false">Writing</button>
+        <button type="button" class="chip" data-filter="Data" aria-pressed="false">Data</button>
+        <button type="button" class="chip" data-filter="Checking" aria-pressed="false">Checking</button>
+        <button type="button" class="chip" data-filter="Safety" aria-pressed="false">Safety</button>
+      </div>
+      <p class="center hidden" id="noPrompts" style="margin-top:34px;">No prompts match. Try a shorter word, or choose All.</p>
+      <div class="prompt-grid">
+        <article class="prompt-card" data-kind="Code">
+          <h3>Review my code</h3>
+          <p id="p1">Review this [language] code. List only problems that could cause a bug. For each one, show the line, why it fails and the smallest fix.</p>
+          <button type="button" class="pill soft" data-copy="p1" aria-describedby="p1">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Code">
+          <h3>Explain this function</h3>
+          <p id="p2">Explain what this function does in two sentences. Then list its inputs, its output and anything that could surprise me.</p>
+          <button type="button" class="pill soft" data-copy="p2" aria-describedby="p2">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Code">
+          <h3>Write a regex</h3>
+          <p id="p3">Write a [language] regex that matches [pattern]. It must reject [examples]. List 5 strings that match and 5 that fail.</p>
+          <button type="button" class="pill soft" data-copy="p3" aria-describedby="p3">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Code">
+          <h3>Write unit tests</h3>
+          <p id="p4">List the edge cases for this function first and wait for my reply. Then write one short test for each, using [framework].</p>
+          <button type="button" class="pill soft" data-copy="p4" aria-describedby="p4">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Code">
+          <h3>Simplify without breaking</h3>
+          <p id="p5">Make this code easier to read without changing what it does. Explain each change in one line.</p>
+          <button type="button" class="pill soft" data-copy="p5" aria-describedby="p5">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Code">
+          <h3>Write a commit message</h3>
+          <p id="p6">Write a commit message for this diff. First line under 50 characters. Then say why the change was made. Ask me if the reason is not clear.</p>
+          <button type="button" class="pill soft" data-copy="p6" aria-describedby="p6">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Code">
+          <h3>Turn JSON into types</h3>
+          <p id="p7">Turn this JSON into [TypeScript] types. Mark any field that might be missing or null, and tell me which ones you guessed.</p>
+          <button type="button" class="pill soft" data-copy="p7" aria-describedby="p7">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Code">
+          <h3>Convert to another language</h3>
+          <p id="p8">Convert this [language] code to [language]. Point out anything that behaves differently between the two.</p>
+          <button type="button" class="pill soft" data-copy="p8" aria-describedby="p8">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Errors">
+          <h3>Fix an exact error</h3>
+          <p id="p9">I ran [command] and got the error below. Give me the likely cause, one command to confirm it, then the smallest safe fix.</p>
+          <button type="button" class="pill soft" data-copy="p9" aria-describedby="p9">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Errors">
+          <h3>Read a long log</h3>
+          <p id="p10">Find the first thing that went wrong in this log, not the last. Quote the line and tell me how to confirm it.</p>
+          <button type="button" class="pill soft" data-copy="p10" aria-describedby="p10">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Errors">
+          <h3>It worked yesterday</h3>
+          <p id="p11">[Thing] worked yesterday and fails today. Ask me up to 5 questions, one at a time, to find out what changed.</p>
+          <button type="button" class="pill soft" data-copy="p11" aria-describedby="p11">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Errors">
+          <h3>Fix a Docker problem</h3>
+          <p id="p12">My container [name] will not start. List read-only commands I can run first. Warn me before any command that deletes data.</p>
+          <button type="button" class="pill soft" data-copy="p12" aria-describedby="p12">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Errors">
+          <h3>Undo a Git mistake</h3>
+          <p id="p13">I ran [command] by mistake. Tell me what it changed, how to check, and the safest way to undo it. Do not suggest a force push.</p>
+          <button type="button" class="pill soft" data-copy="p13" aria-describedby="p13">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Writing">
+          <h3>Summarise for a decision</h3>
+          <p id="p14">Summarise this in 5 points for someone who must decide [decision] today. Quote the page number for every figure.</p>
+          <button type="button" class="pill soft" data-copy="p14" aria-describedby="p14">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Writing">
+          <h3>Shorten an email</h3>
+          <p id="p15">Cut this email to under 100 words. Keep the request, the date and the names. Do not add anything new.</p>
+          <button type="button" class="pill soft" data-copy="p15" aria-describedby="p15">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Writing">
+          <h3>Explain it simply</h3>
+          <p id="p16">Explain [topic] to someone who has never written code. Use one everyday example and no jargon.</p>
+          <button type="button" class="pill soft" data-copy="p16" aria-describedby="p16">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Writing">
+          <h3>Write a README</h3>
+          <p id="p17">Write a README for this project with four parts: what it does, how to install it, one example, and common problems. Leave [blank] where you do not know.</p>
+          <button type="button" class="pill soft" data-copy="p17" aria-describedby="p17">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Writing">
+          <h3>Say no politely</h3>
+          <p id="p18">Write a short, friendly reply that says no to [request]. Give one honest reason and one other option.</p>
+          <button type="button" class="pill soft" data-copy="p18" aria-describedby="p18">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Writing">
+          <h3>Write a bug report</h3>
+          <p id="p19">Turn my notes into a bug report with steps to repeat it, what I expected and what happened. List any detail that is missing.</p>
+          <button type="button" class="pill soft" data-copy="p19" aria-describedby="p19">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Data">
+          <h3>Notes to a table</h3>
+          <p id="p20">Turn these notes into a table with [columns]. If something is missing, leave it blank. Do not guess.</p>
+          <button type="button" class="pill soft" data-copy="p20" aria-describedby="p20">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Data">
+          <h3>Write a SQL query</h3>
+          <p id="p21">Here are my tables: [tables]. Write a [database] query that returns [result]. Only read data. Explain each join.</p>
+          <button type="button" class="pill soft" data-copy="p21" aria-describedby="p21">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Data">
+          <h3>Clean a list</h3>
+          <p id="p22">Clean this list: remove duplicates and fix the spacing. Show me every row that you changed and why.</p>
+          <button type="button" class="pill soft" data-copy="p22" aria-describedby="p22">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Data">
+          <h3>Make sample data</h3>
+          <p id="p23">Make 10 rows of made-up test data with [columns]. Include 3 awkward rows, such as long names and empty values.</p>
+          <button type="button" class="pill soft" data-copy="p23" aria-describedby="p23">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Checking">
+          <h3>Check your own answer</h3>
+          <p id="p24">Read your last answer again. List every claim you are not sure about and how I can check each one myself.</p>
+          <button type="button" class="pill soft" data-copy="p24" aria-describedby="p24">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Checking">
+          <h3>Argue the other side</h3>
+          <p id="p25">Give me the three strongest reasons your last answer could be wrong.</p>
+          <button type="button" class="pill soft" data-copy="p25" aria-describedby="p25">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Checking">
+          <h3>Compare two options</h3>
+          <p id="p26">I am choosing between [A] and [B] for [task]. Give three reasons for each, then tell me what would change your answer.</p>
+          <button type="button" class="pill soft" data-copy="p26" aria-describedby="p26">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Checking">
+          <h3>Ask me first</h3>
+          <p id="p27">Before you answer, ask me the questions you need answered to do this well. Ask no more than five.</p>
+          <button type="button" class="pill soft" data-copy="p27" aria-describedby="p27">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Safety">
+          <h3>Make a safe example</h3>
+          <p id="p28">I cannot share my real file. Tell me how to write a small made-up version that still shows the problem with [topic].</p>
+          <button type="button" class="pill soft" data-copy="p28" aria-describedby="p28">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Safety">
+          <h3>Check a command</h3>
+          <p id="p29">Before I run this command, explain each part. Tell me if it deletes, overwrites or sends anything: [command]</p>
+          <button type="button" class="pill soft" data-copy="p29" aria-describedby="p29">Copy</button>
+        </article>
+        <article class="prompt-card" data-kind="Safety">
+          <h3>Find security risks</h3>
+          <p id="p30">Look for security problems in this code. For each one, say how it could be misused and how to fix it. Say so if you find none.</p>
+          <button type="button" class="pill soft" data-copy="p30" aria-describedby="p30">Copy</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

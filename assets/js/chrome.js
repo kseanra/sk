@@ -12,11 +12,10 @@
   document.head.appendChild(adsLoader);
 
   var SECTIONS = [
-    {label:'tools',  href:'/tools/'},
-    {label:'guides', href:'/guides/'},
-    {label:'errors', href:'/errors/'},
-    {label:'blog',   href:'/blog/'},
-    {label:'about',  href:'/about/'}
+    {label:'AI Guides',    href:'/ai-guides/'},
+    {label:'Prompts',      href:'/prompts/'},
+    {label:'Tools',        href:'/tools/'},
+    {label:'Fix an Error', href:'/errors/'}
   ];
 
   function isActive(path, href){
@@ -27,35 +26,35 @@
   function buildHeader(){
     var path = window.location.pathname;
     var navHtml = SECTIONS.map(function(s){
-      var cls = isActive(path, s.href) ? ' class="active"' : '';
+      var cls = isActive(path, s.href) ? ' class="active" aria-current="true"' : '';
       return '<a href="' + s.href + '"' + cls + '>' + s.label + '</a>';
     }).join('');
 
     return (
-      '<div class="titlebar">' +
-        '<div class="dots"><span></span><span></span><span></span></div>' +
-        '<a class="filename" href="/"><b>DevFixTools</b></a>' +
-        '<nav class="primary-nav">' + navHtml + '</nav>' +
-        '<div class="grepbar">' +
-          '<span class="prompt">grep -i</span>' +
-          '<input type="text" id="siteSearch" placeholder="json, jwt, base64, git rebase…" autocomplete="off">' +
-          '<span class="cursor"></span>' +
+      '<header class="site-header"><div class="site-header-in">' +
+        '<a class="brand" href="/">DevFixTools</a>' +
+        '<nav class="primary-nav" aria-label="Main">' + navHtml + '</nav>' +
+        '<div class="site-search">' +
+          '<label class="sr-only" for="siteSearch">Search the site</label>' +
+          '<input type="text" id="siteSearch" placeholder="Search" autocomplete="off">' +
           '<div class="search-results hidden" id="siteSearchResults"></div>' +
         '</div>' +
-      '</div>'
+      '</div></header>'
     );
   }
 
   function buildFooter(){
     return (
       '<footer class="site-footer">' +
-        '<span>DevFixTools &mdash; free, client-side developer tools &amp; troubleshooting guides</span>' +
+        '<span>DevFixTools: practical AI guides, with free tools to get the job done.</span>' +
         '<span class="foot-links">' +
-          '<a href="/about/">about</a>' +
-          '<a href="/contact/">contact</a>' +
-          '<a href="/privacy/">privacy</a>' +
-          '<a href="/terms/">terms</a>' +
-          '<a href="/cookie-policy/">cookies</a>' +
+          '<a href="/guides/">Cheat sheets</a>' +
+          '<a href="/blog/">Blog</a>' +
+          '<a href="/about/">About</a>' +
+          '<a href="/contact/">Contact</a>' +
+          '<a href="/privacy/">Privacy</a>' +
+          '<a href="/terms/">Terms</a>' +
+          '<a href="/cookie-policy/">Cookies</a>' +
         '</span>' +
       '</footer>'
     );
@@ -141,7 +140,8 @@
     });
 
     document.addEventListener('keydown', function(e){
-      if (e.key === '/' && document.activeElement !== input){
+      // Leave "/" alone while someone is typing in a tool, a filter or a form.
+      if (e.key === '/' && !e.target.closest('input, textarea, select')){
         e.preventDefault();
         input.focus();
       }

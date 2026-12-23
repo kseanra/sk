@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.skservices.co.nz/</loc></url>
+  <url><loc>https://www.skservices.co.nz/ai-guides/</loc></url>
+  <url><loc>https://www.skservices.co.nz/ai-guides/write-a-regex/</loc></url>
+  <url><loc>https://www.skservices.co.nz/prompts/</loc></url>
   <url><loc>https://www.skservices.co.nz/tools/</loc></url>
   <url><loc>https://www.skservices.co.nz/tools/json-formatter/</loc></url>
   <url><loc>https://www.skservices.co.nz/tools/base64-encoder/</loc></url>

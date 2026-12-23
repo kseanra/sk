@@ -1,4 +1,8 @@
 window.SITE_INDEX = [
+  {title:'AI Guides',             url:'/ai-guides/',                category:'ai', popular:true, keywords:'ai how to guides chatgpt claude gemini copilot'},
+  {title:'Write a regex with AI', url:'/ai-guides/write-a-regex/',  category:'ai', keywords:'ai guide regex date pattern prompt test'},
+  {title:'30 Prompts and Prompt Builder', url:'/prompts/',          category:'ai', popular:true, keywords:'ai prompts copy builder chatgpt claude gemini write review code summarise'},
+
   {title:'JSON Formatter',        url:'/tools/json-formatter/',     category:'tool', popular:true, keywords:'json format validate pretty print minify'},
   {title:'Base64 Encoder',        url:'/tools/base64-encoder/',     category:'tool', popular:true, keywords:'base64 encode string to base64'},
   {title:'Base64 Decoder',        url:'/tools/base64-decoder/',     category:'tool', keywords:'base64 decode string from base64'},
