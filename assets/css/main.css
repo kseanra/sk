@@ -223,6 +223,7 @@ main.wide{max-width:1080px;}
   max-width:60ch;
 }
 .checked{margin:-14px 0 26px; font-size:14px; color:var(--muted);}
+.checked a, .lead p.small a{color:inherit;}
 .eyebrow-crumb{
   font-size:14px;
   color:var(--muted);

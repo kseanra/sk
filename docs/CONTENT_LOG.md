@@ -11,6 +11,7 @@ over searching for a brand-new idea.
 - Error fixes, AI guides and cheat sheets now link to official documentation
   and show the date they were last checked. Change the date only after checking
   the page again.
+- Those pages also show the author name, Ken, linked to the About page.
 - Corrected details on the npm, PowerShell, MySQL, Webpack, Git merge, Docker
   daemon, Python and Markdown pages.
 
