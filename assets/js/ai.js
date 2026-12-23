@@ -73,6 +73,24 @@
     build();
   }
 
+  // ---- news page: topic filter ----
+  var topics = document.querySelectorAll('[data-news]');
+  topics.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var topic = btn.dataset.news;
+      press(topics, btn);
+      document.querySelectorAll('.update').forEach(function(update){
+        var shown = 0;
+        update.querySelectorAll('.story').forEach(function(story){
+          var match = topic === 'all' || story.dataset.topic === topic;
+          story.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        update.classList.toggle('hidden', shown === 0);
+      });
+    });
+  });
+
   // ---- prompts page: search and filter ----
   var find = document.getElementById('findPrompt');
   if (find){

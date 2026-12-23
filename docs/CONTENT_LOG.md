@@ -5,6 +5,12 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-24 — AI news section
+**Status:** SHIPPED
+
+New `/ai-news/` page covering seven AI development topics, updated twice a
+week. Sources, rules and steps are in `docs/AI_NEWS.md`.
+
 ## 2026-12-24 — Official links and "last checked" dates
 **Status:** SHIPPED
 

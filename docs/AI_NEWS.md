@@ -1,0 +1,51 @@
+# AI news: how to add an update
+
+Page: `ai-news/index.html`. Updated twice a week, on Monday and Thursday (NZ time).
+
+## Topics and where to look
+
+| `data-topic` | Topic | Check first |
+|---|---|---|
+| `agents` | Agentic AI and autonomous agents | https://developers.openai.com/api/docs/changelog, https://www.anthropic.com/engineering, https://www.anthropic.com/news, https://antigravity.google/docs/changelog/ |
+| `mcp` | MCP | https://blog.modelcontextprotocol.io/, https://modelcontextprotocol.io/development/roadmap |
+| `rag` | Advanced RAG | https://arxiv.org/list/cs.IR/recent, https://www.llamaindex.ai/blog |
+| `memory` | AI memory and context engineering | https://www.anthropic.com/engineering, https://developers.openai.com/api/docs/changelog |
+| `orchestration` | Agent orchestration and frameworks | https://docs.langchain.com/oss/python/releases/changelog, https://devblogs.microsoft.com/agent-framework/, version dates on https://pypi.org |
+| `security` | AI security and governance | https://genai.owasp.org/, https://aws.amazon.com/security/security-bulletins/, https://nvd.nist.gov, https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai |
+| `serving` | LLM inference and model serving | https://vllm.ai/blog, https://www.lmsys.org/blog |
+
+Then search the web for each topic, limited to the days since the last update.
+News sites and weekly round-ups are for finding stories only.
+
+## Choosing stories
+
+- Three to seven stories per update. A topic with no real news gets no story.
+  Never fill a gap with something minor or old.
+- Pick what changes a developer's work: a release that breaks things, a serious
+  security flaw, a new capability people can use, a rule that now applies.
+- Skip funding, rumours, opinion, vendor benchmarks and sponsored posts.
+- No repeats. A follow-up needs a new fact.
+
+## Writing a story
+
+- Open the original source and read it before writing. If it can't be read,
+  use a second reliable source, or leave the story out.
+- Copy the markup of an existing `<article class="story">`.
+- Headline says what happened. Two to four plain sentences on what changed, then
+  "What to do" with a real action. Use your own words, never copied text.
+- Date is the date of the event at the source. Check version numbers on PyPI or
+  the vendor's page.
+- Say so when a paper is a preprint or a number is the vendor's own claim.
+- No author name on news, and no ads on this page.
+
+## Adding the update
+
+1. Add a new `<section class="update">` above the last one, headed with the NZ date.
+2. Change the "Updated" date at the top of the page.
+3. Check whether the "Is RAG still worth using?" answer still holds. Change its
+   "Last checked" date only after really checking.
+4. Keep the last eight updates on the page. Move older ones to
+   `ai-news/YYYY-MM/index.html`, link that page from the bottom of the news
+   page, and add it to `sitemap.xml`.
+5. Open every link. Look at the page at desktop and phone width.
+6. Open a pull request. Merging publishes the site, so the owner decides.
