@@ -32,7 +32,10 @@
 
     return (
       '<header class="site-header"><div class="site-header-in">' +
-        '<a class="brand" href="/">DevFixTools</a>' +
+        '<a class="brand" href="/" aria-label="Aisk home">' +
+          '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#1d1d1f"/><path d="M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z" fill="#fff"/><circle cx="50" cy="47" r="7" fill="#0071e3"/></svg>' +
+          '<span><b>ai</b>sk</span>' +
+        '</a>' +
         '<nav class="primary-nav" aria-label="Main">' + navHtml + '</nav>' +
         '<div class="site-search">' +
           '<label class="sr-only" for="siteSearch">Search the site</label>' +
@@ -46,7 +49,7 @@
   function buildFooter(){
     return (
       '<footer class="site-footer">' +
-        '<span>DevFixTools: practical AI guides, with free tools to get the job done.</span>' +
+        '<span>Aisk: practical AI guides, with free tools to get the job done.</span>' +
         '<span class="foot-links">' +
           '<a href="/guides/">Cheat sheets</a>' +
           '<a href="/blog/">Blog</a>' +
