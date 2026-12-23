@@ -28,10 +28,10 @@ window.SITE_INDEX = [
   {title:'Unix Timestamp',        url:'/tools/unix-timestamp/',     category:'tool', keywords:'unix timestamp now epoch seconds'},
 
   {title:'CSS Guide',             url:'/guides/css/',    category:'guide', keywords:'css flexbox grid custom properties variables'},
-  {title:'JavaScript Guide',      url:'/guides/javascript/', category:'guide', keywords:'javascript array methods optional chaining fetch async'},
-  {title:'Python Guide',          url:'/guides/python/', category:'guide', keywords:'python comprehensions f-strings context manager'},
+  {title:'JavaScript Guide',      url:'/guides/javascript/', category:'guide', keywords:'javascript array methods optional chaining fetch async sort promise clone debounce date'},
+  {title:'Python Guide',          url:'/guides/python/', category:'guide', keywords:'python comprehensions f-strings context manager dataclass pathlib json counter exceptions'},
   {title:'CLI & Git Guide',       url:'/guides/cli/',    category:'guide', keywords:'git bash cli gpg ssh commands docker'},
-  {title:'API Reference Guide',   url:'/guides/api/',    category:'guide', keywords:'http status codes rest verbs api'},
+  {title:'API Reference Guide',   url:'/guides/api/',    category:'guide', keywords:'http status codes rest verbs api curl retry etag error'},
   {title:'Markdown Guide',        url:'/guides/markdown/', category:'guide', keywords:'markdown syntax headers links tables'},
   {title:'Docker Guide',          url:'/guides/docker/', category:'guide', keywords:'docker cli container image run build'},
 

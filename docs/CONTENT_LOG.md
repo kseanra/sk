@@ -5,6 +5,12 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-24 — Expanded the API, Python and JavaScript cheat sheets
+**Status:** SHIPPED
+
+- 14 new cards: 4 for the API sheet, 5 for Python, 5 for JavaScript. Every new
+  code example was run. Each card links to official documentation.
+
 ## 2026-12-24 — Content review fixes before asking AdSense for a new review
 **Status:** SHIPPED
 

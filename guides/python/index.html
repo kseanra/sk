@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python Guide &amp; Cheat Sheet | Aisk</title>
-<meta name="description" content="Fast reference for idiomatic Python patterns — list/dict comprehensions, f-strings, and context managers.">
+<meta name="description" content="Fast reference for idiomatic Python patterns — comprehensions, f-strings, dataclasses, files and JSON, error handling and the mutable default bug.">
 <link rel="canonical" href="https://www.skservices.co.nz/guides/python/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +22,10 @@
     <div class="eyebrow">// guides</div>
     <a class="tab-btn" href="/guides/">all guides</a>
     <a class="tab-btn" href="/guides/css/">css<span class="count">5</span></a>
-    <a class="tab-btn" href="/guides/javascript/">javascript<span class="count">3</span></a>
-    <a class="tab-btn active" href="/guides/python/">python<span class="count">3</span></a>
+    <a class="tab-btn" href="/guides/javascript/">javascript<span class="count">8</span></a>
+    <a class="tab-btn active" href="/guides/python/">python<span class="count">8</span></a>
     <a class="tab-btn" href="/guides/cli/">cli / git<span class="count">4</span></a>
-    <a class="tab-btn" href="/guides/api/">api ref<span class="count">2</span></a>
+    <a class="tab-btn" href="/guides/api/">api ref<span class="count">6</span></a>
     <a class="tab-btn" href="/guides/markdown/">markdown<span class="count">4</span></a>
     <a class="tab-btn" href="/guides/docker/">docker<span class="count">4</span></a>
   </nav>
@@ -55,6 +55,7 @@
 evens   = [n <span class="kw">for</span> n <span class="kw">in</span> range(20) <span class="kw">if</span> n % 2 == 0]
 pairs   = {n: n**2 <span class="kw">for</span> n <span class="kw">in</span> range(5)}   <span class="cm"># dict comprehension</span></pre>
         <p class="desc">Readable up to one <code>for</code> and one <code>if</code>. Beyond that, a plain loop is usually clearer to the next reader — a nested comprehension with two <code>for</code> clauses can still be correct, but it forces whoever reads it to mentally unroll it into loops anyway, at which point the loop is the more honest version of the code.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions" target="_blank" rel="noopener">list comprehensions</a>.</p>
       </article>
 
       <article class="card" data-cat="python" data-search="python f-strings formatting string interpolation">
@@ -69,6 +70,7 @@ pairs   = {n: n**2 <span class="kw">for</span> n <span class="kw">in</span> rang
 <span class="fn">print</span>(<span class="str">f"{name} scored {score:.1f}%"</span>)   <span class="cm"># Ada scored 97.4%</span>
 <span class="fn">print</span>(<span class="str">f"{name!r} → {score=}"</span>)          <span class="cm"># 'Ada' → score=97.436</span></pre>
         <p class="desc">The <code>=</code> specifier (3.8+) prints the expression and its value together — handy for quick debugging without a separate <code>print</code>. An f-string is evaluated at runtime like any other expression, so <code>f"{a + b}"</code> or even <code>f"{some_func()}"</code> works directly inside the braces, with no separate <code>.format()</code> call needed.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/reference/lexical_analysis.html#f-strings" target="_blank" rel="noopener">f-strings</a>.</p>
       </article>
 
       <article class="card" data-cat="python" data-search="python context manager with open file">
@@ -82,6 +84,123 @@ pairs   = {n: n**2 <span class="kw">for</span> n <span class="kw">in</span> rang
     lines = f.readlines()
 <span class="cm"># file is closed automatically here, even on error</span></pre>
         <p class="desc">Use <code>with</code> for anything that needs cleanup — files, locks, DB connections. It guarantees teardown even if the block raises. Writing your own is just as common as using the built-in ones: a class with <code>__enter__</code>/<code>__exit__</code>, or a generator function wrapped in <code>@contextlib.contextmanager</code>, gets you the same guaranteed-cleanup behavior for anything from a temp directory to a timed benchmark block.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/library/contextlib.html" target="_blank" rel="noopener">contextlib</a>.</p>
+      </article>
+
+      <article class="card" data-cat="python" data-search="python mutable default argument list bug none">
+        <div class="card-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="card-title"><b>mutable-default.py</b></span>
+          <span class="tag">python</span>
+          <button class="copy-btn">copy</button>
+        </div>
+        <pre><span class="kw">def</span> add_bug(item, basket=[]):       <span class="cm"># one list, shared by every call</span>
+    basket.append(item)
+    <span class="kw">return</span> basket
+
+add_bug(<span class="str">"tea"</span>)      <span class="cm"># ['tea']</span>
+add_bug(<span class="str">"milk"</span>)     <span class="cm"># ['tea', 'milk']  &lt;- the tea is still there</span>
+
+<span class="kw">def</span> add(item, basket=<span class="kw">None</span>):
+    <span class="kw">if</span> basket <span class="kw">is</span> <span class="kw">None</span>:
+        basket = []                 <span class="cm"># a new list for each call</span>
+    basket.append(item)
+    <span class="kw">return</span> basket</pre>
+        <p class="desc">Python creates default values once, when it reads the <code>def</code> line, not each time you call the function. Numbers and strings can't change, so they are safe as defaults. Lists, dictionaries and sets are not. Use <code>None</code> and create the real value inside.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/tutorial/controlflow.html#default-argument-values" target="_blank" rel="noopener">default argument values</a>.</p>
+      </article>
+
+      <article class="card" data-cat="python" data-search="python dataclass class fields default_factory frozen">
+        <div class="card-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="card-title"><b>dataclass.py</b></span>
+          <span class="tag">python</span>
+          <button class="copy-btn">copy</button>
+        </div>
+        <pre><span class="kw">from</span> dataclasses <span class="kw">import</span> dataclass, field
+
+@dataclass
+<span class="kw">class</span> Order:
+    customer: str
+    total: float = 0.0
+    items: list[str] = field(default_factory=list)
+
+order = Order(<span class="str">"Ada"</span>, total=12.5)
+print(order)     <span class="cm"># Order(customer='Ada', total=12.5, items=[])</span>
+print(order == Order(<span class="str">"Ada"</span>, 12.5))    <span class="cm"># True</span></pre>
+        <p class="desc">A dataclass writes <code>__init__</code>, a readable <code>__repr__</code> and <code>==</code> for you. It is a good step up from passing dictionaries around, because a misspelled field name fails at once. The type hints are not checked when the code runs: <code>Order(5)</code> is accepted. Add <code>frozen=True</code> if the values should never change after creation.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener">dataclasses</a>.</p>
+      </article>
+
+      <article class="card" data-cat="python" data-search="python pathlib path read write json file encoding utf-8">
+        <div class="card-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="card-title"><b>files-and-json.py</b></span>
+          <span class="tag">python</span>
+          <button class="copy-btn">copy</button>
+        </div>
+        <pre><span class="kw">import</span> json
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
+
+path = Path(<span class="str">"data"</span>) / <span class="str">"settings.json"</span>
+path.parent.mkdir(parents=<span class="kw">True</span>, exist_ok=<span class="kw">True</span>)
+
+path.write_text(json.dumps({<span class="str">"city"</span>: <span class="str">"Tāmaki"</span>}, ensure_ascii=<span class="kw">False</span>),
+                encoding=<span class="str">"utf-8"</span>)
+settings = json.loads(path.read_text(encoding=<span class="str">"utf-8"</span>))
+print(settings[<span class="str">"city"</span>])     <span class="cm"># Tāmaki</span>
+
+<span class="kw">for</span> file <span class="kw">in</span> sorted(Path(<span class="str">"data"</span>).glob(<span class="str">"*.json"</span>)):
+    print(file.name)        <span class="cm"># settings.json</span></pre>
+        <p class="desc"><code>pathlib</code> joins paths with <code>/</code> on every system, including Windows. Always name the encoding. Before Python 3.15 the default depends on the computer, so a file that reads well on a Mac can show broken letters on Windows. <code>ensure_ascii=False</code> keeps accented letters readable in the file instead of turning them into codes such as <code>\u0101</code>.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/library/pathlib.html" target="_blank" rel="noopener">pathlib</a>, <a href="https://docs.python.org/3/library/json.html" target="_blank" rel="noopener">json</a>.</p>
+      </article>
+
+      <article class="card" data-cat="python" data-search="python counter defaultdict sorted key group by count">
+        <div class="card-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="card-title"><b>count-group-sort.py</b></span>
+          <span class="tag">python</span>
+          <button class="copy-btn">copy</button>
+        </div>
+        <pre><span class="kw">from</span> collections <span class="kw">import</span> Counter, defaultdict
+
+orders = [(<span class="str">"Ada"</span>, 30), (<span class="str">"Sam"</span>, 12), (<span class="str">"Ada"</span>, 5)]
+
+Counter(name <span class="kw">for</span> name, _ <span class="kw">in</span> orders).most_common(1)
+<span class="cm"># [('Ada', 2)]</span>
+
+by_name = defaultdict(list)
+<span class="kw">for</span> name, amount <span class="kw">in</span> orders:
+    by_name[name].append(amount)
+<span class="cm"># {'Ada': [30, 5], 'Sam': [12]}</span>
+
+sorted(orders, key=<span class="kw">lambda</span> order: order[1], reverse=<span class="kw">True</span>)
+<span class="cm"># [('Ada', 30), ('Sam', 12), ('Ada', 5)]</span></pre>
+        <p class="desc">These three cover most small reports without another library. <code>sorted</code> returns a new list, while <code>list.sort()</code> changes the list and returns <code>None</code>, so <code>x = x.sort()</code> loses your data. Take care with <code>defaultdict</code>: just reading a missing key with <code>by_name["Zoe"]</code> adds it. Use <code>by_name.get("Zoe")</code> to look without adding.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener">collections</a>, <a href="https://docs.python.org/3/howto/sorting.html" target="_blank" rel="noopener">sorting guide</a>.</p>
+      </article>
+
+      <article class="card" data-cat="python" data-search="python try except raise from else error handling">
+        <div class="card-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="card-title"><b>exceptions.py</b></span>
+          <span class="tag">python</span>
+          <button class="copy-btn">copy</button>
+        </div>
+        <pre><span class="kw">def</span> read_port(text):
+    <span class="kw">try</span>:
+        port = int(text)
+    <span class="kw">except</span> ValueError <span class="kw">as</span> err:
+        <span class="kw">raise</span> ValueError(<span class="str">f"port must be a number, got {text!r}"</span>) <span class="kw">from</span> err
+    <span class="kw">if</span> <span class="kw">not</span> 1 &lt;= port &lt;= 65535:
+        <span class="kw">raise</span> ValueError(<span class="str">f"port must be 1 to 65535, got {port}"</span>)
+    <span class="kw">return</span> port
+
+read_port(<span class="str">"8080"</span>)    <span class="cm"># 8080</span>
+read_port(<span class="str">"web"</span>)     <span class="cm"># ValueError: port must be a number, got 'web'</span></pre>
+        <p class="desc">Catch the one error you expect, around the one line that can cause it. A bare <code>except:</code> also hides typing mistakes and even stops Ctrl+C from working. <code>raise ... from err</code> keeps the original error in the traceback, so you can still see where it began.</p>
+        <p class="desc">Official documentation: <a href="https://docs.python.org/3/tutorial/errors.html" target="_blank" rel="noopener">errors and exceptions</a>.</p>
       </article>
 
     </div>
