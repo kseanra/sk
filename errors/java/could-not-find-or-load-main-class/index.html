@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / java / could not find or load main class</div>
     <h1 class="section-head">Java: Could not find or load main class</h1>
     <p class="section-sub">Almost always a classpath or package-path mismatch, not a missing file. Here's how to tell which one you've got.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -46,6 +47,11 @@ Caused by: java.lang.ClassNotFoundException: com.example.App</pre>
       <p>Double-check the actual location of the compiled class file against what you're telling <code>java</code> to look for:</p>
       <pre>find out -name "*.class"</pre>
       <p>If that path doesn't match <code>&lt;classpath-root&gt;/com/example/App.class</code> exactly, that mismatch is the bug — fix the <code>-d</code> output directory on <code>javac</code>, the <code>-cp</code> value on <code>java</code>, or the <code>package</code> declaration in the source, whichever one is actually wrong.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html" target="_blank" rel="noopener">The java command</a></li>
+      </ul>
     </div>
   </main>
 

@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / <a href="/errors/git/">git</a> / merge conflict</div>
     <h1 class="section-head">Git: Automatic merge failed; fix conflicts</h1>
     <p class="section-sub">What a merge conflict actually is, how to read the markers Git leaves in your files, and how to finish (or bail out of) the merge.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -49,9 +50,14 @@ git commit</pre>
       <p>Git pre-fills a merge commit message for you; you usually don't need to change it. If you have several conflicted files, resolve and <code>git add</code> each one before running the final <code>git commit</code>.</p>
 
       <h2>Changed your mind? Abort it</h2>
-      <p>If the conflicts are extensive or you realize this merge shouldn't be happening yet, back out completely and return to exactly where you were before running <code>git merge</code>:</p>
+      <p>If the conflicts are extensive or you realize this merge shouldn't be happening yet, back out and return to where you were before running <code>git merge</code>:</p>
       <pre>git merge --abort</pre>
-      <p>This only works before you've committed the merge — once you run <code>git commit</code> to finish it, use <code>git reset --hard ORIG_HEAD</code> instead if you need to undo it (and only if you haven't pushed yet; rewriting history after a push needs a force-push and a heads-up to anyone else using that branch).</p>
+      <p>If you had uncommitted changes when you started the merge, Git may not be able to bring all of them back, so commit or stash your work before you merge. <code>--abort</code> only works before you've committed the merge — once you run <code>git commit</code> to finish it, use <code>git reset --hard ORIG_HEAD</code> instead if you need to undo it (and only if you haven't pushed yet; rewriting history after a push needs a force-push and a heads-up to anyone else using that branch).</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://git-scm.com/docs/git-merge" target="_blank" rel="noopener">git merge</a></li>
+      </ul>
     </div>
   </main>
 

@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / aws / s3 access denied</div>
     <h1 class="section-head">AWS: S3 Access Denied (403 Forbidden)</h1>
     <p class="section-sub">Four separate permission settings can affect an S3 request — here's how to find out which one actually is.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -51,6 +52,12 @@
 
       <h2>Cross-account access specifically</h2>
       <p>When the caller is in a different AWS account than the bucket owner, <i>both</i> the calling account's IAM policy and the bucket owner's bucket policy must explicitly allow the action — one side granting access is never sufficient on its own. This is the most common cause of "it works for me but not for our other account" reports.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html" target="_blank" rel="noopener">S3 access denied errors</a></li>
+        <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html" target="_blank" rel="noopener">IAM policy simulator</a></li>
+      </ul>
     </div>
   </main>
 

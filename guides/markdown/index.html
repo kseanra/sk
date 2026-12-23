@@ -34,6 +34,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/guides/">guides</a> / markdown</div>
     <h1 class="section-head">Markdown syntax</h1>
     <p class="section-sub">The full syntax table for READMEs, docs and chat formatting.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="grepbar" style="max-width:420px; margin:0 0 20px;">
       <span class="prompt">grep -i</span>
@@ -63,6 +64,7 @@
           <tr><td><code>&gt; quote</code></td><td class="muted">Blockquote</td></tr>
           <tr><td><code>| a | b |</code></td><td class="muted">Table row (header separator: <code>|---|---|</code>)</td></tr>
         </table>
+        <p class="desc">Official documentation: <a href="https://spec.commonmark.org/0.31.2/" target="_blank" rel="noopener">CommonMark specification</a>.</p>
       </article>
 
       <article class="card" data-cat="markdown" data-search="markdown gfm github flavored task list checkbox strikethrough footnote autolink">
@@ -83,6 +85,7 @@ Footnote reference[^1]
 
 [^1]: The footnote text, rendered at the bottom of the document.</pre>
         <p class="desc">Task lists, strikethrough, bare-link autolinks and footnotes are GitHub additions, not part of the CommonMark spec. They render correctly on GitHub, GitLab, and most modern renderers, but can show up as literal text — <code>- [ ]</code>, <code>~~text~~</code> — on a stricter parser, like some static site generators. Check the target before relying on them.</p>
+        <p class="desc">Official documentation: <a href="https://github.github.com/gfm/" target="_blank" rel="noopener">GitHub Flavored Markdown specification</a>.</p>
       </article>
 
       <article class="card" data-cat="markdown" data-search="markdown common mistakes not rendering list blank line indent nested code block line break">
@@ -104,10 +107,11 @@ This is a paragraph
 - parent item
     - nested item     <span class="cm">← 4 spaces also works in older renderers</span>
 
-<span class="cm"># hard line break needs two trailing spaces (invisible!)</span>
+<span class="cm"># hard line break: two trailing spaces (invisible!) or a backslash</span>
 Line one
 Line two              <span class="cm">← the two spaces after "one" force a &lt;br&gt;</span></pre>
         <p class="desc">Most "why isn't my Markdown rendering right" questions come down to one of these three: a missing blank line around a block element, under-indenting a nested list item, or expecting a single newline to break a line the way it would in plain text. Markdown collapses a lone newline into the same paragraph unless you add a hard break.</p>
+        <p class="desc">Official documentation: <a href="https://spec.commonmark.org/0.31.2/" target="_blank" rel="noopener">CommonMark specification</a>.</p>
       </article>
 
       <article class="card" data-cat="markdown" data-search="markdown reference style links footnote definition long url readability">
@@ -123,6 +127,7 @@ Line two              <span class="cm">← the two spaces after "one" force a &l
 
 [docs]: https://example.com/docs "optional title"</pre>
         <p class="desc">Reference-style links keep long URLs out of the sentence you're actually writing — useful when the same link is repeated many times in a doc, or when the raw URL is long enough to make the source hard to read. The reference definition can live anywhere in the file, including all grouped together at the bottom, without changing how anything renders.</p>
+        <p class="desc">Official documentation: <a href="https://spec.commonmark.org/0.31.2/" target="_blank" rel="noopener">CommonMark specification</a>.</p>
       </article>
 
     </div>

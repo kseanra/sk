@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / <a href="/errors/docker/">docker</a> / container name already in use</div>
     <h1 class="section-head">Docker: container name already in use</h1>
     <p class="section-sub">What "Conflict. The container name is already in use" means, and the fastest way to get unstuck.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -49,6 +50,12 @@ docker run --name web ...</pre>
       <p>For throwaway or short-lived containers — tests, one-off scripts, debugging sessions — add <code>--rm</code> so Docker automatically deletes the container (and frees its name) the moment it exits:</p>
       <pre>docker run --rm --name web ...</pre>
       <p>For long-running services you manage with a script, have the script remove any existing container with the same name before starting a new one, e.g. <code>docker rm -f web 2&gt;/dev/null; docker run --name web ...</code>, or better, use Docker Compose so container lifecycle is handled for you.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://docs.docker.com/reference/cli/docker/container/rm/" target="_blank" rel="noopener">docker container rm</a></li>
+        <li><a href="https://docs.docker.com/reference/cli/docker/container/rename/" target="_blank" rel="noopener">docker container rename</a></li>
+      </ul>
     </div>
   </main>
 

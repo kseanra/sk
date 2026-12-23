@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / mysql / access denied for user</div>
     <h1 class="section-head">MySQL: Access denied for user</h1>
     <p class="section-sub">What "Access denied for user '...'@'...' (using password: YES)" actually means, and how to fix it instead of guessing at passwords.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -32,7 +33,8 @@
       <h2>Why it happens</h2>
       <p>A mistyped password is only one possible cause. MySQL user accounts are actually identified by a <b><code>user</code>@<code>host</code></b> pair, not just a username — <code>'app'@'localhost'</code> and <code>'app'@'%'</code> are two completely separate accounts as far as MySQL is concerned, and can have different passwords or not exist at all. Common causes, roughly in order of likelihood:</p>
       <ul>
-        <li>The account exists for a different host pattern than the one you're connecting from (e.g. it was created as <code>'app'@'%'</code> but you're connecting from <code>localhost</code>, or vice versa).</li>
+        <li>The account exists for a different host than the one you're connecting from. For example, it was created as <code>'app'@'localhost'</code> but your app connects from another machine or a container.</li>
+        <li>A more specific row wins. <code>'app'@'%'</code> normally covers <code>localhost</code> too, but if the server has an anonymous <code>''@'localhost'</code> account, MySQL picks that one first and your password doesn't match it.</li>
         <li>The password really is wrong, or was reset and the app's config wasn't updated.</li>
         <li><code>(using password: NO)</code> specifically: your client or connection string isn't sending a password at all, even though one is required.</li>
       </ul>
@@ -49,7 +51,13 @@ FLUSH PRIVILEGES;</pre>
       <p>If only an older client library fails, look at the exact message. A client that can't use MySQL 8's default <code>caching_sha2_password</code> method usually reports an authentication plugin or protocol problem, not error 1045. Update the client library. Switching the account back to <code>mysql_native_password</code> is no longer a lasting fix: that plugin is off by default in MySQL 8.4 and <a href="https://dev.mysql.com/doc/refman/9.7/en/native-pluggable-authentication.html" target="_blank" rel="noopener">was removed in MySQL 9.0</a>.</p>
 
       <h2>The localhost vs 127.0.0.1 trap</h2>
-      <p>On most installs, connecting to <code>localhost</code> makes the MySQL client use a local Unix socket file, not TCP — and that socket connection is authenticated against the <code>'user'@'localhost'</code> row specifically. Connecting to <code>127.0.0.1</code> instead forces a real TCP connection, which is checked against <code>'user'@'127.0.0.1'</code> or <code>'user'@'%'</code>. If you've only ever granted one of the two, switching between <code>localhost</code> and <code>127.0.0.1</code> in your connection string can turn a working login into "access denied" with the exact same password — worth trying before you touch any permissions.</p>
+      <p>On most installs, connecting to <code>localhost</code> makes the MySQL client use a local Unix socket file, not TCP — and that socket connection is treated as coming from <code>localhost</code>. Connecting to <code>127.0.0.1</code> instead forces a real TCP connection, which MySQL may see as <code>localhost</code> or as <code>127.0.0.1</code>. If the server runs with <code>skip_name_resolve</code> on, it compares IP addresses only, so an account that exists only for <code>'user'@'localhost'</code> may not match. That is why switching between <code>localhost</code> and <code>127.0.0.1</code> in your connection string can sometimes turn a working login into "access denied" with the exact same password — worth trying before you touch any permissions.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://dev.mysql.com/doc/refman/8.4/en/problems-connecting.html" target="_blank" rel="noopener">Problems connecting to MySQL</a></li>
+        <li><a href="https://dev.mysql.com/doc/refman/8.4/en/connection-access.html" target="_blank" rel="noopener">How MySQL picks an account</a></li>
+      </ul>
     </div>
   </main>
 

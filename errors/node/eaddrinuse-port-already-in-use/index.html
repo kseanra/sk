@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / node / eaddrinuse port already in use</div>
     <h1 class="section-head">Node.js: EADDRINUSE</h1>
     <p class="section-sub">What "address already in use" means, and the fastest way to free up the port instead of guessing.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -61,6 +62,11 @@ netstat -ano | findstr :3000</pre>
       <h2>When killing the parent isn't enough</h2>
       <p>A process started via <code>child_process.spawn</code> or a shell pipeline sometimes survives its parent being killed — you'll <code>kill</code> the PID you see in your terminal and the port is still held a second later. If that happens, match by command name instead of PID:</p>
       <pre>pkill -f "node.*server.js"</pre>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://nodejs.org/api/errors.html#common-system-errors" target="_blank" rel="noopener">Node.js common system errors</a></li>
+      </ul>
     </div>
   </main>
 

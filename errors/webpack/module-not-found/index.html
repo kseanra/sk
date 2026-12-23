@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / webpack / module not found</div>
     <h1 class="section-head">Webpack/Vite: Module not found — Can't resolve</h1>
     <p class="section-sub">The bundler can't locate a file or package you imported. Almost always one of four specific causes.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -36,7 +37,7 @@ Module not found: Error: Can't resolve './components/Header' in '/project/src'</
       <p><b>3. A missing or unconfigured file extension.</b> If the actual file is <code>Header.tsx</code> but your bundler's <code>resolve.extensions</code> config doesn't include <code>.tsx</code> (common after adding TypeScript to a plain JS project's existing webpack config), an extension-less import silently fails to resolve even though the file is right there. Check the config:</p>
       <pre>// webpack.config.js
 resolve: {
-  extensions: ['.js', '.jsx', '.ts', '.tsx']
+  extensions: ['.tsx', '.ts', '.jsx', '...']  // '...' keeps webpack's defaults
 }</pre>
       <p><b>4. A path alias that's only configured on one side.</b> An import like <code>import Header from '@/components/Header'</code> needs the <code>@</code> alias defined in the bundler's own config (webpack's <code>resolve.alias</code>, Vite's <code>resolve.alias</code>) — and, separately, in <code>tsconfig.json</code>'s <code>paths</code> if you're using TypeScript, since that file only affects type-checking, not how the bundler actually resolves the import at build time. Defining the alias in one but not the other produces exactly this error (or the inverse: TypeScript is happy, but the bundler can't find the file at runtime).</p>
 
@@ -44,6 +45,11 @@ resolve: {
       <p>Confirm the file genuinely exists exactly where you think, from the shell, rather than trusting your editor's file tree (which can cache a stale view after a rename):</p>
       <pre>ls -la src/components/</pre>
       <p>If the file is there and the casing matches exactly, move on to checking extensions and aliases; if it's a package from <code>node_modules</code> rather than your own code failing to resolve, that's a different problem — re-check the package name for typos and confirm it's actually listed in <code>package.json</code>'s dependencies.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://webpack.js.org/configuration/resolve/" target="_blank" rel="noopener">webpack resolve settings</a></li>
+      </ul>
     </div>
   </main>
 

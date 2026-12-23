@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / typescript / cannot find module type declarations</div>
     <h1 class="section-head">TypeScript: Cannot find module or its type declarations</h1>
     <p class="section-sub">The package is installed and your code runs fine in JavaScript — TypeScript specifically can't find <i>type information</i> for it.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -43,6 +44,12 @@ corresponding type declarations.</pre>
 
       <h2>Fix it — a local import that can't be found (TS2307)</h2>
       <p>First rule out a typo or wrong relative path — <code>./config</code> vs <code>./Config</code> matters on case-sensitive filesystems (Linux, and CI, even if your Mac or Windows machine is case-insensitive and hides the bug locally). If you're using path aliases (<code>@/utils</code> style imports), confirm both halves of the mapping exist and agree: the <code>paths</code> entry in <code>tsconfig.json</code>, and — separately — your bundler's own alias configuration (Webpack, Vite, Jest each need telling about the same alias independently; TypeScript's <code>paths</code> only affects type-checking, not how your bundler actually resolves the import at build time).</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://www.typescriptlang.org/docs/handbook/declaration-files/consumption.html" target="_blank" rel="noopener">Installing type declarations</a></li>
+        <li><a href="https://www.typescriptlang.org/tsconfig/#paths" target="_blank" rel="noopener">The paths setting</a></li>
+      </ul>
     </div>
   </main>
 

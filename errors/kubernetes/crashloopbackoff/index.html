@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / kubernetes / crashloopbackoff</div>
     <h1 class="section-head">Kubernetes: CrashLoopBackOff</h1>
     <p class="section-sub">A status, not a cause — the container is starting, crashing, and being restarted on an increasing backoff delay. Here's where to actually find out why.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -46,6 +47,12 @@ my-app-7d8f9c6b4-x2kqz   0/1     CrashLoopBackOff   7          6m</pre>
         <li><b>Failing liveness or startup probe</b> because the app starts more slowly than the probe allows — the app is fine, but Kubernetes keeps restarting it before it finishes booting. A failing <i>readiness</i> probe does not restart the container; it only stops traffic being sent to it.</li>
         <li><b>OOMKilled</b> — the container's memory limit is set lower than what it actually needs; check <code>resources.limits.memory</code> in the pod spec.</li>
         <li><b>Wrong command or entrypoint</b> — the image's <code>CMD</code>/<code>ENTRYPOINT</code> exits immediately because it was built for a different invocation than the one the pod spec provides.</li>
+      </ul>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/" target="_blank" rel="noopener">Pod lifecycle</a></li>
+        <li><a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/" target="_blank" rel="noopener">Debug running Pods</a></li>
       </ul>
     </div>
   </main>

@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / react / too many re-renders</div>
     <h1 class="section-head">React: Too many re-renders</h1>
     <p class="section-sub">React caught you in an infinite render loop before it could lock up the tab — here's the one-line pattern that almost always causes it.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -50,6 +51,11 @@ return &lt;button onClick={setCount(count + 1)}&gt;Add&lt;/button&gt;;</pre>
       <p>If the intent is to sync local state to a prop whenever it changes, that belongs in a <code>useEffect</code> with the prop in the dependency array (or, often better, no local state at all — just use the prop directly if nothing else needs to modify it):</p>
       <pre>useEffect(() =&gt; { setOpen(isOpen); }, [isOpen]);</pre>
       <p>Either way, the diagnostic question is the same: find every place in the component that calls a setter, and confirm each one runs only inside a handler, an effect, or a conditional — never unconditionally in the function's main body where every single render will trigger it again.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://react.dev/reference/react/useState#troubleshooting" target="_blank" rel="noopener">React useState: troubleshooting</a></li>
+      </ul>
     </div>
   </main>
 

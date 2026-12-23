@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / dotnet / could not load file or assembly</div>
     <h1 class="section-head">.NET: Could not load file or assembly</h1>
     <p class="section-sub">What this error means, why "it works on my machine" is exactly the problem, and how to find the real cause instead of guessing.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -59,6 +60,12 @@ dotnet build</pre>
       <p>If the cause still isn't obvious, record what the loader is doing. On classic .NET Framework, use the Fusion Log Viewer (<code>fuslogvw.exe</code>, included with Visual Studio). On .NET 5 or later that tool doesn't apply, so use <a href="https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/collect-details" target="_blank" rel="noopener"><code>dotnet-trace</code></a> instead:</p>
       <pre>dotnet-trace collect --providers Microsoft-Windows-DotNETRuntime:4 -- dotnet MyApp.dll</pre>
       <p>Both show where the loader looked for the assembly and why it was not accepted. The trace file opens in PerfView on Windows.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/collect-details" target="_blank" rel="noopener">Collect assembly loading information (.NET 5 or later)</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/dotnet/framework/tools/fuslogvw-exe-assembly-binding-log-viewer" target="_blank" rel="noopener">Assembly Binding Log Viewer (.NET Framework)</a></li>
+      </ul>
     </div>
   </main>
 

@@ -222,6 +222,7 @@ main.wide{max-width:1080px;}
   line-height:1.42;
   max-width:60ch;
 }
+.checked{margin:-14px 0 26px; font-size:14px; color:var(--muted);}
 .eyebrow-crumb{
   font-size:14px;
   color:var(--muted);

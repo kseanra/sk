@@ -34,6 +34,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/guides/">guides</a> / docker</div>
     <h1 class="section-head">Docker CLI</h1>
     <p class="section-sub">Essential Docker commands and quick examples to get containers running locally.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="grepbar" style="max-width:420px; margin:0 0 20px;">
       <span class="prompt">grep -i</span>
@@ -98,6 +99,7 @@ docker build -t myapp:latest .
 <span class="cm"># helpful cleanup: remove dangling images</span>
 docker image prune -f</pre>
         <p class="desc">Essential Docker CLI commands to get containers running, inspect images/containers, and perform cleanup.</p>
+        <p class="desc">Official documentation: <a href="https://docs.docker.com/reference/cli/docker/" target="_blank" rel="noopener">Docker command reference</a>.</p>
       </article>
 
       <article class="card" data-cat="cli" data-search="docker volumes bind mount named volume persist data lost">
@@ -119,6 +121,7 @@ docker volume ls
 docker volume inspect mydata
 docker volume rm mydata</pre>
         <p class="desc">Anything a container writes to its own filesystem lives in a writable layer that's destroyed the moment you <code>docker rm</code> it — a very common "why did my database lose all its data" surprise. A bind mount ties a path directly to something on the host; a named volume is storage Docker manages on your behalf. Either one survives container removal, which is what you actually want for anything worth keeping.</p>
+        <p class="desc">Official documentation: <a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener">volumes</a>.</p>
       </article>
 
       <article class="card" data-cat="cli" data-search="docker compose multi container services network up down yml">
@@ -145,6 +148,7 @@ docker compose up --build
 <span class="cm"># stop and remove containers + network (not volumes, by default)</span>
 docker compose down</pre>
         <p class="desc">Compose turns a pile of <code>docker run</code> flags into one readable file, and every service in it can reach the others by name — <code>web</code> connects to <code>redis:6379</code> with no manual <code>--network</code> setup, because Compose puts all its services on a shared network automatically. That's the same service-name addressing that fixes the classic Redis "connection refused" error when an app and Redis end up in separate containers.</p>
+        <p class="desc">Official documentation: <a href="https://docs.docker.com/compose/how-tos/networking/" target="_blank" rel="noopener">Networking in Docker Compose</a>.</p>
       </article>
 
       <article class="card" data-cat="cli" data-search="docker cleanup prune disk space dangling unused images system df">
@@ -163,6 +167,7 @@ docker system prune
 <span class="cm"># also remove ALL unused images (not just dangling ones) and unused anonymous volumes</span>
 docker system prune -a --volumes</pre>
         <p class="desc">"Dangling" means an image layer with no tag at all, usually left behind by a rebuild — plain <code>prune</code> only touches those, so it's safe to run often. <code>-a</code> removes every image not used by a running container, tagged or not, and <code>--volumes</code> also deletes unused anonymous volumes. Named volumes are kept in current Docker versions, but older ones deleted them too, so check <code>docker volume ls</code> before you run that combination.</p>
+        <p class="desc">Official documentation: <a href="https://docs.docker.com/reference/cli/docker/system/prune/" target="_blank" rel="noopener">docker system prune</a>.</p>
       </article>
 
     </div>

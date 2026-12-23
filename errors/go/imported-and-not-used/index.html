@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / go / imported and not used</div>
     <h1 class="section-head">Go: imported and not used</h1>
     <p class="section-sub">Not a warning — Go refuses to compile at all until every imported package is actually referenced somewhere in the file.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -40,6 +41,11 @@
       <p>Some packages are imported purely for their <code>init()</code> function's side effects — registering a database driver, for instance — with no exported identifier from the package ever referenced directly in your code. For this specific case, Go provides the blank identifier as an explicit "yes, I mean to import this and never reference it":</p>
       <pre>import _ "github.com/lib/pq"</pre>
       <p>The underscore tells both the compiler and the next person reading the file that the omission is intentional, rather than a genuinely stale import that should be removed.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://go.dev/doc/faq#unused_variables_and_imports" target="_blank" rel="noopener">Go FAQ: unused variables and imports</a></li>
+      </ul>
     </div>
   </main>
 

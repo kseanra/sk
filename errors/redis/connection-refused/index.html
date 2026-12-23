@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / redis / connection refused</div>
     <h1 class="section-head">Redis: connection refused</h1>
     <p class="section-sub">What "Error: connect ECONNREFUSED 127.0.0.1:6379" means, and why it often has nothing to do with Redis actually being down.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -68,6 +69,12 @@ protected-mode no   # only if you also set a requirepass — never expose Redis 
 
       <h2>Isolate app bugs from server-down issues</h2>
       <p>Before changing any application code, run <code>redis-cli -h &lt;host&gt; -p &lt;port&gt; ping</code> using the exact host and port your app is configured with. If that succeeds, the problem is in your app's configuration, not Redis itself — if it also fails, you've confirmed the server/network side is the real issue and can stop debugging application code entirely.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://redis.io/docs/latest/operate/oss_and_stack/management/security/" target="_blank" rel="noopener">Redis security</a></li>
+        <li><a href="https://docs.docker.com/compose/how-tos/networking/" target="_blank" rel="noopener">Networking in Docker Compose</a></li>
+      </ul>
     </div>
   </main>
 

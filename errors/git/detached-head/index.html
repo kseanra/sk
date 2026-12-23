@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / <a href="/errors/git/">git</a> / detached head</div>
     <h1 class="section-head">Git: you are in 'detached HEAD' state</h1>
     <p class="section-sub">Not an error exactly — a warning that you're not on a branch, and that any commits you make now can be hard to find again.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The message</h2>
@@ -45,6 +46,12 @@ state without impacting any branches by switching back to a branch.</pre>
       <pre>git reflog</pre>
       <p>This lists every place <code>HEAD</code> has pointed recently, including the detached commit you were on. Find the entry, then create a branch from that hash the same way: <code>git switch -c recovered-work &lt;hash-from-reflog&gt;</code>.</p>
       <p>If you only meant to look at old code and made no commits, there's nothing to recover — just switch back to a branch normally with <code>git switch main</code> and the warning goes away.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://git-scm.com/docs/git-checkout" target="_blank" rel="noopener">git checkout, including detached HEAD</a></li>
+        <li><a href="https://git-scm.com/docs/git-reflog" target="_blank" rel="noopener">git reflog</a></li>
+      </ul>
     </div>
   </main>
 

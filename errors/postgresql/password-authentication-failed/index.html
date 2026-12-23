@@ -22,6 +22,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / postgresql / password authentication failed</div>
     <h1 class="section-head">PostgreSQL: password authentication failed for user</h1>
     <p class="section-sub">Why this shows up even when you're sure the password is right, and how PostgreSQL actually decides which auth method to use.</p>
+    <p class="checked">Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -47,6 +48,11 @@ FATAL:  password authentication failed for user "postgres"</pre>
 
       <h2>The Docker version of this error</h2>
       <p>Running Postgres in a container, the equivalent trap is changing <code>POSTGRES_PASSWORD</code> after the first start — the password is only initialized on the <i>first</i> startup with an empty data directory, so changing the variable on a container whose volume already has data does nothing. To change it later, either connect and run <code>ALTER USER</code> as above, or, only if you can lose everything in the database, delete the data volume and let it start again.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://www.postgresql.org/docs/current/auth-pg-hba-conf.html" target="_blank" rel="noopener">The pg_hba.conf file</a></li>
+      </ul>
     </div>
   </main>
 
