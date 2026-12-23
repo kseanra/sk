@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turn an API response into typed code | DevFixTools</title>
+<meta name="description" content="Turn JSON into TypeScript types with AI, and find the optional fields that one sample cannot show.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/api-response-to-types/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Turn an API response into typed code.</h1>
+    <p>One response shows what came back once. It can’t show what goes missing next time.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Turn this into a TypeScript type: {"id":7,"name":"Sam","phone":"021 555 0100"}</div>
+      <div class="reply mono wrap">type User = {
+  id: number;
+  name: string;
+  phone: string;
+};</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">Fits this user.<br>Not the next one.</h2>
+      <div>
+        <p>The next user has no phone number, so the API leaves the field out. TypeScript finds no problem, because the type says that phone is always there. Then the page crashes.</p>
+        <p>AI typed the one example it was given. It had no way to know about the others.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Show it more than one.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">Here are [3] responses from the same API, including one with missing data. Write one TypeScript type that fits all of them. Mark a field optional if it is ever missing, and add null if it is ever null. List every field where you had to guess, and what I should look up in the API docs.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Pick awkward samples.</strong> Use a new account, an empty list and a cancelled order.</li>
+      <li><strong>Remove real details.</strong> Replace names, emails and tokens before you paste.</li>
+      <li><strong>Ask for the guesses.</strong> That list is what to look up in the docs.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Let the compiler look.</h2>
+      <ol class="steps">
+        <li>
+          <h3>See the crash</h3>
+          <p>With the first type, this code compiles and then fails when it runs.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">const user: User = JSON.parse('{"id":8,"name":"Priya"}');
+console.log(user.phone.trim());</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">TypeError: Cannot read properties of undefined (reading 'trim')</pre>
+        </li>
+        <li>
+          <h3>Use the honest type</h3>
+          <p>Now the same mistake is caught before anyone sees it. This needs strict mode.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">type User = {
+  id: number;
+  name: string;
+  phone?: string | null;
+};</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">error TS18049: 'user.phone' is possibly 'null' or 'undefined'.</pre>
+        </li>
+        <li>
+          <h3>Remember what types can’t do</h3>
+          <p>Types disappear when the code runs. If the data comes from someone else’s API, check it when it arrives too.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">if (typeof user.phone === 'string') {
+  console.log(user.phone.trim());
+}</pre>
+        </li>
+      </ol>
+      <p class="small-print">The AI answer is an example. We ran the code with TypeScript 5.9 and the errors are real.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/read-an-error-log/"><span class="name">Find the real cause in a long error log</span><span>AI guide</span></a>
+        <a class="tile pale" href="/tools/json-formatter/"><span class="name">Format and check your JSON first</span><span>JSON Formatter</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

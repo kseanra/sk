@@ -10,8 +10,9 @@ over searching for a brand-new idea.
 
 - `/` rebuilt around AI how-tos. Tools, error fixes and cheat sheets are all
   still linked from it.
-- `/ai-guides/` lists ten guides. One is written:
-  `/ai-guides/write-a-regex/`, with a live date checker.
+- `/ai-guides/` has ten guides for developers. The AI answers in them are
+  written as examples and labelled that way. The code and command results were
+  run for real, except where a guide says otherwise.
 - `/prompts/` has a prompt builder and 30 prompts to copy.
 - The whole site moved from the dark terminal look to the light design. The
   shared look is in `assets/css/main.css`; the full-width pages also load
@@ -19,14 +20,6 @@ over searching for a brand-new idea.
 - The menu is now AI Guides, Prompts, Tools, Fix an Error. Cheat sheets
   (`/guides/`), Blog and About moved to the footer.
 - Fixed: typing "/" in a tool jumped to the search box and lost the character.
-
-**PLANNED** AI guides, shown as "Coming soon" on `/` and `/ai-guides/`. When
-one is written, turn its `div.tile.soon` into a link on both pages and add it
-to `sitemap.xml` and `assets/js/site-search.js`:
-fix a Docker error; understand unfamiliar code; write unit tests; turn an API
-response into typed code; find the cause in a long log; commit message from a
-diff; summarise a long PDF; notes to a spreadsheet; use AI without leaking
-passwords or keys.
 
 ## 2026-09-12 — Deepened all remaining thin tool pages; 6 more error categories (24 total in /errors/)
 **Status:** SHIPPED

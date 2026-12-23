@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use AI without leaking passwords or keys | DevFixTools</title>
+<meta name="description" content="What to remove before you paste code, logs or config into AI, how to find it, and what to do if you already pasted a key.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/keep-secrets-out-of-ai/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Use AI without leaking passwords or keys.</h1>
+    <p>You can get good help without sharing the real thing. Swap the secrets first.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Why won’t this connect? host: db.example.com user: shop password: ••••••••</div>
+      <div class="reply words">Your settings look correct. Check that the server allows connections from your address.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">Good advice.<br>High price.</h2>
+      <div>
+        <p>The answer never needed the password. But the password is now in a chat history, and perhaps in logs, on a computer you do not control. Some services also use chats to train their models, depending on your plan and settings.</p>
+        <p>Deleting the chat may not remove every copy. Treat a pasted secret as a leaked one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Share the shape.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">I replaced every secret and personal detail with a placeholder such as [PASSWORD]. Help me with this problem: [problem]. If you need to know something about a hidden value, ask about its format or length. Do not ask me for the value itself.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Keep the format.</strong> “40 letters and numbers, ends with =” is often enough.</li>
+      <li><strong>Use made-up people.</strong> sam@example.com works as well as a real address.</li>
+      <li><strong>Watch for tokens.</strong> A token in a link or a header can work like a password.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Look before you paste.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Search for the obvious names</h3>
+          <p>This will not find everything, so read the file as well.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">grep -nEi 'password|secret|token|api_?key|BEGIN .*PRIVATE' config.yml</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">3:password: example-only
+4:api_key: example-only</pre>
+        </li>
+        <li>
+          <h3>Don’t trust scrambled text</h3>
+          <p>Base64 is not encryption. Anyone can read it. The middle part of a JWT works in a similar way, so a token can give away an email address.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">echo eyJpZCI6NDIxLCJlbWFpbCI6InNhbUBleGFtcGxlLmNvbSJ9 | base64 -d</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">{"id":421,"email":"sam@example.com"}</pre>
+        </li>
+        <li>
+          <h3>Already pasted a real one?</h3>
+          <p>Replace it now. Create a new key or password, update your app, then turn off the old one. Then check the account for anything you did not do.</p>
+        </li>
+      </ol>
+      <p class="small-print">The AI answer is an example. We ran the commands on made-up data and the results are real.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/write-a-regex/"><span class="name">Write a regex with AI, then test it</span><span>AI guide</span></a>
+        <a class="tile pale" href="/tools/jwt-decoder/"><span class="name">See what a token gives away</span><span>JWT Decoder</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

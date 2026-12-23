@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understand unfamiliar code before you change it | DevFixTools</title>
+<meta name="description" content="Ask AI what a function changes, not just what it does, then prove the answer by running it twice.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/understand-unfamiliar-code/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Understand unfamiliar code before you change it.</h1>
+    <p>“Explain this code” gets you a summary. The bug is usually in what the summary leaves out.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">What does addTax do?</div>
+      <div class="reply words">It returns your items with 15% tax added, sorted from cheapest to most expensive.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">True.<br>Not the whole truth.</h2>
+      <div>
+        <p>The function also changes the list you pass in. It rewrites every price and reorders the original. Call it twice and your customer pays tax twice.</p>
+        <p>Nothing in the answer is false. The question asked what the function does, so side effects never came up.</p>
+      </div>
+    </div>
+    <div class="inner" style="margin-top:34px;"><pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">function addTax(items) {
+  return items
+    .sort((a, b) =&gt; a.price - b.price)
+    .map((item) =&gt; {
+      item.price *= 1.15;
+      return item;
+    });
+}</pre></div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Ask what it changes.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">Explain this function in two sentences. Then list: 1. Everything it changes outside itself, including the arguments. 2. What happens if I call it twice. 3. Inputs that would break it. Quote the line for each point. Say “not sure” if you cannot tell from this code.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Outside itself.</strong> Arguments, files, databases and shared settings all count.</li>
+      <li><strong>Quote the line.</strong> You can check a quote in seconds.</li>
+      <li><strong>Not sure is allowed.</strong> Without that, a guess can look like a fact.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Run it twice.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Test the claim, not the explanation</h3>
+          <p>Pick a value that you can work out in your head. Tax on 10 should give 11.50.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">const cart = [
+  { name: 'Lamp', price: 40 },
+  { name: 'Mug', price: 10 }
+];
+addTax(cart);
+addTax(cart);
+console.log(cart);</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">[ { name: 'Mug', price: 13.225 }, { name: 'Lamp', price: 52.9 } ]</pre>
+        </li>
+        <li>
+          <h3>Read the result</h3>
+          <p>The mug costs 13.225, not 11.50, and it has moved to the front. The original list was changed both times.</p>
+        </li>
+        <li>
+          <h3>Change it safely</h3>
+          <p>Copy each item before you edit it. Now you can call it twice and the cart stays the same. Check who else calls the function first, because some code may rely on the old behaviour.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">function addTax(items) {
+  return items
+    .map((item) =&gt; ({ ...item, price: item.price * 1.15 }))
+    .sort((a, b) =&gt; a.price - b.price);
+}</pre>
+        </li>
+      </ol>
+      <p class="small-print">The AI answer is an example. We ran both versions of the code and the results are real.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/write-unit-tests/"><span class="name">Write unit tests that catch real bugs</span><span>AI guide</span></a>
+        <a class="tile pale" href="/guides/javascript/"><span class="name">JavaScript patterns to copy</span><span>Cheat sheet</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

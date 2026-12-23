@@ -52,7 +52,7 @@ main.full{max-width:none; padding:0; font-size:17px; line-height:1.47; letter-sp
 /* Chat picture */
 .chat{background:linear-gradient(160deg, #0a3fa8, #2c8df0 55%, #7fd0ff); display:flex; flex-direction:column; gap:18px;}
 .chat .ask, .chat .reply{padding:14px 20px; line-height:1.35; text-align:left;}
-.chat .ask{align-self:flex-end; max-width:90%; background:#ffffff; border-radius:24px 24px 6px 24px;}
+.chat .ask{overflow-wrap:anywhere; align-self:flex-end; max-width:90%; background:#ffffff; border-radius:24px 24px 6px 24px;}
 .chat .reply{align-self:flex-start; max-width:96%; background:#0b1b3d; color:#ffffff; border-radius:24px 24px 24px 6px; line-height:1.5;}
 .chat.wide{border-radius:28px; padding:clamp(28px, 6vw, 80px) clamp(16px, 7vw, 100px);}
 .chat.wide .ask{padding:18px 26px; font-size:clamp(18px, 2.1vw, 25px);}
@@ -153,3 +153,19 @@ textarea.box{height:auto; padding:14px 18px; resize:vertical;}
 @media (prefers-reduced-motion: reduce){
   .full a.tile:hover, .full a.tool-tile:hover{transform:none;}
 }
+
+/* Guide pages: numbered checks and small print */
+.steps{list-style:none; margin:34px 0 0; padding:0; counter-reset:step; display:grid; gap:18px;}
+.steps li{counter-increment:step; min-width:0; background:#ffffff; border-radius:24px; padding:clamp(22px, 3vw, 32px);}
+.steps h3{font-size:22px; line-height:1.2; letter-spacing:-0.02em; margin-bottom:8px;}
+.steps h3::before{content:counter(step) ". "; color:var(--accent);}
+.steps p{max-width:72ch;}
+.steps pre.dark{margin-top:18px; border-radius:18px; padding:20px 22px;}
+.steps .result{margin-top:18px; color:var(--muted);}
+.steps .result + pre.dark{margin-top:8px; background:#e8e8ed; color:var(--text);}
+.points{max-width:720px; margin:36px auto 0; padding:0; list-style:none; text-align:left; font-size:19px;}
+.points li{padding:14px 0; border-top:1px solid #424245; color:#a1a1a6;}
+.points strong{color:#f5f5f7; font-weight:600;}
+.chat .reply.wrap{white-space:pre-wrap; font-size:clamp(14px, 1.5vw, 18px);}
+.chat .reply.words{font-size:clamp(17px, 1.8vw, 21px); line-height:1.4;}
+.full .small-print{margin-top:28px; font-size:15px; color:var(--muted); text-align:center;}

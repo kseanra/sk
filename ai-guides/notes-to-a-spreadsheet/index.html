@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turn messy notes into a spreadsheet | DevFixTools</title>
+<meta name="description" content="Turn rough notes into a clean table with AI, keep the gaps visible, and check that no row went missing.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/notes-to-a-spreadsheet/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Turn messy notes into a spreadsheet.</h1>
+    <p>AI makes notes look tidy. Make sure it didn’t tidy away the gaps.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Make a table: sam 3 boxes tues, priya 2 (paid), ana weds - how many??, sam 1 more thurs</div>
+      <div class="reply mono wrap">Name    Boxes   Day
+Sam     4       Tuesday
+Priya   2       Tuesday
+Ana     1       Wednesday</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">Neat table.<br>Three guesses.</h2>
+      <div>
+        <p>Nobody said how many boxes Ana wants. Nobody said that Priya wants Tuesday. Sam’s two orders became one, so the Thursday delivery is lost. “Paid” has gone too.</p>
+        <p>A blank cell tells you to ask. A guess tells you nothing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Leave the blanks blank.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">Turn these notes into CSV with the columns [name, boxes, day, paid]. Make one row for each order and do not combine rows. If something is missing or unclear, leave the cell empty. Do not guess. Add a last column called source with the exact words that each row came from. After the CSV, list the questions I need to ask.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Name your columns.</strong> Otherwise you get a different table each time.</li>
+      <li><strong>Keep the source.</strong> You can check any row without going back to the notes.</li>
+      <li><strong>Ask for the questions.</strong> That is your list of people to call.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Count it.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Look at the gaps</h3>
+          <p>A good answer looks like this. The empty cells are correct.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">name,boxes,day,paid,source
+Sam,3,Tuesday,,sam 3 boxes tues
+Priya,2,,yes,priya 2 (paid)
+Ana,,Wednesday,,ana weds - how many??
+Sam,1,Thursday,,sam 1 more thurs</pre>
+        </li>
+        <li>
+          <h3>Compare the totals</h3>
+          <p>Count the orders in your notes, then the rows in the table. In a spreadsheet, use COUNTA and SUM. On a command line:</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">awk -F, 'NR &gt; 1 { rows++; boxes += $2 }
+  END { print rows " rows, " boxes " boxes" }' orders.csv</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">4 rows, 6 boxes</pre>
+        </li>
+        <li>
+          <h3>Protect phone numbers</h3>
+          <p>Spreadsheets often treat 0215550100 as a number and drop the first 0. Import that column as text.</p>
+        </li>
+      </ol>
+      <p class="small-print">The AI answers are examples. We ran the count on that table and the result is real.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/keep-secrets-out-of-ai/"><span class="name">Use AI without leaking passwords or keys</span><span>AI guide</span></a>
+        <a class="tile pale" href="/guides/markdown/"><span class="name">Make a table in Markdown</span><span>Cheat sheet</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

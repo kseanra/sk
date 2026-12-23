@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find the real cause in a long error log | DevFixTools</title>
+<meta name="description" content="The last error in a log is often a symptom. Ask AI for the first thing that went wrong, and check it yourself.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/read-an-error-log/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Find the real cause in a long error log.</h1>
+    <p>The last error is the loudest. The first one is usually the cause.</p>
+    <p class="small">2 minute read</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">Why did my app crash? [log]</div>
+      <div class="reply words">Your app shut down because requests timed out after 30 seconds. Increase the request timeout.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">That’s the symptom.</h2>
+      <div>
+        <p>The disk was full. The app could not save a file, then the database could not write, then requests started to time out. A longer timeout only makes people wait longer for the same failure.</p>
+        <p>The answer describes the end of the log, because that is where the word FATAL is.</p>
+      </div>
+    </div>
+    <div class="inner" style="margin-top:34px;"><pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">09:14:02 INFO  Upload received: photo-118.jpg
+09:14:03 WARN  Could not write cache: no space left on device
+09:14:03 INFO  Retrying without cache
+09:14:09 ERROR Database write failed
+09:14:40 ERROR Request timed out after 30s
+09:14:41 FATAL Too many failed requests, shutting down</pre></div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Ask for the first failure.</h2>
+    <div class="prompt-box">
+      <p id="guidePrompt">Find the first thing that went wrong in this log, not the last. Include warnings. Show the chain from that line to the crash and quote each line with its time. Then give me one read-only command that would confirm the cause. If the log starts too late to tell, say so.</p>
+      <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+    </div>
+    <ul class="points">
+      <li><strong>Include warnings.</strong> The first sign is often not marked as an error.</li>
+      <li><strong>Start earlier.</strong> Paste a few minutes from before the crash, not only the crash.</li>
+      <li><strong>Clean it first.</strong> Logs can hold emails, tokens and addresses.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner">
+      <h2 class="h-mid center">Check the chain.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Find the first bad line yourself</h3>
+          <p>It takes one command, and it tells you if AI skipped something. On a busy app, start from the time of the crash and work back.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">grep -n -i -m 1 -E 'warn|error|fatal' app.log</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">2:09:14:03 WARN  Could not write cache: no space left on device</pre>
+        </li>
+        <li>
+          <h3>Confirm the cause</h3>
+          <p>A log tells you what the app saw. Now ask the computer. This lists how full each disk is.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">df -h</pre>
+        </li>
+        <li>
+          <h3>Match the clocks</h3>
+          <p>Different logs can use different time zones, or Unix time such as 1798017243. Convert them to one format before you decide what came first.</p>
+        </li>
+      </ol>
+      <p class="small-print">The AI answer and the log are examples. We ran the search on that log and the result is real.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/write-a-commit-message/"><span class="name">Get a clear commit message from a diff</span><span>AI guide</span></a>
+        <a class="tile pale" href="/tools/timestamp-converter/"><span class="name">Turn Unix time into a date</span><span>Timestamp Converter</span></a>
+        <a class="tile blue" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>
