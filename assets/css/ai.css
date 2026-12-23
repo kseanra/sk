@@ -169,3 +169,24 @@ textarea.box{height:auto; padding:14px 18px; resize:vertical;}
 .chat .reply.wrap{white-space:pre-wrap; font-size:clamp(14px, 1.5vw, 18px);}
 .chat .reply.words{font-size:clamp(17px, 1.8vw, 21px); line-height:1.4;}
 .full .small-print{margin-top:28px; font-size:15px; color:var(--muted); text-align:center;}
+
+/* News page */
+.update{margin-top:clamp(40px, 5vw, 64px);}
+.story{display:grid; grid-template-columns:200px minmax(0, 1fr); gap:10px 40px; margin-top:26px; padding-top:26px; border-top:1px solid var(--hairline);}
+.story .meta{display:flex; flex-direction:column; gap:2px; font-size:15px; color:var(--muted);}
+.story .meta strong{font-weight:600; color:var(--text);}
+.story h3{font-size:clamp(23px, 2.4vw, 28px); line-height:1.16; letter-spacing:-0.025em;}
+.story h3 ~ p{max-width:68ch; margin-top:12px;}
+.story code{font-family:var(--mono); font-size:0.88em; letter-spacing:0; overflow-wrap:anywhere;}
+.full .src{font-size:15px; color:var(--muted);}
+.full .src a, .split p a, .news-note a{text-decoration:underline;}
+.news-note{max-width:68ch;}
+.full .news-note{margin-top:14px; color:var(--muted);}
+.sources{margin:28px 0 0;}
+.sources > div{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr); gap:4px 40px; padding:16px 0; border-top:1px solid var(--hairline);}
+.sources dt{font-weight:600;}
+.sources dd{margin:0;}
+@media (max-width: 720px){
+  .story, .sources > div{grid-template-columns:minmax(0, 1fr);}
+  .story .meta{flex-direction:row; gap:12px;}
+}

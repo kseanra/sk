@@ -13,6 +13,7 @@
 
   var SECTIONS = [
     {label:'AI Guides',    href:'/ai-guides/'},
+    {label:'AI News',      href:'/ai-news/'},
     {label:'Prompts',      href:'/prompts/'},
     {label:'Tools',        href:'/tools/'},
     {label:'Fix an Error', href:'/errors/'}

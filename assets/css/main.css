@@ -675,3 +675,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, .tab-btn:focu
   outline:3px solid var(--accent-fill);
   outline-offset:2px;
 }
+
+/* Keeps the five menu links on one line on most phones */
+@media (max-width: 430px){
+  .site-header-in{padding:0 16px;}
+  .primary-nav{gap:0 14px; justify-content:space-between;}
+  .primary-nav a{font-size:13px;}
+}

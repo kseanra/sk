@@ -10,6 +10,7 @@ window.SITE_INDEX = [
   {title:'Summarise a long PDF without losing details', url:'/ai-guides/summarise-a-pdf/', category:'ai', keywords:'ai guide summarise summarize pdf report'},
   {title:'Turn messy notes into a spreadsheet', url:'/ai-guides/notes-to-a-spreadsheet/', category:'ai', keywords:'ai guide notes csv table excel spreadsheet'},
   {title:'Use AI without leaking passwords or keys', url:'/ai-guides/keep-secrets-out-of-ai/', category:'ai', keywords:'ai guide password secret api key token privacy safety'},
+  {title:'AI News', url:'/ai-news/', category:'ai', popular:true, keywords:'ai news agents agentic mcp model context protocol rag memory context engineering orchestration frameworks security governance inference serving'},
   {title:'30 Prompts and Prompt Builder', url:'/prompts/',          category:'ai', popular:true, keywords:'ai prompts copy builder chatgpt claude gemini write review code summarise'},
 
   {title:'JSON Formatter',        url:'/tools/json-formatter/',     category:'tool', popular:true, keywords:'json format validate pretty print minify'},

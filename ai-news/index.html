@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI News for Developers: Agents, MCP, RAG and More | Aisk</title>
+<meta name="description" content="AI development news twice a week: agents, MCP, RAG, memory, frameworks, security and model serving. Short, dated, and linked to the source.">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-news/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>AI news you can use.</h1>
+    <p>What changed for people who build with AI, and what to do about it.</p>
+    <p class="small">Updated <time datetime="2026-12-24">24 December 2026</time>. New stories twice a week.</p>
+  </section>
+
+  <section class="band tight">
+    <div class="inner">
+      <div class="chips" role="group" aria-label="Choose a topic">
+        <button type="button" class="chip" data-news="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-news="agents" aria-pressed="false">Agents</button>
+        <button type="button" class="chip" data-news="mcp" aria-pressed="false">MCP</button>
+        <button type="button" class="chip" data-news="rag" aria-pressed="false">RAG</button>
+        <button type="button" class="chip" data-news="memory" aria-pressed="false">Memory</button>
+        <button type="button" class="chip" data-news="orchestration" aria-pressed="false">Frameworks</button>
+        <button type="button" class="chip" data-news="security" aria-pressed="false">Security and rules</button>
+        <button type="button" class="chip" data-news="serving" aria-pressed="false">Model serving</button>
+      </div>
+
+      <!-- Updates: newest first. How to add one: docs/AI_NEWS.md -->
+      <section class="update" aria-labelledby="u-2026-12-24">
+        <h2 class="h-small" id="u-2026-12-24">24 December 2026</h2>
+        <article class="story" data-topic="security">
+          <p class="meta"><strong>Security</strong><time datetime="2026-12-18">18 December 2026</time></p>
+          <div>
+            <h3>LiteLLM flaw lets any key take over the gateway</h3>
+            <p>LiteLLM, a popular gateway for sending requests to many AI models, has five newly disclosed flaws. The worst is rated 9.9 out of 10. Someone with any valid key can read the server’s master key and the provider keys stored on it.</p>
+            <p><strong>What to do:</strong> Upgrade now to 1.108.33, 1.112.9, 1.113.7, 1.114.1 or later. If strangers could reach your gateway, look for admin users you did not create, then replace the master key and every provider key.</p>
+            <p class="src">Source: <a href="https://www.ox.security/blog/litellm-proxy-vulnerabilities-admin-takeover-key-theft/" target="_blank" rel="noopener">OX Security</a>, <a href="https://pypi.org/project/litellm/#history" target="_blank" rel="noopener">LiteLLM releases on PyPI</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="security">
+          <p class="meta"><strong>Security</strong><time datetime="2026-12-21">21 December 2026</time></p>
+          <div>
+            <h3>AWS fixes an MCP server that could create IAM roles</h3>
+            <p>The AWS Serverless MCP Server had a template injection flaw, CVE-2026-155803. Text that your agent reads could make it create resources in your AWS account, including IAM roles. It affects versions before 0.2.5 that were started with <code>--allow-write</code>, which the project’s README recommends.</p>
+            <p><strong>What to do:</strong> Upgrade to 0.2.5. Then check the CloudFormation stacks this tool made, because the upgrade does not remove anything already created.</p>
+            <p class="src">Source: <a href="https://aws.amazon.com/security/security-bulletins/2026-237-aws/" target="_blank" rel="noopener">AWS security bulletin</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="agents">
+          <p class="meta"><strong>Agents</strong><time datetime="2026-12-22">22 December 2026</time></p>
+          <div>
+            <h3>Google opens cloud coding agents to free accounts</h3>
+            <p>Antigravity’s Remote Agents run in Google’s cloud, so a long task continues after you close your laptop. They arrived in November for paying users. Version 2.43.0 adds the Free and AI Plus plans, and AI Pro trials.</p>
+            <p><strong>What to do:</strong> Check the permission setting before you connect a repository. The default runs commands without asking. “Request Review” asks you before sensitive steps.</p>
+            <p class="src">Source: <a href="https://antigravity.google/docs/changelog/" target="_blank" rel="noopener">Antigravity changelog</a>, <a href="https://antigravity.google/docs/remote-agents/" target="_blank" rel="noopener">Remote Agents documentation</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="mcp">
+          <p class="meta"><strong>MCP</strong><time datetime="2026-12-17">17 December 2026</time></p>
+          <div>
+            <h3>MCP’s Swift SDK reaches 1.0, and the next spec has a date</h3>
+            <p>The official Swift SDK now fully supports the current MCP specification, 2026-07-28, and Apple engineers help maintain it. MCP has also moved to a release every six months. The next one is planned for 30 March 2027.</p>
+            <p><strong>What to do:</strong> Building for Apple devices? You can use the official SDK, but it does not check tool arguments against your schema, so do that yourself. Everyone else can plan upgrades around March and September.</p>
+            <p class="src">Source: <a href="https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/" target="_blank" rel="noopener">Swift SDK announcement</a>, <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" target="_blank" rel="noopener">MCP release cycle</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="orchestration">
+          <p class="meta"><strong>Frameworks</strong><time datetime="2026-12-08">8 December 2026</time></p>
+          <div>
+            <h3>LangGraph drops Python 3.10</h3>
+            <p>LangGraph 1.3 needs Python 3.11 or later, as LangChain has since 1.5. LangChain 1.6 adds a beta tool search, so an agent can look up a tool when it needs one and skip loading every description first. In 1.7, out on 15 December, hiding personal data in replies also turns off word-by-word streaming.</p>
+            <p><strong>What to do:</strong> Upgrade Python before the packages. If you use <code>PIIMiddleware</code> with <code>apply_to_output=True</code>, test your chat screen, because each reply now arrives in one piece.</p>
+            <p class="src">Source: <a href="https://docs.langchain.com/oss/python/releases/changelog" target="_blank" rel="noopener">LangChain changelog</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="rag">
+          <p class="meta"><strong>RAG</strong><time datetime="2026-12-10">10 December 2026</time></p>
+          <div>
+            <h3>Agentic search does not always beat plain RAG</h3>
+            <p>A new paper tested both on the same job: checking whether a cited source really supports a claim. It used four models and three datasets. The agent won in some cases and lost in others, and fetching more evidence did not reliably help on the harder sets.</p>
+            <p><strong>What to do:</strong> Test both on your own questions before you pay for the extra steps. This is a preprint, so other researchers may not have reviewed it yet.</p>
+            <p class="src">Source: <a href="https://arxiv.org/abs/2612.14537v1" target="_blank" rel="noopener">Paper on arXiv</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="memory">
+          <p class="meta"><strong>Memory</strong><time datetime="2026-12-05">5 December 2026</time></p>
+          <div>
+            <h3>OpenAI’s Agents API can remember between sessions</h3>
+            <p>There are two new tools. <code>memory</code> lets an agent save and edit short notes. <code>history</code> lets it search past conversations. You can attach either one to an agent or to a single session.</p>
+            <p><strong>What to do:</strong> Plan how you will delete things. Removing a history store does not remove its sessions, so you must delete those separately.</p>
+            <p class="src">Source: <a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history" target="_blank" rel="noopener">OpenAI guide</a>, <a href="https://community.openai.com/t/agents-api-update-memory-and-history-across-sessions/1425641" target="_blank" rel="noopener">Forum announcement</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="serving">
+          <p class="meta"><strong>Model serving</strong><time datetime="2026-12-04">4 December 2026</time></p>
+          <div>
+            <h3>SGLang 1.0 stops on settings it used to ignore</h3>
+            <p>SGLang, an open-source server for running language models, has reached 1.0. Old options are gone, and an unsupported setting now stops the server at startup. Admin routes need their own key. A new Rust router replaces the old gateway.</p>
+            <p><strong>What to do:</strong> Try your exact start command on a test machine first. The new router has no TLS or rate limiting yet, so keep something in front of it.</p>
+            <p class="src">Source: <a href="https://www.lmsys.org/blog/2026-12-04-sglang-v1/" target="_blank" rel="noopener">SGLang 1.0 announcement</a></p>
+          </div>
+        </article>
+        <article class="story" data-topic="security">
+          <p class="meta"><strong>Governance</strong><time datetime="2026-12-02">2 December 2026</time></p>
+          <div>
+            <h3>A new EU ban on AI-made sexual abuse images applies</h3>
+            <p>The EU AI Act now also bans AI systems that make sexual images of people without consent, or child abuse material. Most of the Act has applied since August. The rules for high-risk uses, such as hiring and education, were moved back to 2 December 2027.</p>
+            <p><strong>What to do:</strong> If people in the EU use your image or video tool, check that it blocks this content. If your product helps with hiring or marking, you have about a year to prepare.</p>
+            <p class="src">Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">European Commission</a></p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <section class="band grey" id="rag">
+    <div class="inner split">
+      <h2 class="h-mid">Is RAG still worth using?</h2>
+      <div>
+        <p>Yes. Nothing has replaced it. What has changed is who does the searching: a fixed pipeline, or an agent that decides what to look up and when to look again.</p>
+        <p><strong>The agent costs more.</strong> In one comparison it used 3.3 times as many input tokens on average, and a well-tuned pipeline could match it or do better. (<a href="https://arxiv.org/abs/2601.07711" target="_blank" rel="noopener">Ferrazzi and others, 2026</a>)</p>
+        <p><strong>Small sets of files may not need an index.</strong> In a small test on five papers, an agent that opened the files gave better answers than RAG but took longer. With 1,000 documents, RAG was faster and slightly more correct. (<a href="https://www.llamaindex.ai/blog/did-filesystem-tools-kill-vector-search" target="_blank" rel="noopener">LlamaIndex, January 2026</a>)</p>
+        <p><strong>Our advice:</strong> start with plain search plus re-ranking. Add an agent only for the questions that still fail.</p>
+        <p class="src">Last checked <time datetime="2026-12-24">24 December 2026</time>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small">Where the news comes from</h2>
+      <p class="news-note">We check these pages for each update, and search for anything they miss. Stories are written with the help of AI. Each one links to its source, so you can check it. Found a mistake? <a href="/contact/">Tell us</a>.</p>
+      <dl class="sources">
+        <div><dt>Agentic AI and autonomous agents</dt><dd><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener">OpenAI API changelog</a>, <a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Anthropic Engineering</a>, <a href="https://antigravity.google/docs/changelog/" target="_blank" rel="noopener">Google Antigravity changelog</a></dd></div>
+        <div><dt>MCP (Model Context Protocol)</dt><dd><a href="https://blog.modelcontextprotocol.io/" target="_blank" rel="noopener">MCP blog</a>, <a href="https://modelcontextprotocol.io/development/roadmap" target="_blank" rel="noopener">MCP roadmap</a></dd></div>
+        <div><dt>Advanced RAG</dt><dd><a href="https://arxiv.org/list/cs.IR/recent" target="_blank" rel="noopener">arXiv papers</a>, <a href="https://www.llamaindex.ai/blog" target="_blank" rel="noopener">LlamaIndex blog</a></dd></div>
+        <div><dt>AI memory and context engineering</dt><dd><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Anthropic Engineering</a>, <a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener">OpenAI API changelog</a></dd></div>
+        <div><dt>Agent orchestration and frameworks</dt><dd><a href="https://docs.langchain.com/oss/python/releases/changelog" target="_blank" rel="noopener">LangChain changelog</a>, <a href="https://devblogs.microsoft.com/agent-framework/" target="_blank" rel="noopener">Microsoft Agent Framework blog</a></dd></div>
+        <div><dt>AI security and governance</dt><dd><a href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP GenAI Security Project</a>, <a href="https://aws.amazon.com/security/security-bulletins/" target="_blank" rel="noopener">AWS security bulletins</a>, <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">European Commission AI Act page</a></dd></div>
+        <div><dt>LLM inference and model serving</dt><dd><a href="https://vllm.ai/blog" target="_blank" rel="noopener">vLLM blog</a>, <a href="https://www.lmsys.org/blog" target="_blank" rel="noopener">LMSYS blog, home of SGLang</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>
