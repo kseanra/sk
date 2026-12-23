@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python error: ModuleNotFoundError — fix it | Aisk</title>
 <meta name="description" content="Fix Python's 'ModuleNotFoundError: No module named ...' error. Usually it means pip installed into a different Python than the one running your script.">
+<meta name="author" content="Ken">
 <link rel="canonical" href="https://www.skservices.co.nz/errors/python/modulenotfounderror/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +23,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / python / modulenotfounderror</div>
     <h1 class="section-head">Python: ModuleNotFoundError</h1>
     <p class="section-sub">Why "No module named 'x'" happens even right after you installed it, and how to actually fix it.</p>
+    <p class="checked">By <a href="/about/#ken">Ken</a>. Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -36,7 +38,7 @@ ModuleNotFoundError: No module named 'requests'</pre>
         <li>You installed the package with one Python/pip, and you're running the script with a different one — very common with multiple Pythons installed (system Python, Homebrew Python, a version manager) or when a virtual environment exists but isn't active.</li>
         <li>You're inside a virtual environment but installed the package before activating it, or in a different terminal tab that never activated it.</li>
         <li>The import name doesn't match the package name — installing <code>beautifulsoup4</code> but importing <code>bs4</code> is correct and expected, but a typo in either direction produces this exact error.</li>
-        <li>For your own local module (not a third-party package): you're running the script from a different working directory than the one the import assumes, or a package directory is missing its <code>__init__.py</code>.</li>
+        <li>For your own local module (not a third-party package): you're running the script from a different working directory than the one the import assumes, or, in some setups, a package directory is missing its <code>__init__.py</code>.</li>
       </ul>
 
       <h2>Fix it</h2>
@@ -57,6 +59,12 @@ venv\Scripts\activate</pre>
       <p>Before reinstalling anything, check whether the package is already present and exactly where:</p>
       <pre>pip show requests</pre>
       <p>If <code>pip show</code> succeeds but the import still fails, that confirms the mismatch is about <i>which</i> Python is running your script, not whether the package is installed at all — which points straight back to the "which Python" check above instead of a wasted reinstall.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://docs.python.org/3/installing/index.html" target="_blank" rel="noopener">Installing Python modules</a></li>
+        <li><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">Virtual environments</a></li>
+      </ul>
     </div>
   </main>
 

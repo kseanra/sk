@@ -5,6 +5,16 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-24 — Official links and "last checked" dates
+**Status:** SHIPPED
+
+- Error fixes, AI guides and cheat sheets now link to official documentation
+  and show the date they were last checked. Change the date only after checking
+  the page again.
+- Those pages also show the author name, Ken, linked to the About page.
+- Corrected details on the npm, PowerShell, MySQL, Webpack, Git merge, Docker
+  daemon, Python and Markdown pages.
+
 ## 2026-12-24 — Expanded the API, Python and JavaScript cheat sheets
 **Status:** SHIPPED
 

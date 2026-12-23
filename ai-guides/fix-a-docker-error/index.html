@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fix a Docker error with AI | Aisk</title>
 <meta name="description" content="Fix &quot;port is already allocated&quot; and other Docker errors with AI, without running a command that deletes your containers.">
+<meta name="author" content="Ken">
 <link rel="canonical" href="https://www.skservices.co.nz/ai-guides/fix-a-docker-error/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +23,7 @@
 <section class="lead">
     <h1>Fix a Docker error with AI.</h1>
     <p>Some AI fixes delete things to make an error go away. Ask for the check first and the fix second.</p>
-    <p class="small">2 minute read</p>
+    <p class="small">By <a href="/about/#ken">Ken</a>. 2 minute read. Last checked <time datetime="2026-12-24">24 December 2026</time>.</p>
   </section>
 
   <section class="band tight" style="padding-bottom:0;">
@@ -88,7 +89,7 @@ docker run -d --name web -p 8080:80 shop</pre>
 netstat -ano | findstr :8080</pre>
         </li>
       </ol>
-      <p class="small-print">The AI answer is an example. We ran the Docker commands and the results are real, with extra columns and IDs left out. The two commands in step 4 were not run.</p>
+      <p class="small-print">The AI answer is an example. We ran the Docker commands and the results are real, with extra columns and IDs left out. The two commands in step 4 were not run.<br>Official documentation: <a href="https://docs.docker.com/reference/cli/docker/system/prune/" target="_blank" rel="noopener">docker system prune</a>, <a href="https://docs.docker.com/reference/cli/docker/container/ls/" target="_blank" rel="noopener">docker container ls</a>.</p>
     </div>
   </section>
 

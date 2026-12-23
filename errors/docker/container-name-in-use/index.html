@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Docker error: container name already in use — fix it | Aisk</title>
 <meta name="description" content="Fix Docker's 'Conflict. The container name is already in use' error. Learn why it happens and how to remove, rename, or force-replace the container.">
+<meta name="author" content="Ken">
 <link rel="canonical" href="https://www.skservices.co.nz/errors/docker/container-name-in-use/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +23,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / <a href="/errors/docker/">docker</a> / container name already in use</div>
     <h1 class="section-head">Docker: container name already in use</h1>
     <p class="section-sub">What "Conflict. The container name is already in use" means, and the fastest way to get unstuck.</p>
+    <p class="checked">By <a href="/about/#ken">Ken</a>. Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -49,6 +51,12 @@ docker run --name web ...</pre>
       <p>For throwaway or short-lived containers — tests, one-off scripts, debugging sessions — add <code>--rm</code> so Docker automatically deletes the container (and frees its name) the moment it exits:</p>
       <pre>docker run --rm --name web ...</pre>
       <p>For long-running services you manage with a script, have the script remove any existing container with the same name before starting a new one, e.g. <code>docker rm -f web 2&gt;/dev/null; docker run --name web ...</code>, or better, use Docker Compose so container lifecycle is handled for you.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://docs.docker.com/reference/cli/docker/container/rm/" target="_blank" rel="noopener">docker container rm</a></li>
+        <li><a href="https://docs.docker.com/reference/cli/docker/container/rename/" target="_blank" rel="noopener">docker container rename</a></li>
+      </ul>
     </div>
   </main>
 

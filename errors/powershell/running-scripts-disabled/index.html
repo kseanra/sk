@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PowerShell error: running scripts is disabled — fix it | Aisk</title>
 <meta name="description" content="Fix PowerShell's 'cannot be loaded because running scripts is disabled on this system' error. Understand execution policy levels and set one safely.">
+<meta name="author" content="Ken">
 <link rel="canonical" href="https://www.skservices.co.nz/errors/powershell/running-scripts-disabled/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +23,7 @@
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/errors/">errors</a> / powershell / running scripts is disabled</div>
     <h1 class="section-head">PowerShell: running scripts is disabled on this system</h1>
     <p class="section-sub">Not a bug — a deliberate safety default. Here's what it's protecting against and how to loosen it just enough.</p>
+    <p class="checked">By <a href="/about/#ken">Ken</a>. Last checked <time datetime="2026-12-24">24 December 2026</time></p>
 
     <div class="prose">
       <h2>The error</h2>
@@ -31,8 +33,8 @@ disabled on this system. For more information, see about_Execution_Policies
 at https:/go.microsoft.com/fwlink/?LinkID=135170.</pre>
 
       <h2>Why it happens</h2>
-      <p>PowerShell's execution policy controls which scripts are allowed to run, precisely because a <code>.ps1</code> file can do anything a signed-in user can do, and Windows historically made it too easy to double-click a malicious script by accident. The default policy on a standard Windows install, <code>Restricted</code>, blocks all script files from running — only commands typed directly into the prompt work. This isn't specific to any one script; it blocks all of them until the policy is changed.</p>
-      <p>The available levels, from most to least restrictive: <code>Restricted</code> (no scripts at all, the default), <code>AllSigned</code> (only scripts with a trusted digital signature), <code>RemoteSigned</code> (local scripts you wrote run freely; scripts downloaded from the internet need a signature), and <code>Unrestricted</code> (everything runs, with a warning for downloaded files).</p>
+      <p>PowerShell's execution policy controls which scripts are allowed to run, precisely because a <code>.ps1</code> file can do anything a signed-in user can do, and Windows historically made it too easy to double-click a malicious script by accident. The default policy in Windows PowerShell 5.1 on a Windows PC, <code>Restricted</code>, blocks all script files from running — only commands typed directly into the prompt work. This isn't specific to any one script; it blocks all of them until the policy is changed. Windows Server and PowerShell 7 start with <code>RemoteSigned</code> instead, so the same script can work there.</p>
+      <p>The available levels, from most to least restrictive: <code>Restricted</code> (no scripts at all), <code>AllSigned</code> (only scripts with a trusted digital signature), <code>RemoteSigned</code> (local scripts you wrote run freely; scripts downloaded from the internet need a signature), and <code>Unrestricted</code> (everything runs, with a warning for downloaded files).</p>
 
       <h2>Fix it</h2>
       <p>Check your current policy first:</p>
@@ -47,6 +49,11 @@ at https:/go.microsoft.com/fwlink/?LinkID=135170.</pre>
       <p>If you only need to run one script once and don't want to touch the system-wide policy at all, bypass it for that single session:</p>
       <pre>powershell -ExecutionPolicy Bypass -File .\setup.ps1</pre>
       <p>This only affects that one invocation — your saved policy (checked with <code>Get-ExecutionPolicy</code>) is unchanged afterward.</p>
+
+      <h2>Official documentation</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1" target="_blank" rel="noopener">About execution policies</a></li>
+      </ul>
     </div>
   </main>
 
