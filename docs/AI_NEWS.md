@@ -1,6 +1,6 @@
 # AI news: how to add an update
 
-Page: `ai-news/index.html`. Updated twice a week, on Monday and Thursday (NZ time).
+Page: `ai-news/index.html`. Checked every day at 1 PM (NZ time).
 
 ## Topics and where to look
 
@@ -19,7 +19,8 @@ News sites and weekly round-ups are for finding stories only.
 
 ## Choosing stories
 
-- Three to seven stories per update. A topic with no real news gets no story.
+- One to four stories per update. A topic with no real news gets no story, and a
+  day with no real news gets no update. Leave the page and its date alone.
   Never fill a gap with something minor or old.
 - Pick what changes a developer's work: a release that breaks things, a serious
   security flaw, a new capability people can use, a rule that now applies.
@@ -44,7 +45,7 @@ News sites and weekly round-ups are for finding stories only.
 2. Change the "Updated" date at the top of the page.
 3. Check whether the "Is RAG still worth using?" answer still holds. Change its
    "Last checked" date only after really checking.
-4. Keep the last eight updates on the page. Move older ones to
+4. Keep the last 14 updates on the page. Move older ones to
    `ai-news/YYYY-MM/index.html`, link that page from the bottom of the news
    page, and add it to `sitemap.xml`.
 5. Open every link. Look at the page at desktop and phone width.

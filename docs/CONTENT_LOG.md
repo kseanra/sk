@@ -4,6 +4,12 @@ Tracks what has been added to or removed from the site. Newest entries first. Ne
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-26 — AI news checked daily
+**Status:** SHIPPED
+
+The news page moved from two updates a week to a daily check at 1 PM NZ time.
+Days with no real news get no update.
+
 ## 2026-12-26 — Site is AI only
 **Status:** SHIPPED
 
