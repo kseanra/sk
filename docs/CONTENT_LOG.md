@@ -1,9 +1,17 @@
 # Content Log
 
-Tracks every tool or guide added or considered by the scheduled "Add One New
-Tool or Guide" task. Newest entries first. Never re-implement anything listed
+Tracks what has been added to or removed from the site. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
+
+## 2026-12-26 — Site is AI only
+**Status:** SHIPPED
+
+- Ken chose to remove `/tools/`, `/errors/` and `/guides/` (cheat sheets). Do
+  not add tools, error fixes or cheat sheets again. Entries below that mention
+  them are history.
+- Old addresses with a closely related AI guide redirect to it, in
+  `_redirects`. The rest show `404.html`.
 
 ## 2026-12-24 — AI news section
 **Status:** SHIPPED
@@ -346,7 +354,4 @@ Files touched: `tools/regex-tester/index.html` (rewritten), new
 
 ## Backlog — PLANNED
 
-No placeholder "coming soon" tool or guide pages remain. Next priority per
-the AdSense readiness audit is continuing the errors section buildout
-(currently 8 pages, target 20–30) over new tools — see the audit doc for the
-full remaining task list.
+Nothing planned. New pages must be about AI.

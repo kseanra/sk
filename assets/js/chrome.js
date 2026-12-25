@@ -5,8 +5,7 @@
   document.head.appendChild(gaLoader);
 
   // AdSense — only pushes into ad slots that actually have a rendered width,
-  // avoiding "No slot size for availableWidth=0" when .ad-rail is display:none
-  // (below the 1100px breakpoint where the sidebar rail is hidden).
+  // avoiding "No slot size for availableWidth=0" when a slot is hidden.
   var adsLoader = document.createElement('script');
   adsLoader.src = '/assets/js/ads.js';
   document.head.appendChild(adsLoader);
@@ -14,9 +13,7 @@
   var SECTIONS = [
     {label:'AI Guides',    href:'/ai-guides/'},
     {label:'AI News',      href:'/ai-news/'},
-    {label:'Prompts',      href:'/prompts/'},
-    {label:'Tools',        href:'/tools/'},
-    {label:'Fix an Error', href:'/errors/'}
+    {label:'Prompts',      href:'/prompts/'}
   ];
 
   function isActive(path, href){
@@ -50,9 +47,8 @@
   function buildFooter(){
     return (
       '<footer class="site-footer">' +
-        '<span>Aisk: practical AI guides, with free tools to get the job done.</span>' +
+        '<span>Aisk: practical AI guides, prompts and news.</span>' +
         '<span class="foot-links">' +
-          '<a href="/guides/">Cheat sheets</a>' +
           '<a href="/about/">About</a>' +
           '<a href="/contact/">Contact</a>' +
           '<a href="/privacy/">Privacy</a>' +
@@ -143,7 +139,7 @@
     });
 
     document.addEventListener('keydown', function(e){
-      // Leave "/" alone while someone is typing in a tool, a filter or a form.
+      // Leave "/" alone while someone is typing in a filter or a form.
       if (e.key === '/' && !e.target.closest('input, textarea, select')){
         e.preventDefault();
         input.focus();
