@@ -4,6 +4,17 @@ Tracks what has been added to or removed from the site. Newest entries first. Ne
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-26 — In-depth guides: MCP, and RAG or long context
+**Status:** SHIPPED
+
+- `/ai-guides/build-an-mcp-server/`: the server, test and results were run with
+  the versions named on the page. MCP plans its next version for 30 March 2027,
+  so check the code again then.
+- `/ai-guides/rag-or-long-context/`: original search test on the Node.js 24.24.0
+  documentation. No AI model was tested. Prices and model limits need checking
+  when the "last checked" date is changed.
+- Longer guides use the `.longform` reading column in `assets/css/ai.css`.
+
 ## 2026-12-26 — AI news checked daily
 **Status:** SHIPPED
 

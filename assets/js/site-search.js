@@ -1,5 +1,7 @@
 window.SITE_INDEX = [
   {title:'AI Guides',             url:'/ai-guides/',                category:'ai', popular:true, keywords:'ai how to guides chatgpt claude gemini copilot'},
+  {title:'What is MCP? Build your first server', url:'/ai-guides/build-an-mcp-server/', category:'ai', keywords:'ai guide mcp model context protocol server tools node javascript claude code cursor vs code inspector'},
+  {title:'RAG or long context: which should you use?', url:'/ai-guides/rag-or-long-context/', category:'ai', keywords:'ai guide rag retrieval embeddings search context window tokens cost cache calculator'},
   {title:'Write a regex with AI', url:'/ai-guides/write-a-regex/',  category:'ai', keywords:'ai guide regex date pattern prompt test'},
   {title:'Fix a Docker error with AI', url:'/ai-guides/fix-a-docker-error/', category:'ai', keywords:'ai guide docker port is already allocated container'},
   {title:'Understand unfamiliar code before you change it', url:'/ai-guides/understand-unfamiliar-code/', category:'ai', keywords:'ai guide explain code side effects legacy'},

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG or Long Context: Which Should You Use? | Aisk</title>
+<meta name="description" content="We tested search on 1.12 million tokens of documentation to see what RAG finds and misses. Includes a cost calculator and a simple way to decide.">
+<meta name="author" content="Ken">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/rag-or-long-context/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>RAG or long context: which should you use?</h1>
+    <p>Models can now read a million tokens at once. We tested what search finds and what it misses, and worked out what each choice costs.</p>
+    <p class="small">By <a href="/about/#ken">Ken</a>. 10 minute read. Last checked <time datetime="2026-12-26">26 December 2026</time>.</p>
+  </section>
+
+  <section class="band grey">
+    <div class="inner longform">
+      <h2 class="h-mid">The short answer</h2>
+      <p>Send everything if your documents fit comfortably and rarely change. Search first if they are large, change often, or belong to different people. Many good systems do both.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Which approach fits your situation">
+      <table>
+        <thead><tr><th>Your situation</th><th>Start with</th></tr></thead>
+        <tbody>
+          <tr><td>Under about 200,000 tokens, or 500 pages, and rarely changes</td><td><strong>Long context</strong>, with caching</td></tr>
+          <tr><td>Questions about the whole set: “list every…”, “what changed between…”</td><td><strong>Long context</strong>, or a normal script</td></tr>
+          <tr><td>Bigger than the model can read at once</td><td><strong>RAG</strong></td></tr>
+          <tr><td>Many users, short questions, and cost matters</td><td><strong>RAG</strong></td></tr>
+          <tr><td>People may only see some of the documents</td><td><strong>RAG</strong>, filtered by permission before the search</td></tr>
+          <tr><td>Large set, and answers need a full page to make sense</td><td><strong>Both</strong>: search for the page, then send all of it</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>The 200,000 figure is <a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener">Anthropic’s advice from 2024</a>. Models can read more now, but it is still a sensible place to start.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">Two ways to give AI your documents.</h2>
+      <div>
+        <p><strong>Long context</strong> means you put all the documents in the prompt, with the question at the end. There is nothing to build. The model sees everything, and you pay for everything.</p>
+        <p><strong>RAG</strong>, or retrieval-augmented generation, means you search first. You cut the documents into small pieces, find the few that match the question, and send only those. It is cheap and fast, but the model can’t use a piece that the search missed.</p>
+        <p>So the real question is how often your search misses. We measured that.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Search found 20 out of 20. Then 9 out of 20.</h2>
+    <p class="sub">Same documents and same answers. Only the wording of the questions changed.</p>
+    <ul class="points">
+      <li><strong>“What does crypto.timingSafeEqual do?”</strong> The question uses the name from the documentation. Search found the right piece in its top five every time.</li>
+      <li><strong>“How do I compare two secret tokens without leaking information through how long it takes?”</strong> This asks for the same thing without the name. Search found fewer than half of these in its top five.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner longform">
+      <h2 class="h-mid">What we tested</h2>
+      <p>We used the complete Node.js 24.24.0 documentation: 65 pages, or 1.12 million tokens. That is one project’s manual, and it is already too big to send. Claude’s largest window is 1 million tokens, and GPT-6.3 Astra accepts 922,000 tokens of input.</p>
+      <p>We cut it into 9,824 pieces and wrote 20 pairs of questions. Each pair has the same answer. One question names the feature, and the other describes the problem, as a person who doesn’t know the name would. Then we tried three kinds of search:</p>
+      <ul>
+        <li><strong>Keyword search</strong> (BM25) looks for the same words.</li>
+        <li><strong>Meaning search</strong> uses embeddings, which turn text into numbers so that similar ideas sit close together. We used all-MiniLM-L6-v2, a small free model.</li>
+        <li><strong>Both</strong> blends the two lists into one.</li>
+      </ul>
+      <h3>How often the right piece was in the results</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Search results out of 20 questions">
+      <table class="numbers">
+        <thead><tr><th>Search</th><th>Question names it, top 5</th><th>Question describes it, top 5</th><th>Question describes it, top 20</th></tr></thead>
+        <tbody>
+          <tr><td>Keyword</td><td>20 of 20</td><td>5 of 20</td><td>7 of 20</td></tr>
+          <tr><td>Meaning</td><td>20 of 20</td><td>9 of 20</td><td><strong>17 of 20</strong></td></tr>
+          <tr><td>Both</td><td>20 of 20</td><td>9 of 20</td><td>12 of 20</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>What this means for you</h3>
+      <ul>
+        <li><strong>Don’t test only with questions you wrote from the documents.</strong> You will copy their words without noticing, and your search will look perfect.</li>
+        <li><strong>Send more pieces.</strong> Going from 5 to 20 lifted meaning search from 9 to 17. Twenty pieces came to about 2,500 tokens, which is still tiny.</li>
+        <li><strong>Blending is not always better.</strong> Many guides recommend it, but here weak keyword results pushed good ones down. Test it on your own data.</li>
+      </ul>
+      <details>
+        <summary>See all 20 problem questions and where the answer appeared</summary>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="All test questions">
+        <table>
+          <thead><tr><th>Question</th><th>Answer</th><th>Keyword place</th><th>Meaning place</th></tr></thead>
+          <tbody>
+            <tr><td>How do I compare two secret tokens without leaking information through how long it takes?</td><td><code>crypto.timingSafeEqual</code></td><td>Not in 20</td><td>6</td></tr>
+            <tr><td>How can I make a unique temporary folder for my script?</td><td><code>fs.mkdtemp</code></td><td>1</td><td>1</td></tr>
+            <tr><td>How do I force every open client connection to drop when my web server shuts down?</td><td><code>server.closeAllConnections</code></td><td>Not in 20</td><td>14</td></tr>
+            <tr><td>How do I limit how long a client can take to send me its whole request?</td><td><code>server.requestTimeout</code></td><td>Not in 20</td><td>4</td></tr>
+            <tr><td>How can I cancel an operation automatically after a few seconds?</td><td><code>AbortSignal.timeout</code></td><td>Not in 20</td><td>5</td></tr>
+            <tr><td>How do I read command line flags in my script without installing a package?</td><td><code>util.parseArgs</code></td><td>Not in 20</td><td>Not in 20</td></tr>
+            <tr><td>How do I load settings from a dotenv file when I start my app?</td><td><code>--env-file</code></td><td>1</td><td>1</td></tr>
+            <tr><td>How many workers should I start on this machine?</td><td><code>os.availableParallelism</code></td><td>2</td><td>11</td></tr>
+            <tr><td>How do I get the folder of the current file in an ES module?</td><td><code>import.meta.dirname</code></td><td>Not in 20</td><td>1</td></tr>
+            <tr><td>How can I make my command line tool start faster by saving compiled code to disk?</td><td><code>module.enableCompileCache</code></td><td>Not in 20</td><td>12</td></tr>
+            <tr><td>My app keeps using more memory. How do I save what is in memory to a file so I can look at it?</td><td><code>v8.writeHeapSnapshot</code></td><td>6</td><td>11</td></tr>
+            <tr><td>My process crashes because it runs out of memory. How do I raise the limit?</td><td><code>--max-old-space-size</code></td><td>Not in 20</td><td>5</td></tr>
+            <tr><td>How do I remove colour codes from terminal output?</td><td><code>util.stripVTControlCharacters</code></td><td>Not in 20</td><td>Not in 20</td></tr>
+            <tr><td>How do I print red or bold text in the terminal?</td><td><code>util.styleText</code></td><td>1</td><td>1</td></tr>
+            <tr><td>How do I log an error that nothing caught before the app dies?</td><td><code>uncaughtException</code></td><td>10</td><td>6</td></tr>
+            <tr><td>How do I make my script report failure but still finish writing its output?</td><td><code>process.exitCode</code></td><td>Not in 20</td><td>10</td></tr>
+            <tr><td>I get a warning about a possible memory leak from too many handlers. How do I change the limit?</td><td><code>setMaxListeners</code></td><td>1</td><td>1</td></tr>
+            <tr><td>How can my script exit while a program it started keeps running?</td><td><code>subprocess.unref</code></td><td>Not in 20</td><td>17</td></tr>
+            <tr><td>How do I restart my app automatically when a file changes?</td><td><code>--watch</code></td><td>Not in 20</td><td>Not in 20</td></tr>
+            <tr><td>What should I use to hash a user's password before I store it?</td><td><code>crypto.scrypt</code></td><td>Not in 20</td><td>1</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </details>
+      <p><strong>The limits of this test.</strong> It has 20 pairs, we wrote them ourselves, and it uses one small embedding model. We counted a piece as right if it mentions the correct feature, which is generous. We tested the search only, and did not ask an AI to write answers. A larger embedding model, or a re-ranking step that sorts the results again, may do better.</p>
+
+      <h2 class="h-mid">The question search can’t answer</h2>
+      <p>We also asked, “Which Node.js features are still experimental?” The documentation marks 190 sections as experimental, across 33 pages. The best of our searches had 3 of them in its top 20.</p>
+      <p>That isn’t a tuning problem. The answer is spread over 190 places, and search returns a handful. An AI would read those few and could write a confident, badly incomplete list.</p>
+      <p>Long context can help here if everything fits. But if the documents follow a pattern, an ordinary command is better than both. This one counted them in under a second:</p>
+      <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">grep -rhE '^&gt; Stability: 1\b' docs | wc -l</pre>
+      <p class="result">Result</p>
+      <pre class="dark mono light" style="overflow-wrap:normal;" tabindex="0">191</pre>
+      <p>One of those lines only explains what the label means, which leaves 190.</p>
+
+      <h2 class="h-mid">What it costs</h2>
+      <p>You pay for the tokens you send, every time you ask. <strong>Caching</strong> changes this a lot. The provider keeps your documents ready for a short time, and charges much less to read them again. On Claude Sonnet 5.6 and GPT-6.2 Sol, normal input costs $2 for a million tokens and cached input costs $0.10.</p>
+      <p>Put in your own numbers:</p>
+    </div>
+    <div class="inner cost">
+      <form id="costForm" onsubmit="return false">
+        <label>Tokens in all your documents<input class="box" id="costDocs" type="number" min="0" step="1000" value="200000" inputmode="numeric"></label>
+        <label>Tokens you send after a search<input class="box" id="costPieces" type="number" min="0" step="100" value="2500" inputmode="numeric"></label>
+        <label>Questions each month<input class="box" id="costQuestions" type="number" min="0" step="100" value="1000" inputmode="numeric"></label>
+        <label>Input price for 1 million tokens ($)<input class="box" id="costInput" type="number" min="0" step="any" value="2" inputmode="decimal"></label>
+        <label>Cached price for 1 million tokens ($)<input class="box" id="costCached" type="number" min="0" step="any" value="0.1" inputmode="decimal"></label>
+      </form>
+      <div class="results" aria-live="polite">
+        <div><span>Send everything, no caching</span><strong id="costFull">$400.00</strong></div>
+        <div><span>Send everything, always cached</span><strong id="costBest">$20.00</strong></div>
+        <div><span>Search first</span><strong id="costSearch">$5.00</strong></div>
+      </div>
+      <p class="small-print">US dollars each month, for input only. The answers cost the same either way. Four characters of English is roughly one token.</p>
+    </div>
+    <div class="inner longform">
+      <p>Real long-context costs land between the first two numbers, for three reasons:</p>
+      <ul>
+        <li><strong>Caches expire.</strong> Claude’s lasts five minutes by default, or one hour if you pay more. If questions arrive hours apart, you pay the higher price again.</li>
+        <li><strong>Filling the cache costs extra.</strong> On Claude, that first request costs 1.25 times the normal input price.</li>
+        <li><strong>Very long prompts can cost more.</strong> OpenAI doubles the input price for the whole request when it passes 272,000 tokens. Claude Sonnet 5.6 charges the same rate up to 1 million.</li>
+      </ul>
+      <p>RAG has costs too: building the search, keeping it up to date, and fixing it when it misses. For a small set of documents, your time can cost more than the tokens. In the example above, perfect caching makes the difference about $15 a month.</p>
+
+      <h2 class="h-mid">Which gives better answers?</h2>
+      <p>Studies agree on less than you might expect.</p>
+      <ul>
+        <li><strong>Long context often wins on accuracy.</strong> Researchers from Google found it beat RAG on average, although both gave exactly the same answer to 63% of questions (<a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">Li and others, 2024</a>).</li>
+        <li><strong>You pay for that.</strong> In a 2026 test on machine safety documents, long context was right 73.1% of the time and RAG 65.4%. Long context cost about 26 times as many tokens. It used small models and is a preprint (<a href="https://arxiv.org/abs/2606.20898" target="_blank" rel="noopener">Hamilton and others, 2026</a>).</li>
+        <li><strong>More text can also hurt.</strong> Chroma tested 18 models and all of them became less reliable as the input grew. Passages that look related but are wrong made it worse (<a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Chroma, 2025</a>). Chroma sells a search database, so it has an interest in this result. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Anthropic’s documentation</a> gives the same warning.</li>
+      </ul>
+      <p>A bigger window lets the model read more. It does not promise that the model will notice the one line that matters.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-mid center">Decide in an afternoon.</h2>
+      <ol class="steps on-white">
+        <li>
+          <h3>Count your tokens</h3>
+          <p>Divide the number of characters by four. If the total is well under 200,000, try long context first. You may never need to build a search.</p>
+        </li>
+        <li>
+          <h3>Collect 20 real questions</h3>
+          <p>Take them from support emails or team chat, in people’s own words. For each one, write down the answer and where it lives. Add two or three questions about the whole set.</p>
+        </li>
+        <li>
+          <h3>Test the search on its own</h3>
+          <p>Before any AI writes an answer, check whether the right piece is in the top 5 and the top 20. If it isn’t there, a better prompt or a better model won’t fix the answer.</p>
+        </li>
+        <li>
+          <h3>Fix misses in this order</h3>
+          <p>Send more pieces. Add the page title and heading to each piece. Ask the AI to rewrite the question using the words your documents use. Then try a re-ranker or a larger embedding model. Change one thing at a time, and run the same 20 questions again.</p>
+        </li>
+        <li>
+          <h3>Let it say “I don’t know”</h3>
+          <p>Whichever you choose, ask for the source of each claim and allow the model to give no answer.</p>
+          <div class="prompt-box flat">
+            <p id="guidePrompt">Answer using only the documents below. After each claim, name the document it came from. If the documents do not contain the answer, say “Not in these documents” and stop. If the question asks for a complete list, say whether you can see all the documents or only some of them.</p>
+            <button type="button" class="pill" data-copy="guidePrompt">Copy prompt</button>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band grey">
+    <div class="inner longform">
+      <h2 class="h-mid">Use both</h2>
+      <p>The two work well together. These are worth trying in this order:</p>
+      <ul>
+        <li><strong>Search small, send big.</strong> Search the small pieces, then send the whole page each one came from. The model gets the surrounding detail that a small piece leaves out.</li>
+        <li><strong>Search first, read everything if that fails.</strong> The Google researchers let the model say when the pieces were not enough, and only then sent the full text. That cut the cost by 39% to 65% with similar accuracy.</li>
+        <li><strong>Let an agent search again.</strong> An agent can try new words when the first search misses, which is exactly where our test struggled. It takes longer and uses more tokens. You can give it a search tool by <a href="/ai-guides/build-an-mcp-server/">building a small MCP server</a>.</li>
+      </ul>
+      <p>We follow new research on agents and search in <a href="/ai-news/#rag">AI news</a>.</p>
+
+      <p class="small-print">We ran the search test on 26 December 2026. We counted tokens with OpenAI’s o200k tokenizer, and other models count differently. Prices are from the official pages on the same day.<br>Official sources: <a href="https://nodejs.org/docs/v24.24.0/api/" target="_blank" rel="noopener">Node.js 24.24.0 documentation</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude prices</a>, <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI prices</a>, <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener">GPT-6.3 Astra limits</a>.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/build-an-mcp-server/"><span class="name">What is MCP? Build your first server</span><span>AI guide</span></a>
+        <a class="tile pale" href="/ai-guides/summarise-a-pdf/"><span class="name">Summarise a long PDF without losing details</span><span>AI guide</span></a>
+        <a class="tile blue" href="/ai-news/#rag"><span class="name">Is RAG still worth using?</span><span>AI news</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+<script src="/assets/js/cost-check.js"></script>
+</body>
+</html>
