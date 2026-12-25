@@ -4,7 +4,9 @@
   "name": "tech-doc-sk",
   "compatibility_date": "2026-01-01",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    // Show 404.html for addresses that do not exist.
+    "not_found_handling": "404-page"
   },
   "previews": {}
 }

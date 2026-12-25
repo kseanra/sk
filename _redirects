@@ -1,0 +1,7 @@
+# Old pages with a closely related AI guide. Other removed pages show 404.html.
+/tools/regex-tester /ai-guides/write-a-regex/ 301
+/tools/regex-tester/ /ai-guides/write-a-regex/ 301
+/tools/regex-escape /ai-guides/write-a-regex/ 301
+/tools/regex-escape/ /ai-guides/write-a-regex/ 301
+/errors/docker /ai-guides/fix-a-docker-error/ 301
+/errors/docker/* /ai-guides/fix-a-docker-error/ 301
