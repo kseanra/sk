@@ -72,4 +72,29 @@ are asking, and changes even when there are no new stories.
   our RAG guide links to it.
 - Keep the last eight earlier questions. When one has a full guide, it can go sooner,
   as long as nothing on the site still links to it.
-- When a news story changes an earlier answer, correct it and update its date.
+
+### Keeping the answers up to date
+
+Every daily run checks the current question and all the earlier ones, even when
+there are no new stories.
+
+1. For each question, search for new evidence since its last date, using the list below.
+   Also ask whether any of today's stories bear on it.
+2. Read the source. It counts if it changes the answer, puts a limit on it, or is
+   clearly stronger or newer than what we cite. More of the same doesn't count.
+3. If it counts, change the answer and its sources, and take out anything that is no
+   longer true. Keep the 220-word limit, so replace weaker evidence rather than add to it.
+4. Under the "Answered" line, add
+   `<p class="src"><strong>Updated <time>DATE</time>:</strong> what changed.</p>`.
+   Say plainly if the answer itself is now different. Keep only the latest note.
+5. If the change also affects a guide, such as the RAG guide, say so in the pull
+   request and the message to the owner. Don't edit the guide in the same pull request.
+6. If nothing counts, leave the page alone. Don't change a date just because you looked.
+
+| Question (`id`) | Look for |
+|---|---|
+| Does your AI agent need memory? (`question`) | Tests of agents with and without memory, simple against complex memory systems, wrong or stale notes, new memory features from model providers |
+| Is RAG still worth using? (`rag`) | Agentic search against plain RAG, long context against RAG, cost and caching prices, anything presented as a replacement |
+
+Add a row when the question changes, and keep the `id` column right when one moves
+to "Earlier questions". Remove the row when a question leaves the page.
