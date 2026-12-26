@@ -248,8 +248,7 @@ textarea.box{height:auto; padding:14px 18px; resize:vertical;}
 .dot{width:22px; height:22px; border-radius:50%; border:1px solid rgba(0,0,0,0.25);}
 .looks{display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:10px;}
 .look{display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; gap:8px; min-width:0; padding:0 0 10px; overflow:hidden; border:3px solid transparent; border-radius:18px; background:#ffffff; color:var(--text); font:inherit; font-size:15px; line-height:1.2;}
-.look .pic{flex:1; display:flex; align-items:center; background:linear-gradient(160deg, #e3f0ff, #b9dbfb);}
-.look svg{display:block; width:100%; height:auto;}
+.look img{display:block; width:100%; height:auto;}
 .look small{display:block; margin-top:2px; font-size:13px; font-weight:400; color:var(--muted);}
 .look[aria-pressed="true"]{border-color:var(--accent-fill); background:var(--accent-soft); font-weight:600;}
 .prompt-box .maker-out{white-space:pre-line; text-align:left; font-size:clamp(17px, 1.7vw, 21px); line-height:1.5; font-weight:400; letter-spacing:-0.01em; overflow-wrap:anywhere;}

@@ -4,6 +4,15 @@ Tracks what has been added to or removed from the site. Newest entries first. Ne
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-27 — Photos on the character builder's option buttons
+**Status:** SHIPPED
+
+- 76 photos in `assets/img/shapes/`, named `<group>-<option id>.webp`. A new option
+  in a group with `photo` set needs its own photo.
+- All are AI-made people who don't exist: portraits 1, 2, 3, 16 and 17 with Google
+  Flow, the rest with OpenAI's GPT Image 2.6. The builder says they are made with AI.
+- The preview of the whole character is still a drawing.
+
 ## 2026-12-26 — AI Video section: character builder and face shapes
 **Status:** SHIPPED
 

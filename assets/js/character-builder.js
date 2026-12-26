@@ -6,12 +6,14 @@
   // Each option: [id, label, words for the prompt, Chinese name]. {c} is replaced by a colour.
   // Named shapes put the Chinese name in the prompt too. It can only mean the feature,
   // where a word such as "peach blossom" could also mean a flower.
+  // photo: this group's options have a photo, /assets/img/shapes/<group>-<id>.webp,
+  // 360 pixels wide and this many pixels high.
   var GROUPS = {
     who: {label:'Character', options:[['woman','Woman','woman'], ['man','Man','man'], ['person','Person','person']]},
     age: {label:'Age', options:[['20','20s'], ['30','30s'], ['40','40s'], ['50','50s'], ['60','60s'], ['70','70s']]},
     build: {label:'Build', options:[['slim','Slim','a slim build'], ['average','Average','an average build'], ['athletic','Athletic','an athletic build'], ['broad','Broad','a broad-shouldered build'], ['full','Full','a full, rounded build']]},
     skin: {label:'Skin tone', swatch:true, options:[['verylight','Very light','a very light skin tone'], ['light','Light','a light skin tone'], ['medium','Medium','a medium skin tone'], ['tan','Tan','a tan skin tone'], ['brown','Brown','a brown skin tone'], ['deep','Deep brown','a deep brown skin tone']]},
-    face: {label:'Face shape', draw:true, options:[
+    face: {label:'Face shape', photo:450, options:[
       ['oval','Oval','an oval face (鹅蛋脸): gently longer than it is wide, with full, smooth cheeks and a softly rounded chin','鹅蛋脸'],
       ['melon','Melon seed','a melon-seed face (瓜子脸): a slim oval with smooth cheeks that taper to a small, delicate chin','瓜子脸'],
       ['round','Round','a round face (圆脸): almost as wide as it is long, with full cheeks and a soft, curved jaw','圆脸'],
@@ -20,7 +22,7 @@
       ['long','Long','a long face (长脸): tall and slim, with a high forehead and nearly straight sides','长脸'],
       ['diamond','Diamond','a diamond-shaped face (菱形脸): widest at high, clear cheekbones, with a narrow forehead and a narrow chin','菱形脸'],
       ['pear','Pear','a pear-shaped face (梨形脸): a narrower forehead that widens to a full, broad jaw','梨形脸']]},
-    eyes: {label:'Eye shape', draw:true, options:[
+    eyes: {label:'Eye shape', photo:223, options:[
       ['peach','Peach blossom','peach blossom eyes (桃花眼): long {c} eyes with a softly curved upper lid, a deep eyelid crease, pointed inner corners and slim outer corners that lift slightly, with a gentle fullness under the lower lashes','桃花眼'],
       ['phoenix','Phoenix','phoenix eyes (丹凤眼): long, narrow {c} eyes with outer corners that rise clearly towards the temples, a fine inner crease and upper lids that cover the top of the irises','丹凤眼'],
       ['softphoenix','Soft phoenix','soft phoenix eyes (瑞凤眼): long, slim {c} eyes with outer corners that lift gently and upper lids that rest over the top of the irises','瑞凤眼'],
@@ -31,7 +33,7 @@
       ['single','Single eyelid','single-eyelid eyes (单眼皮): {c} eyes with smooth upper lids and no crease','单眼皮'],
       ['downturned','Drooping','gently drooping eyes (下垂眼): {c} eyes with outer corners that sit lower than the inner corners','下垂眼']]},
     eyecolour: {label:'Eye colour', swatch:true, options:[['brown','Brown','brown'], ['hazel','Hazel','hazel'], ['green','Green','green'], ['blue','Blue','blue'], ['grey','Grey','grey']]},
-    brows: {label:'Eyebrows', draw:true, options:[
+    brows: {label:'Eyebrows', photo:223, options:[
       ['willow','Willow leaf','willow-leaf eyebrows (柳叶眉): slim and softly curved, tapering to a fine tail','柳叶眉'],
       ['sword','Sword','sword eyebrows (剑眉): straight and dense, angled upwards to a clear peak','剑眉'],
       ['mountain','Far mountain','distant-mountain eyebrows (远山眉): long, slender and light in colour, with a low, gentle curve','远山眉'],
@@ -40,14 +42,14 @@
       ['soft','Soft arch','natural eyebrows with a soft arch'],
       ['thick','Thick','thick, full eyebrows with visible individual hairs']]},
     gaze: {label:'Expression', options:[['calm','Calm','Calm, neutral expression'], ['dreamy','Soft and dreamy','A soft, dreamy gaze with a little moisture shining in the eyes'], ['focused','Sharp and focused','A steady, focused gaze'], ['warm','Warm','A warm, kind gaze with relaxed eyes']]},
-    nose: {label:'Nose', draw:true, options:[
+    nose: {label:'Nose', photo:259, options:[
       ['straight','Straight','a straight nose with an even bridge and a neat tip'],
       ['xuandan','Straight, full tip','a xuandan nose (悬胆鼻): a straight, clear bridge that widens softly to a full, rounded tip','悬胆鼻'],
       ['aquiline','Aquiline','an aquiline nose (鹰钩鼻): a high, curved bridge with a tip that points slightly down','鹰钩鼻'],
       ['button','Small, lifted','a small, lifted nose (小翘鼻): short and neat, with a rounded tip that turns up slightly','小翘鼻'],
       ['broad','Broad','a broad nose with a wide base and a full, rounded tip'],
       ['soft','Low bridge','a nose with a low, soft bridge and a gently rounded tip']]},
-    lips: {label:'Lips', draw:true, options:[
+    lips: {label:'Lips', photo:223, options:[
       ['natural','Natural','lips of medium fullness with a natural, clear outline'],
       ['petal','Petal','petal lips (花瓣唇): a clear M-shaped upper lip and a full lower lip with a slight dip in the centre','花瓣唇'],
       ['smile','Smiling','smile lips (微笑唇): corners that turn up naturally, even at rest','微笑唇'],
@@ -56,9 +58,9 @@
       ['full','Full','full lips (厚唇): both lips thick and rounded','厚唇'],
       ['thin','Thin','thin lips (薄唇): both lips slim, with a fairly straight line','薄唇'],
       ['leaf','Leaf','leaf-shaped lips (叶型唇): smooth and rounded, with almost no dip in the upper lip','叶型唇']]},
-    length: {label:'Hair length', draw:true, options:[['bald','Bald','a bald head'], ['shaved','Shaved','closely shaved'], ['short','Short','short'], ['chin','Chin','chin-length'], ['shoulder','Shoulder','shoulder-length'], ['long','Long','long']]},
-    texture: {label:'Hair texture', draw:true, options:[['straight','Straight','straight'], ['wavy','Wavy','wavy'], ['curly','Curly','curly'], ['coily','Coily','tightly coiled']]},
-    hairstyle: {label:'Hair style', draw:true, options:[
+    length: {label:'Hair length', photo:479, options:[['bald','Bald','a bald head'], ['shaved','Shaved','closely shaved'], ['short','Short','short'], ['chin','Chin','chin-length'], ['shoulder','Shoulder','shoulder-length'], ['long','Long','long']]},
+    texture: {label:'Hair texture', photo:479, options:[['straight','Straight','straight'], ['wavy','Wavy','wavy'], ['curly','Curly','curly'], ['coily','Coily','tightly coiled']]},
+    hairstyle: {label:'Hair style', photo:479, options:[
       ['loose','Centre part','worn loose with a centre parting'],
       ['side','Side part','with a deep side parting'],
       ['back','Swept back','swept back off the forehead'],
@@ -308,8 +310,15 @@
 
   function optionButton(group, o){
     var g = GROUPS[group];
-    var b = button(g.draw ? 'look' : 'chip', '', state[group] === o[0]);
-    if (g.draw) b.insertAdjacentHTML('beforeend', '<div class="pic"></div>');
+    var b = button(g.photo ? 'look' : 'chip', '', state[group] === o[0]);
+    if (g.photo){
+      var photo = document.createElement('img');
+      photo.width = 360;
+      photo.height = g.photo;
+      photo.alt = '';
+      photo.src = '/assets/img/shapes/' + group + '-' + o[0] + '.webp';
+      b.appendChild(photo);
+    }
     if (g.swatch){
       var dot = document.createElement('i');
       dot.className = 'dot';
@@ -335,20 +344,8 @@
     return b;
   }
 
-  // Options are drawn in the chosen skin, hair and eye colours.
-  var drawnAs = '';
-  function drawOptions(){
-    var now = [tab, state.skin, state.haircolour, state.eyecolour].join();
-    if (now === drawnAs) return;
-    drawnAs = now;
-    panel.querySelectorAll('.look').forEach(function(b){
-      b.firstChild.innerHTML = FaceDrawing.tile(b.dataset.group, b.dataset.id, state);
-    });
-  }
-
   function showTab(i){
     tab = i;
-    drawnAs = '';
     panel.innerHTML = '';
     TABS[i][1].forEach(function(group){
       var box = document.createElement('div');
@@ -377,7 +374,7 @@
         head.id = 'maker-' + group;
         head.textContent = g.label;
         var list = document.createElement('div');
-        list.className = g.draw ? 'looks' : 'chips';
+        list.className = g.photo ? 'looks' : 'chips';
         options(group).forEach(function(o){ list.appendChild(optionButton(group, o)); });
         box.appendChild(head);
         box.appendChild(list);
@@ -406,7 +403,6 @@
       b.setAttribute('aria-pressed', state[b.dataset.group] === b.dataset.id ? 'true' : 'false');
       b.classList.toggle('hidden', !allowed(b.dataset.group, b.dataset.id));
     });
-    drawOptions();
     // Move in closer while choosing eyes, nose or lips.
     preview.innerHTML = FaceDrawing.draw(state, {zoom: ['Eyes', 'Nose', 'Lips'].indexOf(TABS[tab][0]) !== -1});
     out.textContent = OUTPUTS[output].write();

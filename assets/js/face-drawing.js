@@ -474,52 +474,14 @@
     return pts;
   }
 
-  // Side views, because the bridge of a nose is easiest to see from the side.
-  var PROFILE = {
-    straight:'M34 4Q28 20 30 28L13 66Q12 74 22 76L29 77Q27 86 31 96',
-    xuandan:'M34 4Q28 20 30 28Q23 46 16 56Q6 62 9 71Q14 79 23 76L29 78Q27 86 31 96',
-    greek:'M32 4L28 24L12 66Q11 74 21 76L29 77Q27 86 31 96',
-    aquiline:'M34 4Q28 18 29 26Q14 36 13 56Q9 70 11 77Q18 80 29 77Q27 86 31 96',
-    roman:'M34 4Q29 16 28 22Q17 32 15 50L12 67Q12 74 22 76L29 77Q27 86 31 96',
-    snub:'M34 4Q29 20 32 36Q29 50 18 55Q9 57 13 65Q20 74 30 75Q28 86 31 96',
-    button:'M34 4Q29 20 31 34Q29 50 20 58Q11 60 13 67Q18 75 29 75Q27 86 31 96',
-    narrow:'M34 4Q28 20 29 28L9 67Q10 73 20 74L29 76Q27 86 31 96',
-    broad:'M34 4Q28 20 31 32Q26 52 15 60Q7 70 18 77L30 78Q28 86 31 96',
-    soft:'M34 4Q31 20 33 36Q30 52 20 60Q12 67 19 75L30 77Q28 86 31 96'
-  };
-
   function svg(viewBox, body){
     return '<svg viewBox="' + viewBox + '" aria-hidden="true" focusable="false">' + body + '</svg>';
-  }
-
-  // The small drawing on each option button.
-  // now: the choices so far, so that each option is shown in the chosen colours.
-  function tile(group, id, now){
-    now = now || {};
-    var o = {face:'oval', eyes:'almond', brows:'soft', nose:'straight', lips:'natural', length:'short', texture:'straight', hairstyle:'back', skin:now.skin || 'medium', haircolour:now.haircolour || 'darkbrown', eyecolour:now.eyecolour || 'brown'};
-    o[group] = id;
-    if (group === 'eyes'){
-      var real = {skin:SKIN[o.skin], iris:IRIS[o.eyecolour], ink:'#21150f'};
-      return svg('-76 -52 152 92', '<rect x="-80" y="-60" width="160" height="110" fill="' + real.skin + '"/>' + eyeArt(EYE[id], real));
-    }
-    if (group === 'brows') return svg('54 74 92 56', draw(o));
-    if (group === 'nose'){
-      return '<svg viewBox="0 0 132 80" aria-hidden="true" focusable="false"><rect width="132" height="80" fill="#eef5ff"/><g transform="translate(4 -6) scale(0.92)">' +
-        path(PROFILE[id] + 'L62 96L62 4Z', SKIN[o.skin]) + path(PROFILE[id], null, lerpColour(SKIN[o.skin], -0.5), 1.8) + '</g><svg x="62" y="0" width="70" height="80" viewBox="73 97 54 61.7">' + draw(o) + '</svg></svg>';
-    }
-    if (group === 'lips') return svg('64 146 72 43.6', draw(o));
-    if (group === 'face') return svg('30 8 140 208', draw(o));
-    if (group === 'texture'){ o.length = 'chin'; o.hairstyle = 'loose'; }
-    if (group === 'length') o.hairstyle = 'loose';
-    if (group === 'hairstyle') o.length = {back:'short', fringe:'chin', side:'chin', wispy:'chin', curtain:'shoulder', wolf:'shoulder', loose:'shoulder'}[id] || 'long';
-    return svg('12 -8 176 270', draw(o));
   }
 
   root.faceDrawingCount = 0;
   root.FaceDrawing = {
     draw: function(o, settings){ return svg(settings && settings.zoom ? '40 54 120 162' : '0 -8 200 270', draw(o, settings)); },
     inner: draw,
-    tile: tile,
     FACE: FACE,
     colours: {skin:SKIN, eyecolour:IRIS, haircolour:HAIR}
   };
