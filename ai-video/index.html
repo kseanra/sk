@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Video Character Builder for Google Flow | Aisk</title>
-<meta name="description" content="Build a character for AI video. Tap a face, eyes, nose, lips and hair, see each one drawn, and copy ready-made prompts for Google Flow.">
+<meta name="description" content="Build a character for AI video. Choose peach blossom or phoenix eyes, a melon-seed face, petal lips and more, then copy the prompts for Google Flow.">
 <meta name="author" content="Ken">
 <link rel="canonical" href="https://www.skservices.co.nz/ai-video/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@
 <main class="full">
 <section class="lead">
     <h1>Design a face. Get the words.</h1>
-    <p>Tap the features you want. Copy a clear character description for Google Flow.</p>
+    <p>From peach blossom eyes to a hime cut. Tap what you want and copy a full description for Google Flow.</p>
     <p class="small">By <a href="/about/#ken">Ken</a>. Last checked <time datetime="2026-12-26">26 December 2026</time>.</p>
   </section>
 
@@ -66,7 +66,15 @@
     <p style="max-width:640px; margin:26px auto 0; font-size:15px; color:#a1a1a6;">We wrote these prompts from Google’s help pages and have not tested them in Flow. Results change each time, so make a few and pick the best.</p>
   </section>
 
-  <section class="band">
+  <section class="band" id="cast">
+    <div class="inner center">
+      <h2 class="h-mid">Start with someone.</h2>
+      <p class="sub" style="margin-bottom:0;">Four invented characters, sketched from their descriptions. Tap one to get its prompts, then change anything you like.</p>
+      <div class="casts" id="makerCast"></div>
+    </div>
+  </section>
+
+  <section class="band tight">
     <div class="inner">
       <h2 class="h-mid">From words to video.</h2>
       <ol class="steps on-white">
@@ -94,37 +102,57 @@
   <section class="band grey">
     <div class="inner longform">
       <h2 class="h-mid">What the words mean.</h2>
-      <p>AI tools can read a single word in more than one way. The builder adds a short description to each word, so “heart-shaped” becomes “wide at the forehead and narrowing to a small, pointed chin”. Do the same when you write your own.</p>
-
-      <h3>Face</h3>
-      <p>Oval, round, square, heart, long and diamond each have a drawing, a prompt and a fix on the <a href="/ai-video/face-shapes/">face shapes page</a>.</p>
+      <p>Many of the best words for a face come from Chinese, which has a name for almost every shape. “Peach blossom eyes” says more than “nice eyes”. But an AI tool may take it literally and draw flowers.</p>
+      <p>So each prompt gives the name, the Chinese characters, and then what the shape looks like. If flowers, leaves or animals still turn up, delete the name and keep the description after it.</p>
+      <p>These names describe a shape, and anyone can have it. Writers don’t all agree on the details, so we kept to the points that most of them share.</p>
 
       <h3>Eyes</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Eye words">
           <table>
             <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Almond</th><td>Pointed at both corners, with the coloured part touching the upper and lower lids.</td></tr>
-            <tr><th scope="row">Round</th><td>Tall and open. A little white may show above or below the coloured part.</td></tr>
+            <tr><th scope="row">Peach blossom<br><span lang="zh-Hans">桃花眼</span></th><td>Long, with a curved upper lid, a deep crease, pointed inner corners and slim outer corners that lift a little. There is often a soft fullness under the lashes.</td></tr>
+            <tr><th scope="row">Phoenix<br><span lang="zh-Hans">丹凤眼</span></th><td>Long and narrow. The outer corner rises clearly towards the temple, and the lid covers the top of the iris.</td></tr>
+            <tr><th scope="row">Soft phoenix<br><span lang="zh-Hans">瑞凤眼</span></th><td>Like phoenix eyes, but the lift is gentle.</td></tr>
+            <tr><th scope="row">Apricot<br><span lang="zh-Hans">杏眼</span></th><td>Large and rounded, with most of the iris showing.</td></tr>
+            <tr><th scope="row">Willow leaf<br><span lang="zh-Hans">柳叶眼</span></th><td>Slim and flat, with corners at almost the same height.</td></tr>
+            <tr><th scope="row">Fox<br><span lang="zh-Hans">狐狸眼</span></th><td>Long and narrow. The inner corner dips down and the outer corner sweeps up.</td></tr>
+            <tr><th scope="row">Almond</th><td>Evenly curved, with a point at both corners.</td></tr>
             <tr><th scope="row">Hooded</th><td>A fold of skin rests over the upper lid, so little of the lid shows when the eye is open.</td></tr>
-            <tr><th scope="row">Upturned</th><td>The outer corner sits higher than the inner corner.</td></tr>
-            <tr><th scope="row">Downturned</th><td>The outer corner sits lower than the inner corner.</td></tr>
-            <tr><th scope="row">Deep-set</th><td>The eyes sit further back, with the brow bone casting a shadow over them.</td></tr>
+            <tr><th scope="row">Deep-set</th><td>The eyes sit further back, in the shadow of the brow bone.</td></tr>
             </tbody>
           </table>
         </div>
-      <p>Colour is easier to see in a close-up. In a wide shot the eyes are only a few pixels, so spend your words on hair and clothes instead.</p>
+      <p>Peach blossom and phoenix eyes are easy to mix up. Look at the opening. Peach blossom eyes are more curved, with a clear crease. Phoenix eyes are narrower and tilt more.</p>
+      <p>Eye shape shows best in a close-up. In a wide shot, spend your words on hair and clothes.</p>
+
+      <h3>Eyebrows</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Eyebrow words">
+          <table>
+            <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Willow leaf<br><span lang="zh-Hans">柳叶眉</span></th><td>Slim and softly curved, thicker near the nose, with a fine tail.</td></tr>
+            <tr><th scope="row">Sword<br><span lang="zh-Hans">剑眉</span></th><td>Straight and dense, angled up to a clear peak.</td></tr>
+            <tr><th scope="row">Far mountain<br><span lang="zh-Hans">远山眉</span></th><td>Long, slender and light in colour.</td></tr>
+            <tr><th scope="row">Straight<br><span lang="zh-Hans">一字眉</span></th><td>Flat, with almost no arch.</td></tr>
+            <tr><th scope="row">Crescent<br><span lang="zh-Hans">弯月眉</span></th><td>A smooth, round curve, like a new moon.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      <h3>Face</h3>
+      <p>Eight shapes, including oval (<span lang="zh-Hans">鹅蛋脸</span>, “goose egg”) and melon seed (<span lang="zh-Hans">瓜子脸</span>), are drawn and measured on the <a href="/ai-video/face-shapes/">face shapes page</a>.</p>
 
       <h3>Nose</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Nose words">
           <table>
             <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Straight</th><td>The bridge runs in an even line from brow to tip.</td></tr>
-            <tr><th scope="row">Button</th><td>Short, with a small, rounded tip.</td></tr>
-            <tr><th scope="row">Aquiline</th><td>The bridge is high and curves gently outwards. It is clearest from the side.</td></tr>
-            <tr><th scope="row">Broad</th><td>Wider across the base and nostrils.</td></tr>
-            <tr><th scope="row">Narrow</th><td>A slim bridge and base.</td></tr>
+            <tr><th scope="row">Straight, full tip<br><span lang="zh-Hans">悬胆鼻</span></th><td>A straight, clear bridge that widens to a full, rounded tip. The Chinese name compares it to a hanging gall bladder, so the prompt never translates it.</td></tr>
+            <tr><th scope="row">Greek<br><span lang="zh-Hans">希腊鼻</span></th><td>The bridge runs in one line from the forehead, with almost no dip between the eyes.</td></tr>
+            <tr><th scope="row">Aquiline<br><span lang="zh-Hans">鹰钩鼻</span></th><td>A high, curved bridge and a tip that points slightly down.</td></tr>
+            <tr><th scope="row">Button</th><td>Short, with a small, rounded tip that turns up.</td></tr>
+            <tr><th scope="row">Low bridge</th><td>A soft, low bridge with a gently rounded tip.</td></tr>
             </tbody>
           </table>
         </div>
@@ -135,10 +163,11 @@
           <table>
             <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Full</th><td>Both lips are thick and rounded.</td></tr>
-            <tr><th scope="row">Thin</th><td>Both lips are slim, so the line of the mouth stands out.</td></tr>
-            <tr><th scope="row">Wide</th><td>The corners reach further towards the cheeks.</td></tr>
-            <tr><th scope="row">Bow-shaped</th><td>The upper lip has two clear peaks with a dip between them.</td></tr>
+            <tr><th scope="row">Petal<br><span lang="zh-Hans">花瓣唇</span></th><td>A clear M-shaped upper lip, and a full lower lip with a slight dip in the centre.</td></tr>
+            <tr><th scope="row">Smiling<br><span lang="zh-Hans">微笑唇</span></th><td>The corners turn up, even when the face is at rest.</td></tr>
+            <tr><th scope="row">M-shaped<br><span lang="zh-Hans">M字唇</span></th><td>Two clear peaks in the upper lip, with a deep dip between them.</td></tr>
+            <tr><th scope="row">Cherry<br><span lang="zh-Hans">樱桃小嘴</span></th><td>Small, full and rounded.</td></tr>
+            <tr><th scope="row">Leaf</th><td>Smooth and rounded, with almost no dip in the upper lip.</td></tr>
             </tbody>
           </table>
         </div>
@@ -149,15 +178,16 @@
           <table>
             <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Wavy</th><td>Loose S-shaped bends.</td></tr>
-            <tr><th scope="row">Curly</th><td>Clear loops or spirals.</td></tr>
+            <tr><th scope="row">Hime cut<br><span lang="zh-Hans">公主切</span></th><td>A blunt fringe, straight side locks cut at the cheeks, and longer hair behind.</td></tr>
+            <tr><th scope="row">Curtain fringe</th><td>Parted in the centre, sweeping out over the cheekbones.</td></tr>
+            <tr><th scope="row">Wispy fringe</th><td>Light and thin, so the forehead shows through.</td></tr>
+            <tr><th scope="row">Wolf cut</th><td>Short, choppy layers near the crown and longer, thinner ends.</td></tr>
             <tr><th scope="row">Coily</th><td>Very tight, small coils with plenty of volume.</td></tr>
-            <tr><th scope="row">Fringe</th><td>Hair cut to hang over the forehead. Americans say “bangs”, so the builder uses both words.</td></tr>
-            <tr><th scope="row">Side parting</th><td>The hair divides on one side and sweeps across.</td></tr>
             </tbody>
           </table>
         </div>
-      <p>Give four things in this order: length, texture, colour, style. “Shoulder-length, wavy auburn hair with a deep side parting” leaves much less to chance than “nice red hair”.</p>
+      <p>Give four things: length, texture, colour, style. “Shoulder-length, wavy dark brown hair with a curtain fringe” leaves much less to chance than “nice brown hair”. The builder adds “bangs”, the American word for a fringe.</p>
+      <p class="result">For the Chinese names, we compared these guides, all in Chinese: <a href="https://health.wenwo.com/iw/aiwenArticle/6052e7828659d43b2ae7d4fb" target="_blank" rel="noopener">eyes</a>, <a href="https://www.familydoctor.com.cn/beauty/a/202502/3167048.html" target="_blank" rel="noopener">eyebrows</a>, <a href="https://health.wenwo.com/iw/aiwenArticle/58156a7b0cf2d719f67bd69b" target="_blank" rel="noopener">faces</a> and <a href="https://www.newbeautypromise.com.tw/2026/05/27/lip-shape-variations/" target="_blank" rel="noopener">lips</a>. They are beauty terms, not medical ones.</p>
     </div>
   </section>
 
