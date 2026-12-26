@@ -237,6 +237,7 @@ textarea.box{height:auto; padding:14px 18px; resize:vertical;}
 .maker-region .chip{justify-content:center; background:none;}
 .maker .maker-region .chip[aria-pressed="true"]{background:#ffffff; color:var(--text); font-weight:600;}
 .full .maker-note{margin:10px 4px 18px; font-size:15px; line-height:1.4; color:var(--muted);}
+.full .maker-note + .maker-note{margin-top:-8px;}
 .maker-tabs{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:4px;}
 .maker-tabs::-webkit-scrollbar{display:none;}
 .maker-tabs .chip{flex:none; padding:0 18px; background:#dadadf;}

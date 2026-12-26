@@ -10,7 +10,9 @@ over searching for a brand-new idea.
 - 76 photos in `assets/img/shapes/`, named `<group>-<option id>.webp`. A new option
   in a group with `photo` set needs its own photo.
 - All are AI-made people who don't exist: portraits 1, 2, 3, 16 and 17 with Google
-  Flow, the rest with OpenAI's GPT Image 2.6. The builder says they are made with AI.
+  Flow, the rest with OpenAI's GPT Image 2.6. The builder and the About page
+  say so. Keep that notice wherever these photos are used. Each file also carries
+  the standard AI tag (IPTC digital source type `trainedAlgorithmicMedia`).
 - The preview of the whole character is still a drawing.
 
 ## 2026-12-26 — AI Video section: character builder and face shapes
