@@ -4,6 +4,18 @@ Tracks what has been added to or removed from the site. Newest entries first. Ne
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-26 — AI Video section: character builder and face shapes
+**Status:** SHIPPED
+
+- `/ai-video/`: character builder. Choices and prompt wording are in
+  `assets/js/character-builder.js`, drawings in `assets/js/face-drawing.js`.
+- `/ai-video/face-shapes/`: its drawings are saved in the page. If a face
+  shape's wording changes, change it on this page and in the builder.
+- Written for Google Flow from Google's help pages. The prompts were not tested
+  in Flow. Check the Flow steps again when changing the "last checked" date.
+- Characters are adults who don't exist. Describe features neutrally: no
+  ranking, and no links to ethnicity.
+
 ## 2026-12-26 — In-depth guides: MCP, and RAG or long context
 **Status:** SHIPPED
 

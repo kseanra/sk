@@ -13,7 +13,8 @@
   var SECTIONS = [
     {label:'AI Guides',    href:'/ai-guides/'},
     {label:'AI News',      href:'/ai-news/'},
-    {label:'Prompts',      href:'/prompts/'}
+    {label:'Prompts',      href:'/prompts/'},
+    {label:'AI Video',     href:'/ai-video/'}
   ];
 
   function isActive(path, href){
@@ -47,7 +48,7 @@
   function buildFooter(){
     return (
       '<footer class="site-footer">' +
-        '<span>Aisk: practical AI guides, prompts and news.</span>' +
+        '<span>Aisk: practical AI guides, prompts, news and video.</span>' +
         '<span class="foot-links">' +
           '<a href="/about/">About</a>' +
           '<a href="/contact/">Contact</a>' +
