@@ -4,6 +4,18 @@ Tracks what has been added to or removed from the site. Newest entries first. Ne
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-27 — Photos on the character builder's option buttons
+**Status:** SHIPPED
+
+- 152 photos in `assets/img/shapes/`, named `<group>-<option id>-woman.webp` and
+  `-man.webp`. A new option in a group with `photo` set needs both.
+- Woman shows women, Man shows men, and Person alternates between the two.
+- All are AI-made people who don't exist: five portraits with Google
+  Flow, the rest with OpenAI's GPT Image 2.6. The builder and the About page
+  say so. Keep that notice wherever these photos are used. Each file also carries
+  the standard AI tag (IPTC digital source type `trainedAlgorithmicMedia`).
+- The preview of the whole character is still a drawing.
+
 ## 2026-12-26 — AI Video section: character builder and face shapes
 **Status:** SHIPPED
 
