@@ -176,3 +176,38 @@ textarea.box{height:auto; padding:14px 18px; resize:vertical;}
   .story, .sources > div{grid-template-columns:minmax(0, 1fr);}
   .story .meta{flex-direction:row; gap:12px;}
 }
+
+/* Long guides: reading column, tables and code */
+.inner.longform{max-width:760px;}
+.full .longform p, .longform ul, .longform ol, .steps ul{margin-top:16px;}
+.longform ul, .longform ol, .steps ul{padding-left:1.3em;}
+.longform li + li, .steps ul li + li{margin-top:10px;}
+.full .longform .h-mid{font-size:clamp(30px, 3.4vw, 42px);}
+.longform .h-mid:not(:first-child){margin-top:clamp(56px, 7vw, 88px);}
+.full .longform h3{margin-top:36px; font-size:23px; line-height:1.2; letter-spacing:-0.02em;}
+.full .longform a, .full .steps a, .full .small-print a, .story h3 ~ p a{text-decoration:underline;}
+.longform code:not(pre code), .steps code:not(pre code){font-family:var(--mono); font-size:0.88em; letter-spacing:0; overflow-wrap:anywhere;}
+.longform pre.dark{margin-top:20px; border-radius:18px; padding:20px 22px;}
+.full pre.dark.light, .longform .result + pre.dark{background:#e8e8ed; color:var(--text);}
+.longform .result{color:var(--muted);}
+.longform .result + pre.dark{margin-top:8px;}
+.table-wrap{margin-top:20px; overflow-x:auto; background:#ffffff; border-radius:18px;}
+.table-wrap table{width:100%; border-collapse:collapse; font-size:16px; line-height:1.4;}
+.table-wrap th, .table-wrap td{padding:14px 18px; text-align:left; vertical-align:top; border-top:1px solid var(--hairline);}
+.table-wrap thead th{border-top:0; font-weight:600;}
+.table-wrap .numbers{min-width:560px;}
+.longform details{margin-top:24px;}
+.longform summary{cursor:pointer; color:var(--accent); padding:10px 0;}
+.steps.on-white li{background:var(--panel);}
+.steps.on-white ul{list-style:disc;}
+.steps.on-white ul li{counter-increment:none; padding:0; background:none; border-radius:0; max-width:72ch;}
+.full .steps .after{margin-top:18px;}
+.code-head{margin-top:14px;}
+.code-head .pill{background:#ffffff;}
+.narrow-code{max-width:620px; text-align:left;}
+.prompt-box.flat{margin-top:20px; max-width:none; color:#f5f5f7; padding:clamp(22px, 3vw, 34px);}
+.prompt-box.flat p{font-size:clamp(18px, 1.8vw, 21px);}
+.cost{margin-top:28px;}
+.cost form{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:18px; align-items:end;}
+.cost label{font-weight:600;}
+.cost .box{margin-top:8px; font-weight:400;}

@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.skservices.co.nz/</loc></url>
   <url><loc>https://www.skservices.co.nz/ai-guides/</loc></url>
+  <url><loc>https://www.skservices.co.nz/ai-guides/build-an-mcp-server/</loc></url>
+  <url><loc>https://www.skservices.co.nz/ai-guides/rag-or-long-context/</loc></url>
   <url><loc>https://www.skservices.co.nz/ai-guides/write-a-regex/</loc></url>
   <url><loc>https://www.skservices.co.nz/ai-guides/fix-a-docker-error/</loc></url>
   <url><loc>https://www.skservices.co.nz/ai-guides/understand-unfamiliar-code/</loc></url>
