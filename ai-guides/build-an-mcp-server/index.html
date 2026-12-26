@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is MCP? Build Your First MCP Server | Aisk</title>
+<meta name="description" content="What MCP is, when you need it, and how to build a safe server in Node.js. Tested code for the current MCP version, including the security check.">
+<meta name="author" content="Ken">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-guides/build-an-mcp-server/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>What is MCP? Build your first server.</h1>
+    <p>MCP lets an AI app use your own files and systems. Build a small, safe server and connect it to a real app.</p>
+    <p class="small">By <a href="/about/#ken">Ken</a>. 11 minute read. Last checked <time datetime="2026-12-26">26 December 2026</time>.</p>
+  </section>
+
+  <section class="band tight" style="padding-bottom:0;">
+    <div class="inner chat wide">
+      <div class="ask">How do we roll back the website?</div>
+      <div class="reply mono wrap">search_notes({ query: "roll back" })
+
+deploy.md:5: 3. To roll back, open the last good build and press Redeploy.</div>
+      <div class="reply words">Open the last good build and press Redeploy. That comes from deploy.md in your team notes.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">What MCP is.</h2>
+      <div>
+        <p>MCP, the Model Context Protocol, is an open standard for connecting AI apps to other systems. An AI model only knows its training data and what is in the chat. It cannot see your team’s notes until something hands them over.</p>
+        <p>An <strong>MCP server</strong> is a small program that does the handing over. It offers a list of things the AI can use. The <strong>app</strong>, such as Claude Code, VS Code or Cursor, starts the server and passes messages back and forth.</p>
+        <p>You write the server once, and any app that supports MCP can use it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band grey">
+    <div class="inner longform">
+      <h2 class="h-mid">What happens when you ask a question</h2>
+      <ol>
+        <li>The app asks your server which tools it has. Each one comes with a name, a description and a list of inputs.</li>
+        <li>You ask a question. The app sends it to the model, along with that list.</li>
+        <li>The model replies that it wants to call <code>search_notes</code> with “roll back”. It does not run anything itself.</li>
+        <li>The app may ask for your permission. Then it sends the call to your server.</li>
+        <li>Your server runs your code and returns text.</li>
+        <li>The model reads that text and writes the answer.</li>
+      </ol>
+      <p>Step 3 explains a lot. The model chooses a tool by reading your description, so a vague description means your tool gets ignored or misused.</p>
+
+      <h3>A server can offer three things</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="What an MCP server can offer">
+      <table>
+        <thead><tr><th>Type</th><th>What it is</th><th>Who decides to use it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tools</strong></td><td>Functions, such as “search the notes” or “create a ticket”</td><td>The model</td></tr>
+          <tr><td><strong>Resources</strong></td><td>Data to read, such as a file or a database schema</td><td>The app</td></tr>
+          <tr><td><strong>Prompts</strong></td><td>Ready-made instructions, often shown as slash commands</td><td>You</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Start with tools. This guide builds two.</p>
+
+      <h3>When you don’t need MCP</h3>
+      <ul>
+        <li><strong>Your coding assistant can already do it.</strong> Claude Code can read files in your project and run commands, so a server that only does that adds nothing.</li>
+        <li><strong>Only your own program will use the tool.</strong> Give the model the function directly through its API. You control both ends, so you don’t need a standard between them.</li>
+        <li><strong>The information fits in one message.</strong> Paste it.</li>
+      </ul>
+      <p>MCP earns its place when several AI apps need the same thing, or when the data sits somewhere the app can’t reach, such as an internal system.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-mid center">Build a team notes server.</h2>
+      <p class="sub center">Two tools: one searches a folder of notes, and one opens a note. You need an up-to-date copy of Node.js 22, 24 or 26.</p>
+      <ol class="steps on-white">
+        <li>
+          <h3>Set up the project</h3>
+          <p>The official package for servers is <code>@modelcontextprotocol/server</code>. Zod describes the inputs each tool accepts.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">mkdir notes-server &amp;&amp; cd notes-server
+npm init -y
+npm pkg set type=module
+npm install @modelcontextprotocol/server zod
+mkdir notes</pre>
+        </li>
+        <li>
+          <h3>Add a note to search</h3>
+          <p>Save this as <code>notes/deploy.md</code>. Add a second note of your own if you like.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0"># Deploying the website
+
+1. Merge to main. The build starts by itself.
+2. Wait for the green tick, about 2 minutes.
+3. To roll back, open the last good build and press Redeploy.
+
+Never deploy after 4 PM on a Friday.</pre>
+        </li>
+        <li>
+          <h3>Write the server</h3>
+          <p>Save this as <code>server.js</code>.</p>
+          <div class="code-head"><button type="button" class="pill soft" data-copy="serverCode">Copy code</button></div>
+          <pre id="serverCode" class="dark mono" style="overflow-wrap:normal;" tabindex="0">import { readdir, readFile, realpath } from 'node:fs/promises';
+import path from 'node:path';
+import { McpServer } from '@modelcontextprotocol/server';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import * as z from 'zod';
+
+const folder = await realpath(process.argv[2] ?? 'notes');
+
+async function listNotes() {
+  const entries = await readdir(folder, { withFileTypes: true });
+  return entries
+    .filter((entry) =&gt; entry.isFile() &amp;&amp; entry.name.endsWith('.md'))
+    .map((entry) =&gt; entry.name)
+    .sort();
+}
+
+const text = (value) =&gt; ({ content: [{ type: 'text', text: value }] });
+const problem = (value) =&gt; ({ ...text(value), isError: true });
+
+function createServer() {
+  const server = new McpServer({ name: 'team-notes', version: '1.0.0' });
+
+  server.registerTool('search_notes', {
+    description: 'Search the team notes for a word or phrase. '
+      + 'Returns matching lines with their file names. '
+      + 'Use this first, then read_note for the full text.',
+    inputSchema: z.object({
+      query: z.string().min(2).describe('A word or short phrase, such as "roll back"'),
+    }),
+    annotations: { readOnlyHint: true },
+  }, async ({ query }) =&gt; {
+    const matches = [];
+    for (const name of await listNotes()) {
+      const lines = (await readFile(path.join(folder, name), 'utf8')).split('\n');
+      lines.forEach((line, i) =&gt; {
+        if (line.toLowerCase().includes(query.toLowerCase())) {
+          matches.push(`${name}:${i + 1}: ${line.trim()}`);
+        }
+      });
+    }
+    if (matches.length === 0) {
+      return text(`No note contains "${query}". Try a shorter word.`);
+    }
+    return text(matches.slice(0, 20).join('\n'));
+  });
+
+  server.registerTool('read_note', {
+    description: 'Read one team note in full, by file name.',
+    inputSchema: z.object({
+      file: z.string().describe('A file name from search_notes, such as "deploy.md"'),
+    }),
+    annotations: { readOnlyHint: true },
+  }, async ({ file }) =&gt; {
+    const names = await listNotes();
+    if (!names.includes(file)) {
+      return problem(`No note called "${file}". Notes: ${names.join(', ')}`);
+    }
+    return text(await readFile(path.join(folder, file), 'utf8'));
+  });
+
+  return server;
+}
+
+serveStdio(createServer);
+console.error(`team-notes is serving ${folder}`);</pre>
+          <p class="after">Three parts matter most:</p>
+          <ul>
+            <li><strong>The descriptions</strong> are written for the model. The first one says what comes back and what to do next.</li>
+            <li><strong>The input rules</strong> are checked before your code runs. A one-letter search never reaches your function.</li>
+            <li><strong>The error text</strong> helps the model recover. “No note called…” is followed by the names that do exist.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Test it without an AI</h3>
+          <p>The MCP Inspector is the official testing tool. It starts your server and calls a tool directly, so you know the server works before a model is involved.</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">npx @modelcontextprotocol/inspector --cli node server.js notes \
+  --method tools/call --tool-name search_notes \
+  --tool-arg 'query=roll back'</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">{
+  "content": [
+    {
+      "type": "text",
+      "text": "deploy.md:5: 3. To roll back, open the last good build and press Redeploy."
+    }
+  ]
+}</pre>
+          <p class="after">Leave out <code>--cli</code> and everything after <code>notes</code> to use the Inspector in your browser.</p>
+        </li>
+        <li>
+          <h3>Connect it to an app</h3>
+          <p>Every app needs the same thing: the command that starts your server. In Claude Code, run this from the project folder:</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">claude mcp add team-notes -- node server.js notes
+claude mcp list</pre>
+          <p class="result">Result</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">team-notes: node server.js notes - √ Connected</pre>
+          <p class="after">In VS Code, save this as <code>.vscode/mcp.json</code> and switch Copilot Chat to Agent mode:</p>
+          <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">{
+  "servers": {
+    "team-notes": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["server.js", "notes"]
+    }
+  }
+}</pre>
+          <p class="after">Cursor uses <code>.cursor/mcp.json</code>. Change <code>servers</code> to <code>mcpServers</code> and remove the <code>type</code> line. We connected the server to Claude Code. The VS Code and Cursor settings follow the official documentation, and we have not run them.</p>
+        </li>
+        <li>
+          <h3>Ask a question</h3>
+          <p>Try “How do we roll back the website?” You don’t need to name the tool. If the app answers without it, your description is the first thing to improve.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band black">
+    <h2 class="h-big">Four lines keep your secrets in.</h2>
+    <p class="sub">We removed the name check from read_note, then asked for a file outside the notes folder.</p>
+    <div class="inner narrow-code">
+      <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">read_note({ file: "../.env" })
+
+API_KEY=not-a-real-key</pre>
+    </div>
+    <ul class="points">
+      <li><strong>The model picks the input.</strong> Any text it reads, such as a web page or an email, can try to talk it into asking for something it shouldn’t.</li>
+      <li><strong>A schema is not enough.</strong> “../.env” is a perfectly valid string, so the input rules let it through.</li>
+      <li><strong>Allow a list. Don’t block one.</strong> Our server only opens names it found in the folder. It also ignores links, which could point somewhere else.</li>
+    </ul>
+  </section>
+
+  <section class="band grey">
+    <div class="inner longform">
+      <h2 class="h-mid">Prove that the check works</h2>
+      <p>This test starts the real server and tries to break out of the folder. Install the client with <code>npm install -D @modelcontextprotocol/client</code>, add a file called <code>.env</code> containing <code>API_KEY=not-a-real-key</code>, and save this as <code>server.test.js</code>.</p>
+      <pre class="dark mono" style="overflow-wrap:normal;" tabindex="0">import assert from 'node:assert/strict';
+import { symlink, rm } from 'node:fs/promises';
+import { after, before, test } from 'node:test';
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
+
+const client = new Client({ name: 'test', version: '1.0.0' });
+const call = async (name, args) =&gt; {
+  const result = await client.callTool({ name, arguments: args });
+  return { failed: result.isError === true, text: result.content[0].text };
+};
+
+before(() =&gt; client.connect(new StdioClientTransport({
+  command: 'node',
+  args: ['server.js', 'notes'],
+})));
+after(() =&gt; client.close());
+
+test('search finds a line and says where it is', async () =&gt; {
+  const { text } = await call('search_notes', { query: 'ROLL BACK' });
+  assert.match(text, /^deploy\.md:5: /);
+});
+
+test('a name outside the folder is refused', async () =&gt; {
+  for (const file of ['../.env', '/etc/passwd', '../notes/deploy.md']) {
+    const { failed, text } = await call('read_note', { file });
+    assert.equal(failed, true);
+    assert.doesNotMatch(text, /API_KEY|root:/);
+  }
+});
+
+test('a link to a file outside the folder is refused', async () =&gt; {
+  await symlink('../.env', 'notes/link.md');
+  try {
+    const { failed } = await call('read_note', { file: 'link.md' });
+    assert.equal(failed, true);
+  } finally {
+    await rm('notes/link.md');
+  }
+});</pre>
+      <p>Run it with <code>node --test</code>. All three tests pass on the server above. Without the four-line check, two of them fail:</p>
+      <pre class="dark mono light" style="overflow-wrap:normal;" tabindex="0">✔ search finds a line and says where it is
+✖ a name outside the folder is refused
+✖ a link to a file outside the folder is refused</pre>
+      <p>Real products get this wrong too. In December 2026, AWS fixed its Serverless MCP Server because text that an agent read could make it create resources in the owner’s AWS account (<a href="https://aws.amazon.com/security/security-bulletins/2026-237-aws/" target="_blank" rel="noopener">AWS bulletin</a>).</p>
+
+      <h2 class="h-mid">Mistakes that waste an afternoon</h2>
+      <h3>Printing with console.log</h3>
+      <p>A local server talks to the app through standard output, so anything else you print there lands in the middle of the conversation. Use <code>console.error</code> for your own messages.</p>
+      <p>The official documentation warns that a stray line makes the app drop the connection. When we tried it, the current official client carried on without a word. The older version 1 client reported “Unexpected token” for each line, then carried on too. Other apps may be stricter, so a server that works for you can still fail for someone else.</p>
+      <h3>Search that is too exact</h3>
+      <p>Our notes say “roll back”. A search for “rollback” finds nothing, and models will try both. That is why the empty result says to try a shorter word. For a large set of documents you need better search, which our guide to <a href="/ai-guides/rag-or-long-context/">RAG and long context</a> tests.</p>
+      <h3>Returning too much</h3>
+      <p>Everything a tool returns goes into the model’s context, where it costs money and hides the useful part. Our search stops at 20 lines.</p>
+      <h3>One tool for every button</h3>
+      <p>The model has to read every description before it chooses. A few tools that match real jobs work better than 40 that copy your API.</p>
+
+      <h2 class="h-mid">Why older tutorials don’t work</h2>
+      <p>The current MCP version is 2026-07-28, and it changed a lot. If a tutorial looks different from this page, check its date.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="What changed in MCP">
+      <table>
+        <thead><tr><th>In older tutorials</th><th>Now</th></tr></thead>
+        <tbody>
+          <tr><td><code>@modelcontextprotocol/sdk</code></td><td><code>@modelcontextprotocol/server</code> and <code>/client</code></td></tr>
+          <tr><td><code>new StdioServerTransport()</code></td><td><code>serveStdio(createServer)</code></td></tr>
+          <tr><td>An opening handshake, then a session</td><td>No handshake or session. Each request carries what it needs</td></tr>
+          <tr><td>HTTP with SSE for remote servers</td><td>Streamable HTTP. The old way is deprecated</td></tr>
+          <tr><td>Sampling, roots and logging</td><td>Deprecated. They still work, but don’t start with them</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Older apps can still use a new server. We connected the version 1 client to this one and both tools worked. The next MCP version is planned for 30 March 2027.</p>
+
+      <h2 class="h-mid">Before you share your server</h2>
+      <ul>
+        <li><strong>Keep it read-only for as long as you can.</strong> Add tools that change things one at a time. The <code>readOnlyHint</code> in our code only informs the app. It doesn’t stop your code from writing.</li>
+        <li><strong>Going online is a different job.</strong> This server runs on your computer and trusts whoever starts it. One that others reach over the internet needs sign-in, HTTPS, and a check that each person may see what they ask for.</li>
+        <li><strong>Be careful with other people’s servers.</strong> A local server runs with your permissions, like any program you install. Read the exact command before you approve it, and use the publisher’s own package.</li>
+      </ul>
+      <p>MCP changes often. We cover the changes that affect your code in <a href="/ai-news/">AI news</a>.</p>
+
+      <p class="small-print">The chat at the top is an example. The code, tests and results are real. We ran them on 26 December 2026 with Node.js 22.24, server and client packages 2.6.0, Zod 4.6.7, Inspector 2.20.0 and Claude Code 2.1.358.<br>Official documentation: <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" target="_blank" rel="noopener">What is MCP</a>, <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts" target="_blank" rel="noopener">server concepts</a>, <a href="https://ts.sdk.modelcontextprotocol.io/v2/" target="_blank" rel="noopener">TypeScript SDK</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener">what changed</a>, <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" target="_blank" rel="noopener">security</a>, <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP in Claude Code</a>, <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" target="_blank" rel="noopener">release dates</a>.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-guides/rag-or-long-context/"><span class="name">RAG or long context: which should you use?</span><span>AI guide</span></a>
+        <a class="tile pale" href="/ai-guides/keep-secrets-out-of-ai/"><span class="name">Use AI without leaking passwords or keys</span><span>AI guide</span></a>
+        <a class="tile blue" href="/ai-news/"><span class="name">See what changed in MCP and AI agents</span><span>AI news</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+</body>
+</html>

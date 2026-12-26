@@ -34,6 +34,8 @@ News sites and weekly round-ups are for finding stories only.
 - Copy the markup of an existing `<article class="story">`.
 - Headline says what happened. Two to four plain sentences on what changed, then
   "What to do" with a real action. Use your own words, never copied text.
+- If one of our guides explains the topic, link to it before the source line, such as
+  `/ai-guides/build-an-mcp-server/` for MCP or `/ai-guides/rag-or-long-context/` for RAG.
 - Date is the date of the event at the source. Check version numbers on PyPI or
   the vendor's page.
 - Say so when a paper is a preprint or a number is the vendor's own claim.

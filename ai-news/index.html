@@ -72,6 +72,7 @@
             <h3>MCP’s Swift SDK reaches 1.0, and the next spec has a date</h3>
             <p>The official Swift SDK now fully supports the current MCP specification, 2026-07-28, and Apple engineers help maintain it. MCP has also moved to a release every six months. The next one is planned for 30 March 2027.</p>
             <p><strong>What to do:</strong> Building for Apple devices? You can use the official SDK, but it does not check tool arguments against your schema, so do that yourself. Everyone else can plan upgrades around March and September.</p>
+            <p>New to MCP? <a href="/ai-guides/build-an-mcp-server/">Build your first server</a>.</p>
             <p class="src">Source: <a href="https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/" target="_blank" rel="noopener">Swift SDK announcement</a>, <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" target="_blank" rel="noopener">MCP release cycle</a></p>
           </div>
         </article>
@@ -131,7 +132,7 @@
         <p>Yes. Nothing has replaced it. What has changed is who does the searching: a fixed pipeline, or an agent that decides what to look up and when to look again.</p>
         <p><strong>The agent costs more.</strong> In one comparison it used 3.3 times as many input tokens on average, and a well-tuned pipeline could match it or do better. (<a href="https://arxiv.org/abs/2601.07711" target="_blank" rel="noopener">Ferrazzi and others, 2026</a>)</p>
         <p><strong>Small sets of files may not need an index.</strong> In a small test on five papers, an agent that opened the files gave better answers than RAG but took longer. With 1,000 documents, RAG was faster and slightly more correct. (<a href="https://www.llamaindex.ai/blog/did-filesystem-tools-kill-vector-search" target="_blank" rel="noopener">LlamaIndex, January 2026</a>)</p>
-        <p><strong>Our advice:</strong> start with plain search plus re-ranking. Add an agent only for the questions that still fail.</p>
+        <p><strong>Our advice:</strong> start with plain search plus re-ranking. Add an agent only for the questions that still fail. Our guide to <a href="/ai-guides/rag-or-long-context/">RAG and long context</a> shows how to test your search and compare costs.</p>
         <p class="src">Last checked <time datetime="2026-12-24">24 December 2026</time>.</p>
       </div>
     </div>
