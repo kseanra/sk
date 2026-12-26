@@ -73,6 +73,17 @@
     build();
   }
 
+  // ---- news page: open an earlier question when a link points to it ----
+  function openLinked(){
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === 'DETAILS'){
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openLinked);
+  openLinked();
+
   // ---- news page: topic filter ----
   var topics = document.querySelectorAll('[data-news]');
   topics.forEach(function(btn){

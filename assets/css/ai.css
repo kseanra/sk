@@ -211,3 +211,13 @@ textarea.box{height:auto; padding:14px 18px; resize:vertical;}
 .cost form{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:18px; align-items:end;}
 .cost label{font-weight:600;}
 .cost .box{margin-top:8px; font-weight:400;}
+
+/* News page: question of the week */
+.full .q-label{font-size:17px; font-weight:600; color:var(--muted); margin-bottom:10px;}
+.full .q-label + h2{margin-top:0; color:var(--text);}
+.earlier{margin-top:clamp(40px, 5vw, 64px); padding-top:26px; border-top:1px solid var(--hairline);}
+#question, .earlier details{scroll-margin-top:var(--header-h);}
+.earlier h3{font-size:22px; letter-spacing:-0.02em;}
+.earlier summary{cursor:pointer; padding:14px 0; font-size:19px; color:var(--accent);}
+.earlier details p{max-width:68ch; margin-top:12px;}
+.earlier details a{text-decoration:underline;}
