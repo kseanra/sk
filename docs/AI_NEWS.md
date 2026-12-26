@@ -45,10 +45,31 @@ News sites and weekly round-ups are for finding stories only.
 
 1. Add a new `<section class="update">` above the last one, headed with the NZ date.
 2. Change the "Updated" date at the top of the page.
-3. Check whether the "Is RAG still worth using?" answer still holds. Change its
-   "Last checked" date only after really checking.
+3. On a Monday, change the question of the week (see below).
 4. Keep the last 14 updates on the page. Move older ones to
    `ai-news/YYYY-MM/index.html`, link that page from the bottom of the news
    page, and add it to `sitemap.xml`.
 5. Open every link. Look at the page at desktop and phone width.
 6. Open a pull request. Merging publishes the site, so the owner decides.
+
+## Question of the week
+
+The grey section with `id="question"`. It answers one big question that readers
+are asking, and changes even when there are no new stories.
+
+- Change it on the first Monday run after it has been up for at least six days.
+- Choose a question about one of the seven topics that people are really asking
+  now. Recent stories are a good hint. Don't use the same topic two weeks in a row.
+  If no question has good evidence behind it, keep the current one another week.
+- Ask it as a reader would, such as "Do I need more than one agent?". Answer it in
+  the first sentence, then give two or three points with sources, then "Our advice".
+  Keep it under 220 words. Read every source first, and say when a number is a
+  vendor's own or a paper is a preprint.
+- Link to a matching guide if we have one.
+- Change the "This week's question" link at the top of the page, and the "Answered" date.
+- Move the old question to "Earlier questions", newest first, as a `<details>` with
+  a short `id`. Keep its "Answered" or "Last checked" date. Keep `id="rag"`, because
+  our RAG guide links to it.
+- Keep the last eight earlier questions. When one has a full guide, it can go sooner,
+  as long as nothing on the site still links to it.
+- When a news story changes an earlier answer, correct it and update its date.
