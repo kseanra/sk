@@ -18,6 +18,7 @@
     heart:  {f:56, c:53, j:35, n:15, jy:156, y:194},
     long:   {f:41, c:43, j:38, n:23, jy:168, y:210},
     diamond:{f:41, c:57, j:36, n:15, jy:156, y:196},
+    chiselled:{f:46, c:52, j:42, n:25, jy:161, y:195, lean:true},
     pear:   {f:40, c:49, j:53, n:32, jy:157, y:188}
   };
 
@@ -32,6 +33,10 @@
     willow:     {inn:[-54, 3],  up:[-26, -21, 24, -22], out:[55, 0],   low:[-26, 15, 28, 15], fold:5},
     fox:        {inn:[-57, 13], up:[-34, -10, 14, -26],  out:[60, -13], low:[-28, 16, 28, 12],  fold:5},
     almond:     {inn:[-51, 4],  up:[-28, -27, 22, -31], out:[52, -2],  low:[-24, 20, 28, 20], fold:7},
+    single:     {inn:[-51, 5],  up:[-28, -16, 20, -26], out:[53, -3],  low:[-24, 18, 28, 16], fold:0},
+    doe:        {inn:[-49, 5],  up:[-34, -36, 22, -43], out:[50, 1],   low:[-24, 28, 28, 28], fold:8, lash:1.45},
+    heavy:      {inn:[-51, 5],  up:[-26, -15, 24, -18], out:[52, 1],   low:[-24, 22, 28, 21], fold:15},
+    cat:        {inn:[-51, 9],  up:[-32, -20, 14, -38], out:[58, -19], low:[-20, 23, 34, 9],  fold:7, lash:1.4},
     round:      {inn:[-45, 4],  up:[-34, -44, 30, -45], out:[45, 4],   low:[-26, 33, 28, 33], fold:6},
     hooded:     {inn:[-50, 4],  up:[-26, -20, 24, -23], out:[50, 3],   low:[-24, 20, 28, 20], hood:true},
     upturned:   {inn:[-50, 9],  up:[-32, -21, 14, -40], out:[53, -14], low:[-20, 24, 34, 13], fold:7},
@@ -47,6 +52,7 @@
     crescent:{p:[[10, 4], [18, -13], [35, -14], [44, 4]], w:4, a:0.9},
     soft:    {p:[[10, 2], [20, -5], [31, -8], [43, 1]], w:6, a:0.85},
     high:    {p:[[10, 4], [22, -5], [33, -19], [43, 1]], w:5, a:0.9},
+    thin:    {p:[[10, 2], [20, -6], [32, -9], [44, 2]], w:2.6, a:0.95},
     thick:   {p:[[9, 1], [20, -5], [31, -8], [44, 1]], w:9.5, a:0.95}
   };
   // w: half-width at the nostrils. b: half-width of the bridge. tip: size of the tip. y: base. drop: how far the tip hangs.
@@ -55,6 +61,8 @@
     xuandan: {w:11,  b:4.5, tip:7.5, y:148, drop:4.5},
     greek:   {w:9.5, b:5,   tip:4.5, y:148, drop:3, top:95},
     aquiline:{w:10,  b:4.8, tip:4.8, y:148, drop:7.5, hump:true},
+    roman:   {w:10.5, b:5.4, tip:5.4, y:148, drop:4, hump:true, top:100},
+    snub:    {w:9.5, b:4,   tip:6.5, y:142, drop:-0.8, top:122},
     button:  {w:9,   b:3.8, tip:6,   y:143, drop:0.5, top:122},
     narrow:  {w:7.2, b:3,   tip:3.8, y:147, drop:3},
     broad:   {w:15,  b:7.5, tip:8.5, y:147, drop:3.5},
@@ -70,6 +78,8 @@
     full:   {w:20.5, u:9.5, l:12.5, d:2.5, up:0},
     thin:   {w:19, u:3,   l:4.2, d:1, up:0},
     leaf:   {w:19, u:6.5, l:9,  d:0, up:0},
+    pouty:  {w:18, u:6.5, l:13, d:2.2, up:0},
+    down:   {w:19, u:6,   l:8,  d:2, up:-3},
     wide:   {w:26, u:6,   l:8.5, d:2, up:0.5}
   };
 
@@ -272,7 +282,7 @@
     var t, p;
     for (t = 0.2; t < 0.99 && !e.hood; t += 0.075){
       p = onLid(e.inn, e.up, e.out, t);
-      var size = 3 + t * 6.5, lean = (t - 0.35) * 11;
+      var size = (3 + t * 6.5) * (e.lash || 1), lean = (t - 0.35) * 11;
       s += path('M' + r(p[0]) + ' ' + r(p[1] - 1) + 'q' + r(lean * 0.3) + ' ' + r(-size * 0.7) + ' ' + r(lean) + ' ' + r(-size), null, ink, 1.3);
     }
     for (t = 0.45; t < 0.96; t += 0.1){
@@ -321,7 +331,7 @@
     s += '<ellipse cx="99" cy="' + (y - 7) + '" rx="' + k.tip * 0.5 + '" ry="' + k.tip * 0.4 + '" fill="' + light + '" opacity="0.8"' + soft + '/>';
     // Nostrils, wings and the line under the tip
     [-1, 1].forEach(function(side){
-      s += '<ellipse cx="' + r(100 + side * w * 0.5) + '" cy="' + r(y + (o.nose === 'button' ? -0.6 : 0.4)) + '" rx="' + r(w * 0.25) + '" ry="' + (o.nose === 'button' ? 1.8 : 1.3) + '" transform="rotate(' + side * 14 + ' ' + r(100 + side * w * 0.5) + ' ' + y + ')" fill="' + lerpColour(col.skin, -0.72) + '"/>';
+      s += '<ellipse cx="' + r(100 + side * w * 0.5) + '" cy="' + r(y + ({button:-0.6, snub:-1}[o.nose] || 0.4)) + '" rx="' + r(w * 0.25) + '" ry="' + ({button:1.6, snub:2.4}[o.nose] || 1.3) + '" transform="rotate(' + side * 14 + ' ' + r(100 + side * w * 0.5) + ' ' + y + ')" fill="' + lerpColour(col.skin, -0.72) + '"/>';
       s += path('M' + r(100 + side * (w - 1.5)) + ' ' + (y - 8) + 'C' + r(100 + side * (w + 2.5)) + ' ' + (y - 5) + ' ' + r(100 + side * (w + 1.5)) + ' ' + (y + 2) + ' ' + r(100 + side * w * 0.72) + ' ' + r(y + 0.8), null, line, 1.1, ' opacity="0.8"');
     });
     return s + path('M' + r(100 - w * 0.34) + ' ' + r(y + 1) + 'Q100 ' + r(y + 1 + k.drop * 1.4) + ' ' + r(100 + w * 0.34) + ' ' + r(y + 1), null, line, 1.1, ' opacity="0.75"');
@@ -394,7 +404,7 @@
 
     var len = o.length || 'short', style = o.hairstyle || 'loose', tex = o.texture || 'straight';
     var hasHair = len !== 'bald' && len !== 'shaved';
-    var tied = style === 'ponytail' || style === 'bun' || style === 'braids';
+    var tied = style === 'ponytail' || style === 'bun' || style === 'braids' || style === 'crown';
     var extra = {straight:0, wavy:2, curly:7, coily:10}[tex] * (tied ? 0.3 : 1);
     var bottom = {short:112, chin:178, shoulder:216, long:256}[len] || 112;
     var shown = tied ? 'straight' : tex, w = Math.max(f.c, f.f) + 7;
@@ -421,6 +431,9 @@
       s += '<ellipse cx="' + (100 + side * (f.c - 14)) + '" cy="139" rx="11" ry="7" fill="' + col.lip + '" opacity="0.26" filter="url(#' + id + 'w)"/>';
       s += path('M' + (100 + side * (f.c + 1)) + ' 128Q' + (100 + side * (f.c - 5)) + ' 146 ' + (100 + side * (f.j - 2)) + ' ' + (f.jy + 6), null, edge, 9, ' opacity="' + (side > 0 ? 0.5 : 0.26) + '" filter="url(#' + id + 'w)"');
     });
+    if (f.lean) [-1, 1].forEach(function(side){
+      s += path('M' + (100 + side * 47) + ' 138Q' + (100 + side * 36) + ' 146 ' + (100 + side * 30) + ' 160', null, edge, 6, ' opacity="0.55"' + soft);
+    });
     // Shadow cast by the hair
     if (hasHair) s += path(curve(hairFront(f, style, extra, tied), true), lerpColour(col.skin, -0.55), null, 0, ' opacity="0.4" transform="translate(1 4)"' + soft);
     if (len === 'shaved') s += path(curve(hairFront(f, 'back', -11, true), true), col.hair, null, 0, ' opacity="0.6"' + soft);
@@ -444,6 +457,12 @@
           s += path('M' + r(x - 5) + ' ' + (y + 2) + 'L' + r(x) + ' ' + (y + 14) + 'L' + r(x + 5) + ' ' + (y + 2) + 'Z', col.hair) + '<rect x="' + r(x - 5) + '" y="' + y + '" width="10" height="3.6" rx="1.8" fill="#1d1d1f"/>';
         });
       }
+      if (style === 'crown'){
+        for (var a = 8; a <= 172; a += 8.2){
+          var ang = a * Math.PI / 180, bx = 100 + (w - 3) * Math.cos(ang), by = 92 - 58 * Math.sin(ang);
+          s += '<ellipse cx="' + r(bx) + '" cy="' + r(by) + '" rx="8" ry="5" transform="rotate(' + r(130 - a) + ' ' + r(bx) + ' ' + r(by) + ')" fill="' + lerpColour(col.hair, 0.06) + '" stroke="' + lerpColour(col.hair, -0.45) + '" stroke-width="0.8"/>';
+        }
+      }
       if (o.detail === 'streak') s += path(style === 'fringe' || style === 'hime' ? 'M86 26Q80 60 81 88' : style === 'back' || tied ? 'M88 53Q86 38 92 24' : 'M95 30Q66 44 55 88', null, o.haircolour === 'white' || o.haircolour === 'grey' ? '#5b5d63' : '#f1f1f4', 5, ' opacity="0.9"');
     }
     return s + detail(o, f, col);
@@ -461,6 +480,8 @@
     xuandan:'M34 4Q28 20 30 28Q23 46 16 56Q6 62 9 71Q14 79 23 76L29 78Q27 86 31 96',
     greek:'M32 4L28 24L12 66Q11 74 21 76L29 77Q27 86 31 96',
     aquiline:'M34 4Q28 18 29 26Q14 36 13 56Q9 70 11 77Q18 80 29 77Q27 86 31 96',
+    roman:'M34 4Q29 16 28 22Q17 32 15 50L12 67Q12 74 22 76L29 77Q27 86 31 96',
+    snub:'M34 4Q29 20 32 36Q29 50 18 55Q9 57 13 65Q20 74 30 75Q28 86 31 96',
     button:'M34 4Q29 20 31 34Q29 50 20 58Q11 60 13 67Q18 75 29 75Q27 86 31 96',
     narrow:'M34 4Q28 20 29 28L9 67Q10 73 20 74L29 76Q27 86 31 96',
     broad:'M34 4Q28 20 31 32Q26 52 15 60Q7 70 18 77L30 78Q28 86 31 96',

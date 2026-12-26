@@ -11,6 +11,9 @@ over searching for a brand-new idea.
   `assets/js/character-builder.js`, drawings in `assets/js/face-drawing.js`.
 - Features use traditional Chinese names where there is an established one, with
   the characters and a plain description. Do not invent names.
+- The builder has two sets of options, East Asia (`GROUPS`) and Europe
+  (`EUROPE`). They are sets of words, not of people: colours are the same in
+  both and any character can use either.
 - Sketches are drawings, not AI results. Label them that way. Real samples from
   Flow, once Ken supplies them, belong in the "Start with someone" cards.
 - `/ai-video/face-shapes/`: its measured outlines are saved in the page. If a face

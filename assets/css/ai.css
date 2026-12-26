@@ -233,6 +233,10 @@ textarea.box{height:auto; padding:14px 18px; resize:vertical;}
 .maker-face .pill-row{gap:10px;}
 .maker-face p{font-size:15px; line-height:1.4; color:var(--muted); text-align:center;}
 .maker-controls{min-width:0; padding:clamp(20px, 3vw, 36px); background:var(--panel-2); border-radius:0 28px 28px 0; scroll-margin-top:var(--header-h);}
+.maker-region{display:grid; grid-template-columns:1fr 1fr; gap:4px; max-width:420px; padding:4px; border-radius:980px; background:#dadadf;}
+.maker-region .chip{justify-content:center; background:none;}
+.maker .maker-region .chip[aria-pressed="true"]{background:#ffffff; color:var(--text); font-weight:600;}
+.full .maker-note{margin:10px 4px 18px; font-size:15px; line-height:1.4; color:var(--muted);}
 .maker-tabs{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:4px;}
 .maker-tabs::-webkit-scrollbar{display:none;}
 .maker-tabs .chip{flex:none; padding:0 18px; background:#dadadf;}
