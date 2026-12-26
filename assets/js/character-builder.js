@@ -6,7 +6,7 @@
   // Each option: [id, label, words for the prompt, Chinese name]. {c} is replaced by a colour.
   // Named shapes put the Chinese name in the prompt too. It can only mean the feature,
   // where a word such as "peach blossom" could also mean a flower.
-  // photo: this group's options have a photo, /assets/img/shapes/<group>-<id>.webp,
+  // photo: this group's options have photos, /assets/img/shapes/<group>-<id>-woman.webp and -man.webp,
   // 360 pixels wide and this many pixels high.
   var GROUPS = {
     who: {label:'Character', options:[['woman','Woman','woman'], ['man','Man','man'], ['person','Person','person']]},
@@ -316,7 +316,6 @@
       photo.width = 360;
       photo.height = g.photo;
       photo.alt = '';
-      photo.src = '/assets/img/shapes/' + group + '-' + o[0] + '.webp';
       b.appendChild(photo);
     }
     if (g.swatch){
@@ -342,6 +341,17 @@
       update();
     });
     return b;
+  }
+
+  // Women's photos for a woman, men's for a man, and every other one of each for a person.
+  function showPhotos(){
+    panel.querySelectorAll('.looks').forEach(function(list){
+      list.querySelectorAll('.look').forEach(function(b, i){
+        var who = state.who === 'person' ? ['woman', 'man'][i % 2] : state.who;
+        var src = '/assets/img/shapes/' + b.dataset.group + '-' + b.dataset.id + '-' + who + '.webp';
+        if (b.firstChild.getAttribute('src') !== src) b.firstChild.src = src;
+      });
+    });
   }
 
   function showTab(i){
@@ -402,6 +412,7 @@
       b.setAttribute('aria-pressed', state[b.dataset.group] === b.dataset.id ? 'true' : 'false');
       b.classList.toggle('hidden', !allowed(b.dataset.group, b.dataset.id));
     });
+    showPhotos();
     // Move in closer while choosing eyes, nose or lips.
     preview.innerHTML = FaceDrawing.draw(state, {zoom: ['Eyes', 'Nose', 'Lips'].indexOf(TABS[tab][0]) !== -1});
     out.textContent = OUTPUTS[output].write();
