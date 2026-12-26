@@ -179,7 +179,7 @@
         <p><strong>Simple memory is often enough, except for rules.</strong> In a preprint, a basic search over past conversations matched or beat more complex systems on three standard tests. But it often ignored rules it had found. Putting the rules at the top of the prompt raised its score on one test from 53% to 95%. (<a href="https://arxiv.org/abs/2611.22179" target="_blank" rel="noopener">Liu and others, 2026</a>)</p>
         <p><strong>Wrong notes last too.</strong> An agent can trust a mistake it saved in an earlier session, so someone has to check the notes.</p>
         <p><strong>Our advice:</strong> start with one short file of rules that you write yourself, and load it at the start of every session. Let the agent save its own notes only when you see it repeat the same mistakes.</p>
-        <p class="src">Answered <time datetime="2026-12-26">26 December 2026</time>. A new question each week.</p>
+        <p class="src">Answered <time datetime="2026-12-26">26 December 2026</time>. A new question each week. We check every answer daily, and say here when one changes.</p>
       </div>
     </div>
     <div class="inner earlier">
@@ -188,10 +188,11 @@
         <summary>Is RAG still worth using?</summary>
         <div>
         <p>Yes. Nothing has replaced it. What has changed is who does the searching: a fixed pipeline, or an agent that decides what to look up and when to look again.</p>
-        <p><strong>The agent costs more.</strong> In one comparison it used 3.3 times as many input tokens on average, and a well-tuned pipeline could match it or do better. (<a href="https://arxiv.org/abs/2601.07711" target="_blank" rel="noopener">Ferrazzi and others, 2026</a>)</p>
+        <p><strong>The agent costs more.</strong> In one comparison it used 3.3 times as many input tokens on average, and a well-tuned pipeline could match it or do better. (<a href="https://arxiv.org/abs/2601.07711" target="_blank" rel="noopener">Ferrazzi and others, 2026</a>) A December preprint also found no clear winner: the agent did better with some models and data, and worse with others. (<a href="https://arxiv.org/abs/2612.14537v1" target="_blank" rel="noopener">arXiv, December 2026</a>)</p>
         <p><strong>Small sets of files may not need an index.</strong> In a small test on five papers, an agent that opened the files gave better answers than RAG but took longer. With 1,000 documents, RAG was faster and slightly more correct. (<a href="https://www.llamaindex.ai/blog/did-filesystem-tools-kill-vector-search" target="_blank" rel="noopener">LlamaIndex, January 2026</a>)</p>
         <p><strong>Our advice:</strong> start with plain search plus re-ranking. Add an agent only for the questions that still fail. Our guide to <a href="/ai-guides/rag-or-long-context/">RAG and long context</a> shows how to test your search and compare costs.</p>
-        <p class="src">Last checked <time datetime="2026-12-24">24 December 2026</time>.</p>
+        <p class="src">Answered <time datetime="2026-12-24">24 December 2026</time>.</p>
+          <p class="src"><strong>Updated <time datetime="2026-12-26">26 December 2026</time>:</strong> added a new study comparing agents with plain RAG. The answer is still yes.</p>
         </div>
       </details>
     </div>
