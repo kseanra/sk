@@ -13,5 +13,7 @@ window.SITE_INDEX = [
   {title:'Turn messy notes into a spreadsheet', url:'/ai-guides/notes-to-a-spreadsheet/', category:'ai', keywords:'ai guide notes csv table excel spreadsheet'},
   {title:'Use AI without leaking passwords or keys', url:'/ai-guides/keep-secrets-out-of-ai/', category:'ai', keywords:'ai guide password secret api key token privacy safety'},
   {title:'AI News', url:'/ai-news/', category:'ai', popular:true, keywords:'ai news agents agentic mcp model context protocol rag memory context engineering orchestration frameworks security governance inference serving'},
-  {title:'30 Prompts and Prompt Builder', url:'/prompts/',          category:'ai', popular:true, keywords:'ai prompts copy builder chatgpt claude gemini write review code summarise'}
+  {title:'30 Prompts and Prompt Builder', url:'/prompts/',          category:'ai', popular:true, keywords:'ai prompts copy builder chatgpt claude gemini write review code summarise'},
+  {title:'AI video character builder', url:'/ai-video/', category:'video', popular:true, keywords:'ai video google flow veo omni character description face eyes nose lips hair prompt builder'},
+  {title:'Face shapes for AI prompts', url:'/ai-video/face-shapes/', category:'video', keywords:'ai video google flow face shape oval round square heart long oblong diamond jaw chin cheekbones character'}
 ];

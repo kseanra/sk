@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Character Builder for Google Flow | Aisk</title>
+<meta name="description" content="Build a character for AI video. Tap a face, eyes, nose, lips and hair, see each one drawn, and copy ready-made prompts for Google Flow.">
+<meta name="author" content="Ken">
+<link rel="canonical" href="https://www.skservices.co.nz/ai-video/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d1d1f'/%3E%3Cpath d='M50 22c-17 0-30 11-30 25 0 8 4 15 11 19l-3 13 15-8c2 .4 4.5 .6 7 .6 17 0 30-11 30-25S67 22 50 22z' fill='white'/%3E%3Ccircle cx='50' cy='47' r='7' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="full">
+<section class="lead">
+    <h1>Design a face. Get the words.</h1>
+    <p>Tap the features you want. Copy a clear character description for Google Flow.</p>
+    <p class="small">By <a href="/about/#ken">Ken</a>. Last checked <time datetime="2026-12-26">26 December 2026</time>.</p>
+  </section>
+
+  <section class="band tight">
+    <div class="inner">
+      <div class="maker" id="builder">
+        <div class="maker-face">
+          <div class="stage" id="makerFace"></div>
+          <div class="side">
+            <div class="pill-row">
+              <button type="button" class="pill line" id="makerSurprise">Surprise me</button>
+              <a class="pill" href="#your-prompts">Get the prompts</a>
+            </div>
+          </div>
+          <p>A simple sketch of your choices. Flow will draw its own version.</p>
+        </div>
+        <div class="maker-controls" id="makerControls">
+          <h2 class="sr-only">Choose the features</h2>
+          <div class="maker-tabs" id="makerTabs" role="group" aria-label="Parts of the character"></div>
+          <div class="maker-panel" id="makerPanel"></div>
+          <button type="button" class="pill" id="makerNext"></button>
+        </div>
+      </div>
+      <p class="maker-off center">The builder needs JavaScript. The word lists further down work without it.</p>
+    </div>
+  </section>
+
+  <section class="band black" id="your-prompts">
+    <h2 class="h-big">Three prompts. One face.</h2>
+    <p class="sub">Use them in order. The first two make your character, and the third puts it in a video.</p>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="true" data-output="face">1. Face</button>
+      <button type="button" class="chip" aria-pressed="false" data-output="body">2. Full body</button>
+      <button type="button" class="chip" aria-pressed="false" data-output="video">3. Video</button>
+    </div>
+    <div class="prompt-box">
+      <p class="maker-out" id="makerOut"></p>
+      <button type="button" class="pill" data-copy="makerOut">Copy prompt</button>
+      <p class="maker-where" id="makerWhere"></p>
+    </div>
+    <p style="max-width:640px; margin:26px auto 0; font-size:15px; color:#a1a1a6;">We wrote these prompts from Google’s help pages and have not tested them in Flow. Results change each time, so make a few and pick the best.</p>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-mid">From words to video.</h2>
+      <ol class="steps on-white">
+        <li>
+          <h3>Make the face</h3>
+          <p>Open a project in Google Flow, choose <strong>Characters</strong> and paste the first prompt. Choose an image where the whole face is clear and nothing covers it. A character needs one image and can have two.</p>
+        </li>
+        <li>
+          <h3>Add the full body</h3>
+          <p>A second image shows Flow the clothes and build, which a portrait can’t. Use the second prompt with your face image attached, so both images show the same person.</p>
+        </li>
+        <li>
+          <h3>Give the character a name and a voice</h3>
+          <p>Use one short name. You can pick a ready-made voice or create your own. Google says voices need the Omni Flash model.</p>
+        </li>
+        <li>
+          <h3>Put them in a scene</h3>
+          <p>In the video prompt, type <strong>@</strong> and the character’s name. From here, write about what happens and where. Leave the face to the images. Google’s advice is to keep your words in line with your images, so don’t ask for short hair if the image shows long hair.</p>
+        </li>
+      </ol>
+      <p class="small-print">Steps from Google’s help pages: <a href="https://support.google.com/flow/answer/16935308?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener">creating a character</a>, <a href="https://support.google.com/flow/answer/16353334?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener">creating videos</a>, <a href="https://support.google.com/flow/answer/16729550?hl=en" target="_blank" rel="noopener">creating images</a> and <a href="https://support.google.com/labs/answer/16352836" target="_blank" rel="noopener">models and features</a>. Google’s steps for making a character are for a computer. Flow changes often, so buttons may move.</p>
+    </div>
+  </section>
+
+  <section class="band grey">
+    <div class="inner longform">
+      <h2 class="h-mid">What the words mean.</h2>
+      <p>AI tools can read a single word in more than one way. The builder adds a short description to each word, so “heart-shaped” becomes “wide at the forehead and narrowing to a small, pointed chin”. Do the same when you write your own.</p>
+
+      <h3>Face</h3>
+      <p>Oval, round, square, heart, long and diamond each have a drawing, a prompt and a fix on the <a href="/ai-video/face-shapes/">face shapes page</a>.</p>
+
+      <h3>Eyes</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Eye words">
+          <table>
+            <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Almond</th><td>Pointed at both corners, with the coloured part touching the upper and lower lids.</td></tr>
+            <tr><th scope="row">Round</th><td>Tall and open. A little white may show above or below the coloured part.</td></tr>
+            <tr><th scope="row">Hooded</th><td>A fold of skin rests over the upper lid, so little of the lid shows when the eye is open.</td></tr>
+            <tr><th scope="row">Upturned</th><td>The outer corner sits higher than the inner corner.</td></tr>
+            <tr><th scope="row">Downturned</th><td>The outer corner sits lower than the inner corner.</td></tr>
+            <tr><th scope="row">Deep-set</th><td>The eyes sit further back, with the brow bone casting a shadow over them.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p>Colour is easier to see in a close-up. In a wide shot the eyes are only a few pixels, so spend your words on hair and clothes instead.</p>
+
+      <h3>Nose</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Nose words">
+          <table>
+            <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Straight</th><td>The bridge runs in an even line from brow to tip.</td></tr>
+            <tr><th scope="row">Button</th><td>Short, with a small, rounded tip.</td></tr>
+            <tr><th scope="row">Aquiline</th><td>The bridge is high and curves gently outwards. It is clearest from the side.</td></tr>
+            <tr><th scope="row">Broad</th><td>Wider across the base and nostrils.</td></tr>
+            <tr><th scope="row">Narrow</th><td>A slim bridge and base.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p>The bridge hardly shows from the front. If the nose matters to your character, ask for a three-quarter view, with the head turned halfway to the side.</p>
+
+      <h3>Lips</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Lip words">
+          <table>
+            <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Full</th><td>Both lips are thick and rounded.</td></tr>
+            <tr><th scope="row">Thin</th><td>Both lips are slim, so the line of the mouth stands out.</td></tr>
+            <tr><th scope="row">Wide</th><td>The corners reach further towards the cheeks.</td></tr>
+            <tr><th scope="row">Bow-shaped</th><td>The upper lip has two clear peaks with a dip between them.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p>A smile stretches and thins the lips. Ask for a calm face with the mouth closed in the first image, then add the smile in the video.</p>
+
+      <h3>Hair</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Hair words">
+          <table>
+            <thead><tr><th scope="col">Word</th><th scope="col">What you should see</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Wavy</th><td>Loose S-shaped bends.</td></tr>
+            <tr><th scope="row">Curly</th><td>Clear loops or spirals.</td></tr>
+            <tr><th scope="row">Coily</th><td>Very tight, small coils with plenty of volume.</td></tr>
+            <tr><th scope="row">Fringe</th><td>Hair cut to hang over the forehead. Americans say “bangs”, so the builder uses both words.</td></tr>
+            <tr><th scope="row">Side parting</th><td>The hair divides on one side and sweeps across.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p>Give four things in this order: length, texture, colour, style. “Shoulder-length, wavy auburn hair with a deep side parting” leaves much less to chance than “nice red hair”.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner split">
+      <h2 class="h-mid">One detail does the most.</h2>
+      <div>
+        <p>Pick one thing people would use to describe your character to a friend: round glasses, a silver streak, a green raincoat.</p>
+        <p>It helps viewers recognise the character from far away. It also helps you. If the glasses are missing, you know at once that a clip has gone wrong. Five special details are harder to keep right than one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band grey">
+    <div class="inner split">
+      <h2 class="h-mid">Invent people. Don’t copy them.</h2>
+      <div>
+        <p>This builder makes adult characters who don’t exist. Don’t use a real person’s name, photo or likeness without their permission, and that includes famous people.</p>
+        <p>Google’s <a href="https://policies.google.com/terms/generative-ai/use-policy" target="_blank" rel="noopener">rules for its AI tools</a> ban pretending to be someone, living or dead, in order to deceive. You must be 18 or older to use Flow. Its videos carry an invisible mark, called SynthID, that shows they were made with AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2 class="h-small" style="margin-bottom:24px;">Keep going.</h2>
+      <div class="tiles">
+        <a class="tile navy" href="/ai-video/face-shapes/"><span class="name">Face shapes for AI prompts</span><span>AI video</span></a>
+        <a class="tile pale" href="/prompts/"><span class="name">Copy a prompt, or build your own</span><span>30 prompts</span></a>
+        <a class="tile blue" href="/ai-news/"><span class="name">See what changed in AI</span><span>AI news</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-band">
+    <span>Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/ai.js"></script>
+<script src="/assets/js/face-drawing.js"></script>
+<script src="/assets/js/character-builder.js"></script>
+</body>
+</html>
