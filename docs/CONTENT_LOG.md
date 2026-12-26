@@ -9,7 +9,14 @@ over searching for a brand-new idea.
 
 - `/ai-video/`: character builder. Choices and prompt wording are in
   `assets/js/character-builder.js`, drawings in `assets/js/face-drawing.js`.
-- `/ai-video/face-shapes/`: its drawings are saved in the page. If a face
+- Features use traditional Chinese names where there is an established one, with
+  the characters and a plain description. Do not invent names.
+- The builder has two sets of options, East Asia (`GROUPS`) and Europe
+  (`EUROPE`). They are sets of words, not of people: colours are the same in
+  both and any character can use either.
+- Sketches are drawings, not AI results. Label them that way. Real samples from
+  Flow, once Ken supplies them, belong in the "Start with someone" cards.
+- `/ai-video/face-shapes/`: its measured outlines are saved in the page. If a face
   shape's wording changes, change it on this page and in the builder.
 - Written for Google Flow from Google's help pages. The prompts were not tested
   in Flow. Check the Flow steps again when changing the "last checked" date.
