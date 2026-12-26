@@ -383,7 +383,6 @@
     });
     tabBox.querySelectorAll('button').forEach(function(b, n){
       b.setAttribute('aria-pressed', n === i ? 'true' : 'false');
-      if (n === i) tabBox.scrollLeft = b.offsetLeft - tabBox.offsetLeft - 40;
     });
     next.textContent = i < TABS.length - 1 ? 'Next: ' + TABS[i + 1][0] : 'See your prompts';
     update();
